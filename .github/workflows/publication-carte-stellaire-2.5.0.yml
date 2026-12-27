@@ -1,0 +1,61 @@
+name: Publication Carte stellaire 2.5.0
+on:
+  push:
+    branches: ['codex/publication-v2.5.0']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'blendbastien/carte-stellaire-manhwa' && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '68deeeb9aa1318647e9cdbb4e420f387ad4e01c1'
+          persist-credentials: false
+      - name: Vérifier les 43 fichiers et préparer le module Foundry
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "68deeeb9aa1318647e9cdbb4e420f387ad4e01c1"
+          test "$(git rev-parse HEAD^{tree})" = "30bd259d160964cb4261ecd04306512aa349e8e6"
+          test "$(jq -r .version module.json)" = "2.5.0"
+          test "$(jq -r .id module.json)" = "carte-stellaire-manhwa"
+          test "$(jq -r .download module.json)" = "https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.5.0/carte-stellaire-manhwa.zip"
+          echo '09b1c226bc3d9a631374e4f5e53a617e8a4f6f4b302488b61f4f0ce88b3d7461  module.json' | sha256sum --check
+          git archive --format=zip --prefix=carte-stellaire-manhwa/ -o carte-stellaire-manhwa.zip HEAD
+          unzip -tq carte-stellaire-manhwa.zip
+          unzip -q carte-stellaire-manhwa.zip -d "$RUNNER_TEMP/paquet"
+          mod="$RUNNER_TEMP/paquet/carte-stellaire-manhwa"
+          test "$(find "$mod" -type f | wc -l)" -eq 43
+          cmp module.json "$mod/module.json"
+          digest="$(cd "$mod" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)"
+          test "$digest" = "483c95389b0aed743e5ab331f9de114775aad780ac49bbe085d60ebfef825af8"
+          sha256sum module.json carte-stellaire-manhwa.zip
+      - name: Publier la carte pour Foundry VTT 13 et The Forge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/blendbastien/carte-stellaire-manhwa/git/ref/heads/main --jq .object.sha)" = "68deeeb9aa1318647e9cdbb4e420f387ad4e01c1"
+          test "$(gh api repos/blendbastien/carte-stellaire-manhwa/releases/latest --jq .tag_name)" = "v2.4.0"
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          ## Les voyages de The Last Horizon
+
+          - Survolez une galaxie, une planète ou un astre pour voir son nom et ses actions. Le clic gauche lance le voyage et le clic droit ouvre le dossier. Le menu du navigateur reste désactivé dans la carte.
+          - Les transitions suivent le sens du trajet et la destination. Le fil de navigation, la recherche et les commandes de fenêtre reprennent le style de la barre d’outils. La touche **/** ouvre la recherche.
+          - Les trajectoires s’éclairent au survol et les sillages suivent les planètes. **Inertia** et **Vulcanis** sont accessibles l’une depuis l’autre.
+          - Observez les forges de Vulcanis, le pulsar **Métronome** et les 900 comètes de **La Cohorte**. Les autres stations, de nombreuses familles de planètes et les phénomènes stellaires ont également été retravaillés.
+          - Suppression des consignes de rotation, du retour en double et de la liaison à la Carte terrestre. Les données de l’univers et les réglages du monde sont conservés.
+
+          **Foundry VTT 13** · [Manifeste pour The Forge](https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.5.0/module.json)
+
+          Tests locaux sous Chromium en 3D et en 2D avec un hôte Foundry simulé. Le fonctionnement en partie sur The Forge reste à confirmer.
+          NOTES
+          gh release create v2.5.0 module.json carte-stellaire-manhwa.zip --target 68deeeb9aa1318647e9cdbb4e420f387ad4e01c1 --title "Carte stellaire 2.5.0 · Voyages et phénomènes stellaires" --notes-file "$RUNNER_TEMP/notes.md" --latest
+          gh release view v2.5.0 --json tagName,isDraft,assets,url
+          gh release download v2.5.0 --dir "$RUNNER_TEMP/controle"
+          cmp module.json "$RUNNER_TEMP/controle/module.json"
+          cmp carte-stellaire-manhwa.zip "$RUNNER_TEMP/controle/carte-stellaire-manhwa.zip"
