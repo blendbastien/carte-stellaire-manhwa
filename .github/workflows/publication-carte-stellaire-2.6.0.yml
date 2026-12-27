@@ -1,0 +1,61 @@
+name: Publication Carte stellaire 2.6.0
+on:
+  push:
+    branches: ['codex/publication-v2.6.0']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'blendbastien/carte-stellaire-manhwa' && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '4fd6eed36f33c70305ae92c93328d7152a306478'
+          persist-credentials: false
+      - name: Vérifier les 44 fichiers et préparer le module Foundry
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "4fd6eed36f33c70305ae92c93328d7152a306478"
+          test "$(git rev-parse HEAD^{tree})" = "5a3e584b9b63686e15705531dad0f6886a0573d9"
+          test "$(jq -r .version module.json)" = "2.6.0"
+          test "$(jq -r .id module.json)" = "carte-stellaire-manhwa"
+          test "$(jq -r .download module.json)" = "https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.6.0/carte-stellaire-manhwa.zip"
+          echo '333dfd979aee33a325c7a303a9d74e2f67228a4aa83d20b687b509d00aefbecf  module.json' | sha256sum --check
+          git archive --format=zip --prefix=carte-stellaire-manhwa/ -o carte-stellaire-manhwa.zip HEAD
+          unzip -tq carte-stellaire-manhwa.zip
+          unzip -q carte-stellaire-manhwa.zip -d "$RUNNER_TEMP/paquet"
+          mod="$RUNNER_TEMP/paquet/carte-stellaire-manhwa"
+          test "$(find "$mod" -type f | wc -l)" -eq 44
+          cmp module.json "$mod/module.json"
+          digest="$(cd "$mod" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)"
+          test "$digest" = "1c825d4ea0c9079c903cec42944417c44849ca0f5350b609d186c1c30587a1c2"
+          sha256sum module.json carte-stellaire-manhwa.zip
+      - name: Publier la carte pour Foundry VTT 13 et The Forge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/blendbastien/carte-stellaire-manhwa/git/ref/heads/main --jq .object.sha)" = "4fd6eed36f33c70305ae92c93328d7152a306478"
+          test "$(gh api repos/blendbastien/carte-stellaire-manhwa/releases/latest --jq .tag_name)" = "v2.5.0"
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          ## Les confins du Réseau
+
+          - Depuis une planète, observez les mondes voisins, les lunes et les stations en 3D. Leurs modèles reprennent les détails de la vue rapprochée.
+          - Les étoiles des 174 systèmes et les 68 phénomènes de galaxie ont été retravaillés à plusieurs distances.
+          - Les 900 comètes de **La Cohorte** changent de formation. Les queues se déforment à mesure que les noyaux avancent, dans la galaxie comme en observation rapprochée.
+          - Dézoomez dans le **Réseau** pour voir les deux Léviathans longer le **Rempart d’ambre**. Cliquez sur le rempart pour lire son dossier. Cette frontière commune aux 19 galaxies bloque les voyages, les téléportations et les placements extérieurs.
+          - Les anciennes positions hors limite sont affichées à l’intérieur. Leurs données d’origine et les réglages du monde sont conservés.
+
+          **Foundry VTT 13** · [Manifeste pour The Forge](https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.6.0/module.json)
+
+          Tests locaux sous Chromium en 3D et en 2D avec un hôte Foundry simulé. Le fonctionnement en partie sur The Forge reste à confirmer.
+          NOTES
+          gh release create v2.6.0 module.json carte-stellaire-manhwa.zip --target 4fd6eed36f33c70305ae92c93328d7152a306478 --title "Carte stellaire 2.6.0 · Astres en mouvement et Rempart d’ambre" --notes-file "$RUNNER_TEMP/notes.md" --latest
+          gh release view v2.6.0 --json tagName,isDraft,assets,url
+          gh release download v2.6.0 --dir "$RUNNER_TEMP/controle"
+          cmp module.json "$RUNNER_TEMP/controle/module.json"
+          cmp carte-stellaire-manhwa.zip "$RUNNER_TEMP/controle/carte-stellaire-manhwa.zip"
