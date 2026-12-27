@@ -30,7 +30,12 @@
 #cov-map #cm-panel,#cov-map #csm-fleet{border:1px solid var(--fil)!important;border-radius:6px!important;background:linear-gradient(140deg,#111c34fa,#060b1cf7 68%)!important;box-shadow:0 10px 40px #01051375!important}
 #cov-map #cm-ctrl button:focus-visible,#cov-map #cm-tabs button:focus-visible,#cm-crumb span:focus-visible{outline:2px solid var(--lueur);outline-offset:-1px}
 /* Hiérarchie des relevés, les détails apparaissent au zoom. */
-#cm-svg .cm-limit,#cm-svg .cm-limit-t{opacity:0}
+#cov-map.csm-gl .amber-flat{display:none}
+#cm-svg .amber-hit{cursor:help;outline:none}
+#cm-svg .amber-hit:focus-visible{stroke:#fff1b2;stroke-width:11}
+#cov-map.csm-flpick #cm-svg .amber-hit{cursor:not-allowed}
+#cov-map[data-echelle=network] #cm-svg .cm-grid{display:none}
+#cov-map .amber-wall text{pointer-events:none}
 #cm-svg .cm-gold .cor path:not(.flow,.hit,.dead,.glitch){stroke:#ffdd93;stroke-width:3;opacity:.65}
 #cm-svg .cm-gold .cor path.far:not(.flow,.dead,.glitch){opacity:.34;stroke-width:2.5}
 #cm-svg .cm-gold .cor:hover path:not(.hit){stroke:#fff3c1;opacity:1;stroke-width:4}
@@ -60,7 +65,7 @@
 #cm-svg .pl-type{fill:#ccd9ff;letter-spacing:.11em}
 #cm-svg .pl-hud circle,#cm-svg .pl-hud path{stroke:var(--lueur);opacity:.58;stroke-width:1.75}
 /* Touche H ou bouton d’immersion. L'exploration et le brouillard restent actifs. */
-#cov-map.atlas-cinema :is(#cm-hud,#cm-tabs,#cm-search,#cm-legend),#cov-map.atlas-cinema #cm-svg :is(text,.cm-gold,.atlas-compass,.pl-hud,.pl-rule,.cm-limit,.sy-orbit,.cm-grid,.mj-mark){visibility:hidden;pointer-events:none}
+#cov-map.atlas-cinema :is(#cm-hud,#cm-tabs,#cm-search,#cm-legend),#cov-map.atlas-cinema #cm-svg :is(text,.cm-gold,.atlas-compass,.pl-hud,.pl-rule,.sy-orbit,.cm-grid,.mj-mark){visibility:hidden;pointer-events:none}
 #cov-map.atlas-cinema #cm-ctrl.csm-mini:not(:hover):not(:focus-within){background:none!important;opacity:.56}
 #cov-map.atlas-cinema #cm-ctrl.csm-mini:not(:hover):not(:focus-within) button:not(#atlas-clear){visibility:hidden}
 #cov-map.atlas-cinema #cm-ctrl.csm-mini:not(:hover):not(:focus-within)::after{display:none}
@@ -348,3 +353,19 @@
 #cm-svg.z2 .sy-pl :is(.nm,.cd.dim){font-size:33px}
 #cm-svg .sy-pl .cd.dim{transform:translateY(25px)}
 #cov-map[data-echelle=system] #cm-svg .cm-grid{display:none}
+
+/* Le Réseau est cadré jusqu'au rempart. Dégager l'arc sous Triangulum. */
+#cm-svg .cm-gx[data-gx="fragments"] :is(.gx-world,.gx-nm,.gx-tag){transform:translateY(-476px)}
+#cm-svg:not(.z2) .cm-gx .gx-nm.small{font-size:57px;letter-spacing:.07em}
+#cm-svg:not(.z2) .cm-gx.home .gx-nm{font-size:45px}
+#cm-svg:not(.z2) .cm-gx .gx-world{font-size:67px;letter-spacing:.10em}
+#cm-svg:not(.z2) .cm-gx.hub .hub-nm{font-size:76px}
+#cm-svg:not(.z2) .cm-gx.hub .gx-world{font-size:58px}
+#cm-svg.z3 .cm-ph :is(.ph-tag,.ph-nm){opacity:.6;stroke-width:2.6px}
+#cm-svg.z3 .cm-ph:not(:hover) .ph-tag{display:none}
+#cm-svg.z3 .cm-ph .ph-nm{font:600 17px Rajdhani,sans-serif;letter-spacing:.08em}
+@media (max-height:635px){
+  #cm-svg:not(.z2) .cm-gx .gx-nm.small{font-size:67px}
+  #cm-svg:not(.z2) .cm-gx.home .gx-nm{display:none}
+  #cm-svg:not(.z2) .cm-gx .gx-world{font-size:77px}
+}
