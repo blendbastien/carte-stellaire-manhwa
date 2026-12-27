@@ -1,0 +1,62 @@
+name: Publication Carte stellaire 2.7.0
+on:
+  push:
+    branches: ['codex/publication-v2.7.0']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'blendbastien/carte-stellaire-manhwa' && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 'a8c2fd8cc69f04029d9d52af6f05863579425cc7'
+          persist-credentials: false
+      - name: Vérifier les 79 fichiers et préparer le module Foundry
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "a8c2fd8cc69f04029d9d52af6f05863579425cc7"
+          test "$(git rev-parse HEAD^{tree})" = "5630f484cc9bcf2cfd5280f60e361f1adf760d33"
+          test "$(jq -r .version module.json)" = "2.7.0"
+          test "$(jq -r .id module.json)" = "carte-stellaire-manhwa"
+          test "$(jq -r .download module.json)" = "https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.7.0/carte-stellaire-manhwa.zip"
+          echo 'c1eb4afb25b0213235ea38584d0f11762c671898b414d2837834a54df982ad49  module.json' | sha256sum --check
+          git archive --format=zip --prefix=carte-stellaire-manhwa/ -o carte-stellaire-manhwa.zip HEAD
+          unzip -tq carte-stellaire-manhwa.zip
+          unzip -q carte-stellaire-manhwa.zip -d "$RUNNER_TEMP/paquet"
+          mod="$RUNNER_TEMP/paquet/carte-stellaire-manhwa"
+          test "$(find "$mod" -type f | wc -l)" -eq 79
+          cmp module.json "$mod/module.json"
+          digest="$(cd "$mod" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)"
+          test "$digest" = "a8e6c362490c929cf3e337e87915204f9e7aa4228de5ab6e22272fe9d33d161d"
+          sha256sum module.json carte-stellaire-manhwa.zip
+      - name: Publier la carte pour Foundry VTT 13 et The Forge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/blendbastien/carte-stellaire-manhwa/git/ref/heads/main --jq .object.sha)" = "a8c2fd8cc69f04029d9d52af6f05863579425cc7"
+          test "$(gh api repos/blendbastien/carte-stellaire-manhwa/releases/latest --jq .tag_name)" = "v2.6.0"
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          ## De l’orbite à la surface
+
+          - Depuis l’orbite, cliquez sur le globe ou sur **Vue terrestre** pour descendre dans un paysage animé. Le glisser reste réservé à la rotation. **Retour** et **Échap** ramènent au cadrage précédent.
+          - 34 illustrations locales couvrent les mondes du Réseau. Les mondes principaux et les huit planètes du Système solaire disposent de leurs propres panoramas. Les mondes secondaires partagent des illustrations par biome. La pluie, la neige, les braises et les lumières s’arrêtent avec la pause.
+          - Suppression des rapports stellaires. Le bouton au livre et le clic droit permettent de consulter les fiches.
+          - Les deux Léviathans dépassent du cadre, même au recul maximal. Ils restent au-delà du Rempart d’ambre.
+          - Les noms et les zones cliquables des cinq comètes et essaims suivent leurs noyaux, y compris pour **La Cohorte** et **Le Remontoir**.
+          - Les astres conservent leur apparence entre la vue d’ensemble et l’observation. Le **Cœur éteint** garde son disque rouge, son orientation et son mouvement.
+
+          **Foundry VTT 13** · [Manifeste pour The Forge](https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.7.0/module.json)
+
+          Tests locaux sous Chromium, avec et sans WebGL, sur un hôte Foundry simulé. Le fonctionnement dans une partie sur The Forge reste à confirmer.
+          NOTES
+          gh release create v2.7.0 module.json carte-stellaire-manhwa.zip --target a8c2fd8cc69f04029d9d52af6f05863579425cc7 --title "Carte stellaire 2.7.0 · Paysages animés et Léviathans" --notes-file "$RUNNER_TEMP/notes.md" --latest
+          gh release view v2.7.0 --json tagName,isDraft,assets,url
+          gh release download v2.7.0 --dir "$RUNNER_TEMP/controle"
+          cmp module.json "$RUNNER_TEMP/controle/module.json"
+          cmp carte-stellaire-manhwa.zip "$RUNNER_TEMP/controle/carte-stellaire-manhwa.zip"
