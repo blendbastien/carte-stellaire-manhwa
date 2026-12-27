@@ -2,14 +2,68 @@
 const MOD = "carte-stellaire-manhwa";
 const SOCKET = `module.${MOD}`;
 let overlay = null, frame = null, frameReady = false, pending = [];
+let suspended = false, fleetDirty = false, terraDirty = false, terraTimer, focusTimer;
 
 function wbApi() { const m = game.modules.get("last-horizon-worldbook"); return m?.active ? m.api : null; }
-function wbOk() { if (!wbApi()?.open) return false; if (game.user.isGM) return true; try { return !!game.settings.get("last-horizon-worldbook", "playersCanOpen"); } catch (e) { return true; } }
+function wbOk() { const a = wbApi(); if (!a?.open) return false; if (game.user.isGM) return true; if (a.canOpen) return !!a.canOpen(); try { return !!game.settings.get("last-horizon-worldbook", "playersCanOpen"); } catch (e) { return true; } }
 /* 1.11 — Flotte : les Groupes MJ viennent de la Fiche (MANHWA.gmGroups) */
-function gmGroupsInfo() { let list = [], mine = []; try { const G = globalThis.MANHWA?.gmGroups; list = (G?.list?.() || []).map(g => ({ id: g.id, name: g.name, color: g.color })); mine = game.user.isGM ? [] : (G?.ofUser?.(game.user) || []).map(g => g.id); } catch (e) { } return { groups: list, mine }; }
+function gmGroupsInfo() { let list = [], mine = []; try { const G = globalThis.MANHWA?.gmGroups; list = (G?.list?.() || []).map(g => ({ id: g.id, name: g.name, color: g.color })); mine = game.user.isGM ? [] : (G?.ofUser?.(game.user) || []).map(g => g.id); } catch (e) { console.debug("carte-stellaire-manhwa", e); } return { groups: list, mine }; }
 function fleetMsg() { return { type: "fleet", fleet: game.settings.get(MOD, "fleet") || { units: {}, fog: true }, isGM: game.user.isGM, ...gmGroupsInfo() }; }
+/* 2.0 — Carte Terrestre : planètes reliées à une carte (zones sur le globe, rotation) */
+function terraApi() { const m = game.modules.get("carte-terrestre-manhwa"); return m?.active ? m.api : null; }
+function terraMsg() { let planets = {}; try { planets = terraApi()?.planets?.() || {}; } catch (e) { console.warn("Carte stellaire : carte terrestre", e); } return { type: "terra", planets }; }
 function canOpen() { return game.user.isGM || game.settings.get(MOD, "playersCanOpen"); }
 function post(msg) { if (!frame?.contentWindow) return; if (!frameReady && msg.type !== "init") { pending.push(msg); return; } frame.contentWindow.postMessage({ src: "csm-host", ...msg }, "*"); }
+
+/* La carte reste en mémoire. Seules les commandes (vue et voyage) sont
+ * mises en file. Les données se relisent au dernier moment, une seule
+ * fois, même après de nombreuses modifications pendant la fermeture. */
+function isShown() { return isOpen() && !overlay.classList.contains("min"); }
+function refreshFleet() {
+  if (!frameReady || fleetDirty) return;
+  fleetDirty = true;
+  if (isShown()) queueMicrotask(flushFleet);
+}
+function flushFleet() {
+  if (!fleetDirty || !isShown()) return;
+  fleetDirty = false;
+  post(fleetMsg());
+}
+function refreshTerra() {
+  if (!frameReady) return;
+  terraDirty = true;
+  if (!isShown()) return;
+  clearTimeout(terraTimer);
+  terraTimer = setTimeout(flushTerra, 250);
+}
+function flushTerra() {
+  if (!terraDirty || !isShown()) return;
+  clearTimeout(terraTimer);
+  terraDirty = false;
+  post(terraMsg());
+}
+function syncVisibility() {
+  if (!isShown()) {
+    clearTimeout(focusTimer);
+    clearTimeout(terraTimer);
+    if (frameReady && !suspended) post({ type: "hidden" });
+    suspended = true;
+    return;
+  }
+  if (!frameReady) return;
+  flushFleet();
+  flushTerra();
+  if (suspended) post({ type: "visible" });
+  suspended = false;
+  pending.splice(0).forEach(post);
+}
+function focusSoon() {
+  clearTimeout(focusTimer);
+  focusTimer = setTimeout(() => {
+    if (!isShown()) return;
+    try { frame?.contentWindow?.focus(); } catch (e) { frame?.focus(); }
+  }, 50);
+}
 
 function build() {
   overlay = document.createElement("div");
@@ -30,21 +84,34 @@ function build() {
   overlay.append(ctl, bar);
   document.body.appendChild(overlay);
 }
-function minimize(on) { if (!overlay) return; overlay.classList.toggle("min", !!on); overlay.classList.toggle("ms-fs-min-ext", !!on); if (on) overlay.dataset.minAt = Date.now(); else for (const v of ["--ms-fs-x", "--ms-fs-w", "--ms-fs-b"]) overlay.style.removeProperty(v); try { globalThis.msFsLayout?.(); } catch (e) {} document.body.classList.toggle("csm-open", !on); post({ type: on ? "hidden" : "visible" }); if (!on) setTimeout(() => { try { frame?.contentWindow?.focus(); } catch (e) {} }, 50); }
+function minimize(on) {
+  if (!isOpen() || overlay.classList.contains("min") === on) return;
+  overlay.classList.toggle("min", on);
+  overlay.classList.toggle("ms-fs-min-ext", on);
+  if (on) overlay.dataset.minAt = Date.now();
+  else for (const v of ["--ms-fs-x", "--ms-fs-w", "--ms-fs-b"]) overlay.style.removeProperty(v);
+  try { globalThis.msFsLayout?.(); } catch (e) { console.debug("carte-stellaire-manhwa", e); }
+  document.body.classList.toggle("csm-open", !on);
+  syncVisibility();
+  if (!on) focusSoon();
+}
 
 function open(goto) {
   if (!overlay) build();
-  overlay.classList.add("open"); overlay.classList.remove("min");
-  document.body.classList.add("csm-open");
-  if (frameReady) post({ type: "visible" });
+  if (overlay.classList.contains("min")) minimize(false);
+  else {
+    overlay.classList.add("open");
+    document.body.classList.add("csm-open");
+    syncVisibility();
+    focusSoon();
+  }
   if (goto) post({ type: "goto", lvl: goto.lvl, view: goto.view });
-  setTimeout(() => { try { frame?.contentWindow?.focus(); } catch (e) { frame?.focus(); } }, 50);
 }
 function close() {
-  if (!overlay) return;
-  overlay.classList.remove("open", "min", "ms-fs-min-ext"); try { globalThis.msFsLayout?.(); } catch (e) {}
+  if (!isOpen()) return;
+  overlay.classList.remove("open", "min", "ms-fs-min-ext"); try { globalThis.msFsLayout?.(); } catch (e) { console.debug("carte-stellaire-manhwa", e); }
   document.body.classList.remove("csm-open");
-  post({ type: "hidden" });
+  syncVisibility();
 }
 function isOpen() { return !!overlay?.classList.contains("open"); }
 
@@ -54,9 +121,11 @@ window.addEventListener("message", (ev) => {
   switch (d.type) {
     case "ready": {
       frameReady = true;
-      frame.contentWindow.postMessage({ src: "csm-host", type: "init", isGM: game.user.isGM, wb: wbOk(), group: null, fleet: game.settings.get(MOD, "fleet") || { units: {}, fog: true }, ...gmGroupsInfo() }, "*");
-      const q = pending.splice(0); q.forEach(m => frame.contentWindow.postMessage({ src: "csm-host", ...m }, "*"));
-      if (!isOpen()) post({ type: "hidden" });
+      suspended = false;
+      fleetDirty = false;
+      terraDirty = true;
+      post({ ...fleetMsg(), type: "init", wb: wbOk(), group: null });
+      syncVisibility();
       break;
     }
     case "close": close(); break;
@@ -74,6 +143,9 @@ window.addEventListener("message", (ev) => {
       game.socket.emit(SOCKET, { type: "show", lvl: d.lvl, view: d.view });
       ui.notifications?.info("Carte stellaire montrée aux joueurs.");
       break;
+    case "terra-open": { const T = terraApi(); if (!T) break; minimize(true); const a = T.open(d.map, d.feat || null); if (!d.feat && d.at) setTimeout(() => { try { a.tgt.x = d.at[0]; a.tgt.y = d.at[1]; a.tgt.z = a.zFit() * 3; a.dirty = true; } catch (e) { console.debug("carte-stellaire-manhwa", e); } }, 500); break; }
+    /* la fenêtre de liaison s'ouvrait derrière la carte en plein écran : on réduit la carte le temps du choix, puis on la rouvre */
+    case "terra-link": { const T = terraApi(); if (!T) { ui.notifications.warn("Active le module « Carte Terrestre - Manhwa » pour relier une carte."); break; } if (!game.user.isGM) break; minimize(true); Promise.resolve(T.linkPlanet(d.key, d.name)).finally(() => minimize(false)); break; }
     case "open-world": {
       const api = wbApi(); if (!api?.open || !wbOk()) break;
       close(); api.open(d.world);
@@ -95,7 +167,7 @@ Hooks.once("init", () => {
   });
   game.settings.register(MOD, "fleet", {
     scope: "world", config: false, type: Object, default: { units: {}, fog: true },
-    onChange: () => post(fleetMsg())
+    onChange: refreshFleet
   });
   game.modules.get(MOD).api = { open, close, isOpen, show: (lvl, view) => { if (game.user.isGM) game.socket.emit(SOCKET, { type: "show", lvl, view }); } };
 });
@@ -107,7 +179,8 @@ Hooks.once("ready", () => {
     if (d?.type === "show" && !game.user.isGM) open({ lvl: d.lvl, view: d.view });
     if (d?.type === "show-trip" && !game.user.isGM) { open(); post({ type: "play-trip", gid: d.gid, trip: d.trip }); }
   });
-  Hooks.on("manhwaGmGroups", () => post(fleetMsg()));
+  Hooks.on("manhwaGmGroups", refreshFleet);
+  Hooks.on("terraChange", refreshTerra);
   /* migration : l'ancien marqueur « Groupe » devient la position du premier Groupe MJ */
   if (game.user.isGM) { try { const f = game.settings.get(MOD, "fleet") || {}; const g = game.settings.get(MOD, "group") || {};
     if (!Object.keys(f.units || {}).length && g.loc) { const gid = gmGroupsInfo().groups[0]?.id || "_main"; const pos = { ...g.loc, x: +g.x, y: +g.y }; const seen = { g: {}, s: {}, p: {} }; if (pos.eos) seen.g.eos = 1; if (pos.gal) seen.g[pos.gal] = 1; if (pos.sys) seen.s[`${pos.gal}|${pos.sys}`] = 1;
