@@ -1,0 +1,62 @@
+name: Publication Carte stellaire 2.4.0
+on:
+  push:
+    branches: ['codex/publication-v2.4.0']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'blendbastien/carte-stellaire-manhwa' && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '5fb00dca8d939bdd878e3112ac8b6884ed362d49'
+          persist-credentials: false
+      - name: Vérifier les 43 fichiers et préparer le module Foundry
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "5fb00dca8d939bdd878e3112ac8b6884ed362d49"
+          test "$(git rev-parse HEAD^{tree})" = "3c0210965482fd4ec2f79fd8c66b287e2ddfefdb"
+          test "$(jq -r .version module.json)" = "2.4.0"
+          test "$(jq -r .id module.json)" = "carte-stellaire-manhwa"
+          test "$(jq -r .download module.json)" = "https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.4.0/carte-stellaire-manhwa.zip"
+          echo 'b3ab20dfd19cc8d7ee3c890dd87a13eab9e8736184c356d1ded6c9ab0a0356f1  module.json' | sha256sum --check
+          git archive --format=zip --prefix=carte-stellaire-manhwa/ -o carte-stellaire-manhwa.zip HEAD
+          unzip -tq carte-stellaire-manhwa.zip
+          unzip -q carte-stellaire-manhwa.zip -d "$RUNNER_TEMP/paquet"
+          mod="$RUNNER_TEMP/paquet/carte-stellaire-manhwa"
+          test "$(find "$mod" -type f | wc -l)" -eq 43
+          cmp module.json "$mod/module.json"
+          digest="$(cd "$mod" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)"
+          test "$digest" = "7ad8df403590fb564d95be9129bd2ef919a605b6f1b760c6b0a8b60501d323a9"
+          sha256sum module.json carte-stellaire-manhwa.zip
+      - name: Publier la carte pour Foundry VTT 13 et The Forge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/blendbastien/carte-stellaire-manhwa/git/ref/heads/main --jq .object.sha)" = "5fb00dca8d939bdd878e3112ac8b6884ed362d49"
+          test "$(gh api repos/blendbastien/carte-stellaire-manhwa/releases/latest --jq .tag_name)" = "v2.2.1"
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          ## La vue orbitale de The Last Horizon
+
+          - Sur **Astropolis**, faites pivoter le globe pour découvrir les cyclones, les villes de nuit et les aurores polaires. Découvrez aussi les anneaux de **Noctemar** et les fissures lumineuses de **New Londinium**.
+          - **Consulter la fiche** ouvre les détails du monde. La touche **H** masque ou rétablit les repères sur votre écran. Le brouillard d’exploration reste actif.
+          - Les commandes s’adaptent aux petites fenêtres. La carte suspend le rendu quand elle est réduite. Les stations orbitales et les vaisseaux partagent davantage de calculs.
+          - Les données des 19 galaxies et l’identifiant du module sont conservés.
+
+          **Foundry VTT 13** · [Manifeste pour The Forge](https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.4.0/module.json)
+
+          Si vous utilisiez la version d’essai 2.4.0, réinstallez le module avec ce manifeste. Les deux paquets portent le même numéro.
+
+          Tests locaux sous Chromium avec l’hôte Foundry simulé. Le fonctionnement en partie sur The Forge reste à confirmer.
+          NOTES
+          gh release create v2.4.0 module.json carte-stellaire-manhwa.zip --target 5fb00dca8d939bdd878e3112ac8b6884ed362d49 --title "Carte stellaire 2.4.0 · Vue orbitale" --notes-file "$RUNNER_TEMP/notes.md" --latest
+          gh release view v2.4.0 --json tagName,isDraft,assets,url
+          gh release download v2.4.0 --dir "$RUNNER_TEMP/controle"
+          cmp module.json "$RUNNER_TEMP/controle/module.json"
+          cmp carte-stellaire-manhwa.zip "$RUNNER_TEMP/controle/carte-stellaire-manhwa.zip"
