@@ -1,8 +1,8 @@
 {
   "id": "carte-stellaire-manhwa",
   "title": "Carte Stellaire - Manhwa",
-  "description": "Carte stellaire de The Last Horizon en 3D. Parcourez les 19 galaxies, leurs systèmes et leurs planètes. Faites pivoter les globes, découvrez les villes de nuit et explorez les lunes. La touche H masque les repères sur votre écran. La carte gère la flotte des groupes MJ, les itinéraires et le brouillard d’exploration. Le module Carte Terrestre permet d’ouvrir les surfaces liées.",
-  "version": "2.4.0",
+  "description": "Carte stellaire de The Last Horizon en 3D. Parcourez les 19 galaxies, leurs systèmes et leurs planètes. Observez les phénomènes stellaires et les stations en orbite. Faites pivoter les globes, découvrez les villes de nuit et explorez les lunes. La touche H masque les repères sur votre écran. La carte gère la flotte des groupes MJ, les itinéraires et le brouillard d’exploration.",
+  "version": "2.5.0",
   "authors": [
     {
       "name": "Bastien"
@@ -22,10 +22,6 @@
   "relationships": {
     "recommends": [
       {
-        "id": "carte-terrestre-manhwa",
-        "type": "module"
-      },
-      {
         "id": "manhwa-sheet",
         "type": "system",
         "compatibility": {
@@ -37,5 +33,5 @@
   "languages": [],
   "manifest": "https://github.com/blendbastien/carte-stellaire-manhwa/releases/latest/download/module.json",
   "url": "https://github.com/blendbastien/carte-stellaire-manhwa",
-  "download": "https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.4.0/carte-stellaire-manhwa.zip"
+  "download": "https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.5.0/carte-stellaire-manhwa.zip"
 }
