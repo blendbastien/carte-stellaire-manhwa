@@ -1,14 +1,22 @@
 # Carte stellaire de The Last Horizon
 
-**Version 2.6.0 pour Foundry VTT 13**
+**Version 2.7.0 pour Foundry VTT 13**
 
 ## Installation et mise à jour
 
 - [Manifeste de mise à jour pour The Forge et Foundry VTT](https://github.com/blendbastien/carte-stellaire-manhwa/releases/latest/download/module.json)
-- [Manifeste de la version 2.6.0](https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.6.0/module.json)
-- [Archive de la version 2.6.0](https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.6.0/carte-stellaire-manhwa.zip)
+- [Manifeste de la version 2.7.0](https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.7.0/module.json)
+- [Archive de la version 2.7.0](https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.7.0/carte-stellaire-manhwa.zip)
 
 Dans The Forge, collez le lien du manifeste dans **Bazaar → Install from Manifest**. Relancez le monde après la mise à jour.
+
+## De l’orbite à la surface
+
+Cliquez sur une planète dans un système pour vous mettre en orbite. Cliquez sur le globe ou sur **Vue terrestre** pour descendre. Glissez sur le globe pour le faire pivoter sans changer de vue. Utilisez **Retour** ou **Échap** pour retrouver votre cadrage précédent.
+
+- Les mondes principaux et les huit planètes du Système solaire ont leurs propres panoramas. Les autres mondes partagent des illustrations par biome. La carte charge le paysage demandé parmi 34 illustrations locales. Les géantes gazeuses s’observent dans la haute atmosphère.
+- La météo, les particules et les lumières s’arrêtent avec la pause. La touche **H** masque le titre et les repères. Le MJ peut montrer cette vue aux joueurs.
+- Le bouton au livre ouvre la fiche. Les rapports stellaires ont été supprimés. La vue terrestre est intégrée à la carte stellaire et fonctionne indépendamment du module de carte terrestre.
 
 ## Aux confins du Réseau
 
@@ -23,12 +31,12 @@ Les anciennes balises extérieures restent enregistrées à leurs coordonnées d
 - Appuyez sur **/** pour chercher un lieu. Choisissez un résultat avec les flèches et validez avec **Entrée**.
 - Survolez la **Terre** dans le **Système solaire** pour éclairer sa trajectoire. Les sillages colorés suivent le mouvement des huit planètes.
 - Depuis **Inertia**, cliquez sur **Vulcanis** pour voir ses forges de nuit. Saisissez le globe pour le faire pivoter et utilisez la molette pour vous rapprocher.
-- Suivez les 900 comètes de **La Cohorte** depuis la galaxie puis cliquez sur l’essaim pour observer les noyaux changer de formation. Leurs traînées se courbent au fil du vol. La commande **Retour** de la barre d’outils permet de quitter l’observation.
+- Suivez les 900 comètes de **La Cohorte** depuis la galaxie puis cliquez sur l’essaim pour observer les noyaux changer de formation. Leurs traînées se courbent au fil du vol. Les noms et les cibles des cinq comètes et essaims suivent le noyau principal, y compris au zoom. La commande **Retour** de la barre d’outils permet de quitter l’observation.
 - Appuyez sur **H** en dehors de la recherche pour masquer ou rétablir les repères sur votre écran. Le brouillard d’exploration reste actif.
 
 ## Rendu
 
-Les planètes, les lunes et les stations visibles depuis un autre monde reprennent les modèles de la vue rapprochée. Les étoiles des 174 systèmes et les 68 phénomènes galactiques ont été retravaillés à plusieurs distances.
+Les planètes, les lunes et les stations visibles depuis un autre monde reprennent les modèles de la vue rapprochée. Les étoiles des 174 systèmes et les 68 phénomènes galactiques conservent leurs caractéristiques au changement de distance. Le **Cœur éteint**, dans la Galaxie de Sang, garde son disque rouge incliné en observation rapprochée.
 
 Les voyages utilisent un seul calque d’étoiles réutilisable. La durée varie selon la destination et le sens du trajet. La pause et le réglage de réduction des animations de votre appareil permettent de changer de vue immédiatement. Le rendu se suspend quand la carte est réduite.
 

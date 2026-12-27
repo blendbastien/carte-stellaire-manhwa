@@ -369,3 +369,56 @@
   #cm-svg:not(.z2) .cm-gx.home .gx-nm{display:none}
   #cm-svg:not(.z2) .cm-gx .gx-world{font-size:77px}
 }
+
+/* Le globe, le cartouche et le dernier onglet donnent accès au même paysage. */
+#cov-map #orbite .orb-actions{
+  display:flex;align-items:stretch;gap:7px;pointer-events:none;
+  margin-top:clamp(14px,3.2vh,34px);font:600 clamp(12px,.98vw,16px)/1.2 Rajdhani,sans-serif
+}
+#cov-map #orbite .orb-actions button{
+  display:inline-flex;align-items:center;justify-content:center;gap:.85em;
+  position:static;transform:none;margin:0;height:3.1em;width:auto;cursor:pointer;pointer-events:auto;
+  color:#ffe4b6;border:1px solid #e8c79096;border-radius:2px;
+  background:linear-gradient(108deg,#523c246e,#091124db);
+  font:inherit;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap;
+  padding:0 1.05em;transition:background .18s,color .18s
+}
+#cov-map #orbite .orb-actions .orb-dossier{color:#d8e9ff;border-color:#bddcfe52;padding:0;width:3.1em;background:#0a132785}
+#cov-map #orbite .orb-actions svg{display:block;width:1.55em;height:1.55em;margin:0}
+#cov-map #orbite .orb-actions button:is(:hover,:focus-visible){background:#ffe5b6;color:#111830;outline:1px solid #fff5dc;outline-offset:3px}
+#cov-map[data-echelle=surface] #cm-svg{position:relative;z-index:1;background:transparent!important}
+#cov-map[data-echelle=surface] #cm-fx{visibility:hidden}
+#cov-map #paysage{
+  position:absolute;inset:0;pointer-events:none;isolation:isolate;overflow:hidden;
+  background:radial-gradient(ellipse at 60% 68%,color-mix(in srgb,var(--soleil) 21%,#151f38),#040916 84%);
+  display:flex;align-items:center;justify-content:center;z-index:0
+}
+#paysage .paysage-art{position:relative;flex:none;transform-origin:center}
+#paysage :is(img,canvas){position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+#paysage canvas{mix-blend-mode:screen}
+#paysage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#03071ec9,transparent 17%,transparent 68%,#02091cbd),linear-gradient(90deg,#0307165c,transparent 11%)}
+#paysage .paysage-nom{position:absolute;left:clamp(66px,7vw,175px);bottom:clamp(81px,13vh,160px);z-index:1;max-width:min(72vw,920px);color:white;text-shadow:0 2px 6px #000b,0 1px 15px #010619}
+#paysage .paysage-nom span{display:flex;align-items:center;gap:1em;font:600 clamp(12px,1vw,17px) Rajdhani,sans-serif;text-transform:uppercase;letter-spacing:.26em;color:color-mix(in srgb,var(--soleil) 60%,#fff)}
+#paysage .paysage-nom span::before{content:"";display:inline-block;width:6px;height:6px;background:currentColor;box-shadow:0 0 11px currentColor;transform:rotate(45deg)}
+#paysage .paysage-nom span::after{content:"";width:85px;height:1px;background:linear-gradient(90deg,currentColor,transparent)}
+#paysage .paysage-nom strong{display:block;font:600 clamp(26px,3.7vw,72px)/1.13 Cinzel,serif;letter-spacing:.055em;text-wrap:balance;overflow-wrap:anywhere;margin-top:.16em}
+#cov-map:is(.atlas-cinema,.csm-flpick) #paysage .paysage-nom{visibility:hidden}
+#cov-map.atlas-cinema #paysage::after{display:none}
+#cov-map[data-echelle=surface] #cm-ctrl{background:#040b1ac4}
+@media (max-width:895px),(max-height:520px){
+  #cov-map #orbite .orb-actions{margin-top:11px;font-size:11px}
+  #cov-map #orbite .orb-actions button{letter-spacing:.065em;gap:.5em;padding:0 .72em}
+}
+@media (max-aspect-ratio:1/1){
+  #cov-map #orbite .orb-actions{position:absolute;top:calc(100% + 45vw);left:50%;transform:translateX(-50%);margin:0}
+}
+@media (max-width:600px){
+  #cov-map #cm-tabs.has-land{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:465px;width:calc(100vw - 16px);padding:0;gap:0}
+  #cov-map #cm-tabs.has-land b,#cov-map #cm-tabs.has-land .tab i{display:none}
+  #cov-map #cm-tabs.has-land .tab{font-size:clamp(9px,2.4vw,12px);padding:0 1px;letter-spacing:.035em;justify-content:center}
+  #paysage .paysage-nom{left:10%;bottom:85px;max-width:83%}
+}
+@media(max-height:460px){
+  #paysage .paysage-nom{left:65px;bottom:54px}
+  #paysage .paysage-nom strong{font-size:22px}
+}

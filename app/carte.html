@@ -469,33 +469,6 @@ body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
 .cm-min:hover .cdn{filter:drop-shadow(0 0 10px var(--gc));}
 .cm-ship{animation:cmShip 30s ease-in-out infinite;}
 @keyframes cmShip{0%,100%{transform:translate(0,0);}25%{transform:translate(26px,-14px);}50%{transform:translate(8px,20px);}75%{transform:translate(-20px,6px);}}
-.qz-overlay{position:fixed;inset:0;background:#02030adf;backdrop-filter:blur(5px);z-index:600;display:none;align-items:center;justify-content:center;padding:20px;}
-.qz-overlay.open{display:flex;}
-.qz-close{float:right;background:none;border:none;color:#5a6a9a;font-size:16px;cursor:pointer;padding:2px 6px;}
-.qz-close:hover{color:#fff;}
-@keyframes modalIn{from{opacity:0;transform:translateY(16px) scale(.97);}to{opacity:1;transform:none;}}
-.cm-rep{width:520px;max-width:100%;background:linear-gradient(170deg,#0b1024,#070a18);border:1px solid #3a4a80;border-top:3px solid #00d4ff;border-radius:16px;padding:26px 30px;box-shadow:0 30px 90px #000d,0 0 50px #00d4ff18;animation:modalIn .22s ease;}
-.cr-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;}
-.cr-code{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.28em;color:#5a7ab0;}
-.cr-st{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.2em;padding:3px 10px;border:1px solid #ff8050;color:#ff9868;border-radius:4px;}
-.cr-name{font-family:'Cinzel',serif;font-size:26px;font-weight:900;letter-spacing:.08em;color:#eef2ff;}
-.cr-type{font-family:'Josefin Sans',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.28em;color:#00d4ff;margin:4px 0 16px;text-shadow:0 0 10px #00d4ff55;}
-.cr-row{margin-bottom:12px;}
-.cr-row span{display:block;font-family:'Josefin Sans',sans-serif;font-size:9px;font-weight:700;letter-spacing:.24em;color:#5a6a9a;margin-bottom:3px;}
-.cr-row p{font-family:'Josefin Sans',sans-serif;font-size:14px;font-weight:500;line-height:1.6;color:#d6ddf2;}
-.cr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0;}
-.cr-cell{background:#0d1330;border:1px solid #26325c;border-radius:9px;padding:9px 11px;}
-.cr-cell span{display:block;font-family:'Josefin Sans',sans-serif;font-size:8px;font-weight:700;letter-spacing:.2em;color:#5a6a9a;margin-bottom:4px;}
-.cr-cell b{font-family:'Share Tech Mono',monospace;font-size:11px;color:#cfe0ff;}
-.cr-note{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15.5px;line-height:1.6;color:#9aa8d0;border-left:2px solid #3a4a80;padding-left:14px;margin:14px 0;}
-.cr-foot{font-family:'Share Tech Mono',monospace;font-size:8.5px;letter-spacing:.25em;color:#3c4c78;text-align:right;}
-@media(max-width:560px){.cr-grid{grid-template-columns:1fr;}}
-#cm-tip{position:absolute;display:none;max-width:290px;background:#080c1cf2;border:1px solid #3a4a80;border-left:3px solid var(--tc,#00d4ff);border-radius:10px;padding:11px 14px;z-index:10;pointer-events:none;box-shadow:0 12px 40px #000c;backdrop-filter:blur(6px);}
-#cm-tip .t-code{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.2em;color:#6a7aa8;}
-#cm-tip .t-name{font-family:'Cinzel',serif;font-size:15px;font-weight:900;letter-spacing:.08em;color:#eef2ff;margin:2px 0 5px;}
-#cm-tip .t-spec{font-family:'Josefin Sans',sans-serif;font-size:11.5px;line-height:1.55;color:#c2cbec;}
-#cm-tip .t-evt{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12.5px;color:#8a96c0;margin-top:5px;}
-#cm-tip .t-st{display:inline-block;margin-top:7px;font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.2em;padding:2px 8px;border:1px solid #ff8050;color:#ff9868;border-radius:3px;}
 .cm-node{cursor:pointer;}
 .cm-node circle.halo{fill:var(--cc);opacity:.13;transition:opacity .2s,r .2s;}
 .cm-node circle.core{fill:#05070f;stroke:var(--cc);stroke-width:1.6;filter:drop-shadow(0 0 7px var(--cc));transition:all .2s;}
@@ -1450,13 +1423,16 @@ body.cm-fullbody{overflow:hidden;}
 .cm-ph{cursor:pointer;} .cm-ph .ph-nm{fill:#dfe8ff;font-family:'Cinzel',serif;font-size:24px;letter-spacing:.2em;text-anchor:middle;font-weight:700;paint-order:stroke;stroke:#05070f;stroke-width:5px;}
 .cm-ph .ph-tag{fill:#7a8ab8;font-family:'Share Tech Mono',monospace;font-size:14px;letter-spacing:.24em;text-anchor:middle;paint-order:stroke;stroke:#05070f;stroke-width:4px;}
 .cm-ph:hover .ph-nm,.cm-ph.focus .ph-nm{fill:#fff;text-shadow:0 0 14px var(--pc,#fff);}
-.ph-spin{animation:cmSpin 30s linear infinite;} .ph-disk{animation:cmSpin 50s linear infinite;} .ph-orbit{animation:cmSpin 18s linear infinite;} .ph-belt{animation:cmSpin 200s linear infinite;} .ph-comet{animation:cmSpin 120s linear infinite;} .ph-mega{animation:cmSpin 240s linear infinite;} .ph-comp-o{animation:cmSpin 40s linear infinite;}
+.ph-spin{animation:cmSpin 30s linear infinite;} .ph-disk{animation:cmSpin 50s linear infinite;} .ph-orbit{animation:cmSpin 18s linear infinite;} .ph-belt{animation:cmSpin 200s linear infinite;} .ph-mega{animation:cmSpin 240s linear infinite;} .ph-comp-o{animation:cmSpin 40s linear infinite;}
 .ph-pulse{animation:phPulse 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center;} @keyframes phPulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.12);opacity:.7;}}
 .ph-ring{animation:cmSpin 26s linear infinite;transform-box:fill-box;transform-origin:center;}
 .ph-jet{animation:phPulse 6s ease-in-out infinite;}
 .ph-err{fill:#ffb0ff;font-family:'Share Tech Mono',monospace;font-size:16px;text-anchor:middle;animation:bitBlink 2.6s steps(2) infinite;}
+/* Le calque interactif des comètes ne doit jamais tourner autour de l'origine du SVG. */
+.comet-target{transform:scale(var(--comet-zoom,1))}
+#cov-map.csm-gl .ph-space .comet-sky{display:none}
 .ph-comp{cursor:pointer;} .ph-comp .cd{font-size:15px;fill:#cfd8f5;} .ph-comp:hover .cd{fill:#fff;}
-.cm-noanim .ph-spin,.cm-noanim .ph-disk,.cm-noanim .ph-orbit,.cm-noanim .ph-belt,.cm-noanim .ph-comet,.cm-noanim .ph-mega,.cm-noanim .ph-pulse,.cm-noanim .ph-ring,.cm-noanim .ph-comp-o,.cm-noanim .sz-plate,.cm-noanim .sz-debris{animation:none;}
+.cm-noanim .ph-spin,.cm-noanim .ph-disk,.cm-noanim .ph-orbit,.cm-noanim .ph-belt,.cm-noanim .ph-mega,.cm-noanim .ph-pulse,.cm-noanim .ph-ring,.cm-noanim .ph-comp-o,.cm-noanim .sz-plate,.cm-noanim .sz-debris{animation:none;}
 /* système : jumelles */
 .twin-link{animation:bitBlink 3s steps(2) infinite;} .sy-pl.twin .hint{fill:#8a96c8;}
 .pl-twin .nm{fill:#fff;font-family:'Orbitron',sans-serif;font-size:34px;letter-spacing:.24em;text-anchor:middle;font-weight:700;} .pl-twin .hint{fill:#8a96c8;font-family:'Share Tech Mono',monospace;font-size:15px;letter-spacing:.2em;text-anchor:middle;}
@@ -1573,7 +1549,7 @@ body.cm-fullbody{overflow:hidden;}
 #cm-transit .tr-dest small,#cm-transit .tr-cols span,#cm-transit .tr-foot{color:#a8b4d8;}
 /* lisibilité : anciens textes bleu foncé sur fond foncé remontés */
 .cov-eyebrow{color:#7f9fd0 !important;} .cov-foot{color:#7f93c4 !important;} .op-l2{color:#8aa3d6 !important;} .op-skip{color:#8aa3d6 !important;}
-.cr-row span,.cr-cell span{color:#9eaed6 !important;} .cr-foot{color:#8a9ac8 !important;}
+
 .ed-close,.ed-f label,.ed-item-idx,.ed-item-del,.ed-autosave{color:#8a94c0 !important;}
 #cm-crumb i{color:#6f7fae !important;} #cm-tabs b{color:#7f8fbf !important;} .sr-empty,.navsearch-wrap::before{color:#8a94c0 !important;}
 #cm-ctrl button.off i,#cm-ctrl button.off span,#cm-ctrl button[data-amb].off span{color:#7a86ad !important;}
@@ -2030,10 +2006,9 @@ body.csm-body #cov-map.csm-gl #cm-svg{position:relative;z-index:1;background:tra
 #csm-astre .as-comp{flex-direction:column;gap:6px;transform:translate(-50%,-28px)}
 #csm-astre .as-comp i{width:56px;height:56px}
 
-</style><link rel="stylesheet" href="../styles/atlas.css?v=2.6.0"></head>
+</style><link rel="stylesheet" href="../styles/atlas.css?v=2.7.0"></head>
 <body class="csm-body">
-<div class="qz-overlay" id="cm-rep-ov" onclick="if(event.target===this)cmRepClose()"><div class="cm-rep" id="cm-rep"></div></div>
-<div id="cov-map" class="on immersive"><div id="cm-tip"></div></div>
+<div id="cov-map" class="on immersive"></div>
 <div id="csm-boot"><div class="ring"></div><div class="t">CARTE STELLAIRE</div><div class="s">ALIGNEMENT DES RELEVÉS…</div></div>
 <script>var CM_DATA={"MOONSHIELD":{"g":"#9fd8ff","n":"Moonshield","t":"MONDE EFFONDRÉ","s":"Le Ravageur Zephyro perça la coquille et frappa le cœur : le monde s'écrasa sur son propre poids (an 7658)","e":"Tous les fragments de mémoria sauvés par le Jardin des Souvenirs","st":"","m":"—","a":"MÉMORIEL","p":"0 (mémoire préservée)","o":"Il renaîtra dans la Remembrance."},"JG-2154":{"g":"#ffd070","n":"Selva","t":"LUNE-JUNGLE","s":"Flore neurale connectée en un seul esprit","e":"Conflit minier gelé par traité","st":"","m":"MODÉRÉE","a":"RESTREINT","p":"Indigène + comptoirs","o":"La forêt vous compte dès l'atterrissage."},"XN-0426":{"g":"#ff7050","n":"Aceron","t":"COLONIE PERDUE","s":"Signal d'origine non identifiée","e":"Contact perdu — approche interdite","st":"INTERDIT","m":"CRITIQUE","a":"IMPOSSIBLE","p":"Officiellement : 0","o":"Le signal continue d'émettre. Personne ne répond."},"ST-0003":{"g":"#c88dff","n":"Trisole","t":"SYSTÈME TRISOLAIRE","s":"Hibernation forcée durant les ères chaotiques","e":"A cessé d'émettre — volontairement","st":"SILENCE","m":"INCONNUE","a":"IMPOSSIBLE","p":"Inconnue","o":"Leur dernier message : « N'écoutez plus. »"},"TP-1963":{"g":"#c88dff","n":"Intempora","t":"MONDE HORS-TEMPS","s":"Anciens maîtres du voyage temporel","e":"Verrouillage auto-imposé","st":"VERROUILLÉ","m":"INCONNUE","a":"IMPOSSIBLE","p":"Figée","o":"Les horloges s'arrêtent à 12 années-lumière."},"WL-0845":{"g":"#9aa8c8","n":"Parades","t":"ÎLE FORTIFIÉE","s":"Triples murailles ; géants scellés dans les murs","e":"Rideau d'information total","st":"","m":"ÉLEVÉE","a":"INTERDIT","p":"Insulaire","o":"Les murs sont plus habités que la ville."},"AB-0117":{"g":"#7de89a","n":"Le Gouffre","t":"PUITS-MONDE","s":"Reliques remontées à prix d'or","e":"Malédiction de la remontée confirmée","st":"","m":"CRITIQUE","a":"LIBRE","p":"Villes de bordure","o":"Plus on descend, moins on peut revenir. Tout le monde descend."},"SM-2199":{"g":"#c88dff","n":"La Trame","t":"MONDE SIMULÉ","s":"Population inconsciente de vivre une simulation","e":"Évasions signalées — démenties","st":"","m":"MODÉRÉE","a":"RESTREINT","p":"Simulée : ~8 mds","o":"Ne réveillez personne. C'est dans la charte."},"RQ-1938":{"g":"#9aa8c8","n":"Kryel","t":"MONDE DÉTRUIT","s":"Champ de débris cristallins récupérables","e":"Un unique survivant recensé","st":"DISPARU","m":"FAIBLE","a":"LIBRE","p":"1","o":"Le survivant refuse toujours l'entretien."},"DV-0007":{"g":"#ffd070","n":"Septerre","t":"MONDE THÉOCRATIQUE","s":"Sept éléments, sept trônes divins","e":"Les dieux répondent encore","st":"","m":"MODÉRÉE","a":"LIBRE","p":"~3 milliards","o":"Les prières y ont un accusé de réception."},"WR-4004":{"g":"#ff7050","n":"Bellum","t":"MONDE EN GUERRE","s":"Économie de guerre florissante","e":"Portails sombres récurrents","st":"","m":"CRITIQUE","a":"PAYANT","p":"En baisse","o":"Les deux camps achètent aux mêmes marchands."},"GL-1996":{"g":"#9aa8c8","n":"Hivernia","t":"MONDE DE GLACE","s":"Hivers longs de plusieurs années ; muraille continentale","e":"Le mur a chanté — an 996","st":"","m":"ÉLEVÉE","a":"RESTREINT","p":"Clans dispersés","o":"Ce qui vit au nord du mur n'a pas de nom officiel."},"AN-9450":{"g":"#9aa8c8","n":"Automne","t":"MONDE POST-HUMAIN","s":"Machines et androïdes se disputent une humanité absente","e":"Boucle de guerre n°14 en cours","st":"","m":"MODÉRÉE","a":"LIBRE","p":"0 humain vérifié","o":"Les deux camps se battent pour des ordres que plus personne ne donne."},"VT-0797":{"g":"#ffd070","n":"Vitalis","t":"MONDE-RÉSERVOIR","s":"Énergie vitale pompée au cœur de la planète","e":"Météore dévié de justesse","st":"","m":"MODÉRÉE","a":"RESTREINT","p":"~7 milliards","o":"La planète a une date de péremption. Elle est connue. Elle est proche."},"LG-2265":{"g":"#6ab8ff","n":"Logica","t":"MONOSOCIÉTÉ RATIONNELLE","s":"Émotions ritualisées, logique constitutionnelle","e":"Premier contact réussi","st":"","m":"FAIBLE","a":"LIBRE","p":"~4 milliards","o":"Le rire y est un art martial."},"DR-7777":{"g":"#c88dff","n":"Rêverie","t":"MONDE-RÊVE","s":"On y dort pour y vivre ; fête perpétuelle","e":"Les rêves ont commencé à facturer","st":"","m":"MODÉRÉE","a":"PAYANT","p":"Endormie : ~2 mds","o":"Lisez les conditions d'utilisation avant de fermer les yeux."},"GT-1207":{"g":"#7de89a","n":"Seuil","t":"MONDE À PORTAILS","s":"Donjons émergents ; chasseurs classés par lettre","e":"Un rang E vient de demander un re-test","st":"","m":"ÉLEVÉE","a":"LIBRE","p":"~8 milliards","o":"Les assurances ne couvrent plus les réveils tardifs."},"TW-0001":{"g":"#7de89a","n":"La Tour","t":"TOUR-MONDE","s":"Chaque étage impose ses règles et ses gardiens","e":"« Montez, et tout vous sera accordé »","st":"","m":"ÉLEVÉE","a":"SUR ÉPREUVE","p":"Par étage","o":"Personne n'a jamais redescendu l'escalier de service."},"AR-0419":{"g":"#7de89a","n":"L'Arène","t":"MONDE-TOURNOI","s":"Les champions empruntent la force de dieux oubliés","e":"Finale suspendue depuis trois ans","st":"","m":"ÉLEVÉE","a":"LIBRE","p":"Spectatrice","o":"Les dieux parient aussi. Entre eux. Sur vous."},"IZUMO":{"g":"#e86a8a","n":"Izumo","t":"PLAINE DES SABRES","s":"Douze Lames-Édits forgées de 70 033 lames brisées et des corps des kami abattus","e":"Jumelle de Takamagahara sous le grand soleil noir","st":"","m":"ÉTEINTE","a":"PÈLERINAGE","p":"0 — un cimetière de sabres","o":"Tout commença par les hommes…"},"HM-0312":{"g":"#ff7050","n":"Désirs","t":"MONDE MUTAGÈNE","s":"Les habitants se muent en monstres façonnés par leurs obsessions","e":"Un immeuble résiste toujours","st":"QUARANTAINE","m":"CRITIQUE","a":"IMPOSSIBLE","p":"En mutation","o":"Le confinement tient tant que personne ne désire en sortir."},"BD-1114":{"g":"#6ab8ff","n":"Double","t":"MONDE DU DOUBLE","s":"Un second corps pour chacun ; marché noir d'apparences","e":"Un corps « parfait » vendu à perte","st":"","m":"FAIBLE","a":"LIBRE","p":"×2 par citoyen","o":"Les statistiques de population y sont un débat théologique."},"IM-4850":{"g":"#6ab8ff","n":"Cour d'Émail","t":"EMPIRE D'ÉTIQUETTE","s":"Diplomatie totale ; un divorce impérial redessine les alliances","e":"La nouvelle impératrice sourit trop","st":"","m":"FAIBLE","a":"SUR INVITATION","p":"Aristocratie dense","o":"Une révérence ratée y a déjà déclenché deux guerres."},"MR-0088":{"g":"#7de89a","n":"Murim","t":"CONTINENT MARTIAL","s":"Sectes rivales, techniques jalousement scellées","e":"Le Démon Céleste est revenu. Encore.","st":"","m":"ÉLEVÉE","a":"LIBRE","p":"Sectes + clans","o":"On y règle tout en duel. Y compris les additions."},"RC-0301":{"g":"#6ab8ff","n":"Vélocité","t":"MONDE DE COURSES","s":"Tout s'y règle en course ; les crews possèdent les rues la nuit","e":"Record battu — pilote introuvable","st":"","m":"MODÉRÉE","a":"LIBRE","p":"Urbaine dense","o":"Les feux rouges y sont décoratifs."},"CT-2008":{"g":"#c88dff","n":"Contention","t":"SITE DE CONFINEMENT","s":"Entités anormales confinées, gérées, monétisées","e":"Brèche de niveau maximal — démentie","st":"CONFINEMENT","m":"CRITIQUE","a":"INTERDIT","p":"Employés sous contrat","o":"L'énergie de vos cauchemars éclaire trois systèmes."},"LB-7041":{"g":"#c88dff","n":"L'Index","t":"BIBLIOTHÈQUE-MONDE","s":"Chaque vie est un livre en cours d'écriture","e":"Des pages blanches apparaissent","st":"","m":"MODÉRÉE","a":"SUR RENDEZ-VOUS","p":"Lectorat permanent","o":"On peut y consulter sa propre fin. Personne ne le fait deux fois."},"ADLIVUN":{"g":"#cfc4f0","n":"Adlivun","t":"MONDE-DIAMANT CALCINÉ","s":"Berceau de Shatteron, l'Aion de la Destruction — un orbe d'obsidienne depuis son ascension","e":"Jadis ravagé par la Guerre de l'Empereur et le Fléau de l'Essaim","st":"","m":"ABSOLUE","a":"INTERDIT","p":"0","o":"Le diamant a brûlé de l'intérieur."},"MI-0808":{"g":"#c88dff","n":"Tain","t":"MONDE-MIROIR","s":"Chaque être a un reflet autonome ; miroirs-frontières gardés","e":"Un reflet a demandé l'asile","st":"","m":"MODÉRÉE","a":"RESTREINT","p":"×2, litigieux","o":"Ne saluez jamais votre reflet en premier."},"MU-2000":{"g":"#ffd070","n":"Accorde","t":"MONDE HARMONIQUE","s":"La matière répond à la musique ; cités accordées à l'aube","e":"Une note interdite a rasé une vallée","st":"","m":"ÉLEVÉE","a":"RESTREINT","p":"Chorale : ~1 md","o":"Le silence y est une arme de guerre réglementée."},"HV-1009":{"g":"#c88dff","n":"La Ruche","t":"CONSCIENCE COLLECTIVE","s":"L'individualité s'y dissout en douceur","e":"Taux de départ : zéro pour cent","st":"","m":"INCONNUE","a":"LIBRE (ENTRÉE)","p":"« Nous »","o":"Les visiteurs écrivent d'excellentes critiques. Tous. Mot pour mot."},"NX-0013":{"g":"#c88dff","n":"Rive Grise","t":"NÉCROPOLE-MONDE","s":"Là où les autres mondes enterrent leurs morts","e":"Une tombe s'est vidée","st":"","m":"INCONNUE","a":"CORTÈGES SEULS","p":"Gardiens sans visage","o":"On n'y parle qu'à voix basse. Même les moteurs."},"CS-7741":{"g":"#6ab8ff","n":"Le Félicité","t":"VAISSEAU-CASINO","s":"Casino itinérant ; on y mise devises, souvenirs et années","e":"Un joueur a gagné le vaisseau — il a relancé","st":"","m":"FAIBLE","a":"PAYANT","p":"Croisière : ~1 milliard","o":"La maison gagne toujours. La maison est très polie."},"LV-0933":{"g":"#ff7050","n":"Pyra","t":"MONDE DE LAVE","s":"Coulées continentales ; forges orbitales de métaux rares","e":"Une éruption a redessiné l'équateur","st":"","m":"ÉLEVÉE","a":"RESTREINT","p":"Forges : ~1 milliard","o":"Le sol a un horaire. Consultez-le."},"ZB-0028":{"g":"#ff7050","n":"Morne","t":"MONDE NÉCROSÉ","s":"Pandémie ambulante ; les morts n'y restent pas immobiles","e":"Une ville répond encore à la radio","st":"QUARANTAINE","m":"CRITIQUE","a":"IMPOSSIBLE","p":"« En mouvement »","o":"La fréquence 121.5 y diffuse toujours la météo."},"NEW LONDINIUM":{"g":"#d8b878","n":"New Londinium","t":"FORGE INDUSTRIELLE DE L'IBC","s":"Fumées perpétuelles, médecins à masques de bec, réclames projetées dans le ciel","e":"Forge et comptoir majeurs de la Préservation","st":"","m":"FAIBLE","a":"OUVERT (masque obligatoire)","p":"~14 milliards","o":"On y respire à crédit."},"TX-0440":{"g":"#ff7050","n":"Miasme","t":"MONDE TOXIQUE","s":"Brumes létales ; faune charognarde adaptée","e":"Une accalmie de 3 jours — inexpliquée","st":"","m":"ÉLEVÉE","a":"RESTREINT","p":"Masquée","o":"Les masques ne se retirent jamais. Même seuls. Surtout seuls."},"CR-8850":{"g":"#c88dff","n":"Prisme","t":"MONDE CRISTALLIN","s":"La lumière s'y piège ; extraction de lentilles parfaites","e":"Un horizon entier s'est mis à réfléchir","st":"","m":"MODÉRÉE","a":"RESTREINT","p":"Tailleurs : ~1 milliard","o":"N'y regardez jamais votre passé en face."},"SR-3311":{"g":"#ff7050","n":"Bourrasque","t":"MONDE DE TEMPÊTES","s":"Vents à briser l'acier ; cités souterraines","e":"L'accalmie n°8 811 a duré 11 minutes","st":"","m":"ÉLEVÉE","a":"FENÊTRES COURTES","p":"Enterrée : ~2 milliards","o":"On y mesure le courage en secondes de surface."},"AG-1150":{"g":"#6ab8ff","n":"Grenier","t":"MONDE AGRICOLE","s":"Nourrit vingt systèmes ; famine interdite par charte","e":"La récolte n'a jamais échoué. Jamais.","st":"","m":"FAIBLE","a":"LIBRE","p":"Fermière : ~1 md","o":"Personne ne demande ce qu'on enterre entre les sillons."},"JK-9090":{"g":"#9aa8c8","n":"Ferraille","t":"MONDE-DÉCHARGE","s":"Tout ce que la galaxie jette finit ici","e":"Un signal de détresse sous la pile n°77","st":"","m":"MODÉRÉE","a":"LIBRE","p":"Récupérateurs","o":"Parfois, ce qu'on jette est encore vivant. Parfois, il se souvient."},"HN-0666":{"g":"#7de89a","n":"Réserve","t":"MONDE-RÉSERVE","s":"Territoire de chasse privé des élites galactiques","e":"Le gibier s'est mis à acheter des armes","st":"","m":"ÉLEVÉE","a":"SUR LICENCE","p":"Gibier : variable","o":"Relisez le contrat : « chasseur » y est mal défini."},"KO-3140":{"g":"#ffab6e","n":"Kala-Omtar","t":"TERRE ORIGINELLE","s":"Berceau ancestral des Foxiens ; clans-familles étendus et mémoire orale parfaite","e":"Le Grand Exode vers Inertia — un clan sur trois est parti","st":"","m":"FAIBLE","a":"SUR PARRAINAGE","p":"~4 milliards","o":"Offenser un habitant, c'est offenser trois générations. Elles s'en souviendront toutes."},"VX-0101":{"g":"#ff9ad4","n":"Kalliste","t":"PRINCIPE · LA BEAUTÉ","s":"Chaque chose y tend vers sa forme parfaite ; la laideur y est un crime — de moins en moins bien défini","e":"Le miroir-capitale a refusé un reflet","st":"","m":"MODÉRÉE","a":"SUR CONCOURS","p":"~2 milliards","o":"On n'y vieillit pas. On y est retouché."},"VX-0202":{"g":"#b48cff","n":"Sibylle","t":"PRINCIPE · L'ÉNIGMATA","s":"Rien n'y est jamais confirmé ; la vérité y est une monnaie à taux flottant","e":"Trois versions officielles du même hier","st":"","m":"INCONNUE","a":"PEUT-ÊTRE","p":"Contestée","o":"Les cartes de ce monde se contredisent. Y compris celle-ci."},"VX-0303":{"g":"#d8dce8","n":"Ultima","t":"PRINCIPE · LA FINITUDE","s":"Tout y a une fin datée, affichée, célébrée — les choses comme les gens","e":"Le compte à rebours central a sauté un chiffre","st":"","m":"MODÉRÉE","a":"LIBRE","p":"~1 milliard (décroissant)","o":"On y planifie ses adieux dès la naissance. Les fêtes sont magnifiques."},"VX-0404":{"g":"#ff5a5a","n":"Ravage","t":"PRINCIPE · LA DESTRUCTION","s":"Rien n'y tient debout plus d'une saison ; démolir y est une forme de prière","e":"Un bâtiment refuse de s'effondrer depuis quarante ans","st":"","m":"CRITIQUE","a":"À VOS RISQUES","p":"Mobile : ~3 milliards","o":"Le seul monument permanent est une ruine. Entretenue."},"VX-0505":{"g":"#6ab8ff","n":"Rempart","t":"PRINCIPE · LA PRÉSERVATION","s":"Tout y est conservé, blindé, archivé — rien n'a le droit de disparaître","e":"Le Mur n°1 n'a jamais été terminé : on le protège aussi","st":"","m":"FAIBLE","a":"CONTRÔLÉ","p":"~6 milliards (recensées trois fois)","o":"Les objets perdus y sont un scandale d'État."},"VX-0606":{"g":"#7de89a","n":"Sève","t":"PRINCIPE · L'ABONDANCE","s":"La vie y repousse plus vite qu'on ne la fauche ; mourir y est très mal vu","e":"Un deuil a été déclaré illégal","st":"","m":"ÉLEVÉE","a":"LIBRE","p":"~12 milliards (et ça pousse)","o":"Les hôpitaux y sont des jardins. Les cimetières aussi. Les mêmes."},"TAKAMAGAHARA":{"g":"#ffe9b0","n":"Takamagahara","t":"ROYAUME DIVIN","s":"Séjour des kami descendus pour massacrer Izumo — leur autorité leur fut volée","st":"","e":"Éclairée par le grand soleil noir","m":"DIVINE","a":"NUL N'Y MONTE","p":"inconnue","o":"…et tout finira par les oni."},"VX-0808":{"g":"#c8b8ff","n":"Théorème","t":"PRINCIPE · L'ÉRUDITION","s":"Le savoir y prime sur la survie ; on y meurt volontiers pour une note de bas de page","e":"L'Équation Finale serait à trois lignes de sa conclusion","st":"","m":"MODÉRÉE","a":"SUR EXAMEN","p":"~3 milliards de thésards","o":"La bibliothèque a des quartiers interdits. Les bibliothécaires aussi."},"VX-0909":{"g":"#ffd070","n":"Unisson","t":"PRINCIPE · L'HARMONIE","s":"Un chœur-monde ; les décisions s'y votent en accords majeurs","e":"Une dissonance a duré quatre secondes — deuil planétaire","st":"","m":"FAIBLE","a":"LIBRE (EN MESURE)","p":"~5 milliards de voix","o":"On n'y parle jamais seul. Ce serait un solo."},"VX-1010":{"g":"#8a90a8","n":"Creux","t":"PRINCIPE · LE NÉANT","s":"On y cultive le détachement absolu ; le monde s'efface poliment, quartier par quartier","e":"Des rues cessent d'exister sans que personne ne proteste","st":"SILENCE","m":"INCONNUE","a":"POURQUOI ?","p":"De moins en moins","o":"Les habitants vous saluent comme si vous n'étiez déjà plus là."},"VX-1111":{"g":"#ffb060","n":"Éclat","t":"PRINCIPE · L'ALLÉGRESSE","s":"La blague y est loi constitutionnelle ; le sérieux, un délit mineur","e":"Le dernier recensement était un canular. Le prochain aussi.","st":"","m":"MODÉRÉE","a":"LIBRE (RIEZ)","p":"~2 milliards (à peu près, haha)","o":"Le tribunal suprême siège en peignoir. Ses verdicts sont irrévocablement drôles."},"VX-1212":{"g":"#b8e060","n":"Essaim","t":"PRINCIPE · LA PROPAGATION","s":"Croître, se multiplier, couvrir — la seule et unique directive","e":"La population a doublé en un seul cycle","st":"QUARANTAINE","m":"CRITIQUE","a":"SCELLÉ","p":"Oui.","o":"Ne ramenez aucun souvenir. Surtout pas vivant."}};
 </script>
@@ -2041,63 +2016,6 @@ body.csm-body #cov-map.csm-gl #cm-svg{position:relative;z-index:1;background:tra
 var C={andromeda:'#1ad4f0',clockwork:'#ffcc60',cordelia:'#70f088',eryndor:'#ff6070',hyperion:'#80aaff',inertia:'#cc88ff',nova:'#00eeff',triangulum:'#ee60ff',eos:'#ffd070'};
 var cur='cover';
 function show(w){ try{ parent.postMessage({src:'csm',type:'open-world',world:w},'*'); }catch(e){console.debug("carte-stellaire",e)} }
-/* ── Données mondes mineurs ── */
-
-var MENACE_COLOR={'FAIBLE':'#70f088','MODÉRÉE':'#ffd070','ÉLEVÉE':'#ff9040','CRITIQUE':'#ff5060','INCONNUE':'#b080ff'};
-function cmReport(code){
-  var d=CM_DATA[code]; if(!d) return;
-  cmTipHide();
-  var mc=MENACE_COLOR[d.m]||'#8aa';
-  document.getElementById('cm-rep').style.borderTopColor=d.g||'#00d4ff';
-  document.getElementById('cm-rep').innerHTML=
-    '<button class="qz-close" onclick="cmRepClose()">✕</button>'
-    +'<div class="cr-head"><span class="cr-code">RAPPORT STELLAIRE · '+code+'</span>'
-    +(d.st?'<span class="cr-st">⚠ '+d.st+'</span>':'')+'</div>'
-    +'<div class="cr-name">« '+d.n+' »</div>'
-    +'<div class="cr-type" style="color:'+(d.g||'#00d4ff')+';text-shadow:0 0 10px '+(d.g||'#00d4ff')+'55">'+d.t+'</div>'
-    +'<div class="cr-row"><span>SPÉCIALITÉ</span><p>'+d.s+'</p></div>'
-    +'<div class="cr-row"><span>ÉVÉNEMENT NOTABLE</span><p>'+d.e+'</p></div>'
-    +'<div class="cr-grid">'
-    +'<div class="cr-cell"><span>MENACE</span><b style="color:'+mc+'">'+d.m+'</b></div>'
-    +'<div class="cr-cell"><span>ACCÈS</span><b>'+d.a+'</b></div>'
-    +'<div class="cr-cell"><span>POPULATION</span><b>'+d.p+'</b></div>'
-    +'</div>'
-    +'<div class="cr-note">'+d.o+'</div>'
-    +'<div class="cr-foot">DIVISION CARTOGRAPHIQUE · MISE À JOUR A.S. 44 79'+(2+Math.floor(Math.random()*7))+'</div>';
-  document.getElementById('cm-rep-ov').classList.add('open');
-}
-function cmRepClose(){ document.getElementById('cm-rep-ov').classList.remove('open'); }
-document.addEventListener('keydown',function(e){ if(e.key==='Escape') cmRepClose(); });
-
-/* ── Infobulles carte stellaire ── */
-function cmTipPos(evt){
-  var map=document.getElementById('cov-map');
-  var tip=document.getElementById('cm-tip');
-  var r=map.getBoundingClientRect();
-  var x=evt.clientX-r.left+16, y=evt.clientY-r.top+12;
-  if(x>r.width-310) x=r.width-310;
-  if(y>r.height-130) y=evt.clientY-r.top-130;
-  tip.style.left=x+'px'; tip.style.top=y+'px';
-}
-function cmTip(evt,code){
-  var d=CM_DATA[code]; if(!d) return;
-  var tip=document.getElementById('cm-tip');
-  tip.style.setProperty('--tc', d.g||'#9fc0ff');
-  tip.innerHTML='<div class="t-code">'+code+' · '+d.t+'</div><div class="t-name">« '+d.n+' »</div>'
-    +'<div class="t-spec">'+d.s+'</div><div class="t-evt">Cliquer pour le rapport stellaire</div>'
-    +(d.st?'<span class="t-st">⚠ '+d.st+'</span>':'');
-  tip.style.display='block';
-  cmTipPos(evt);
-}
-function cmTipMain(evt,name,tag){
-  var tip=document.getElementById('cm-tip');
-  tip.style.setProperty('--tc','#00d4ff');
-  tip.innerHTML='<div class="t-code">MONDE RECENSÉ · DOSSIER COMPLET</div><div class="t-name">'+name+'</div>'
-    +'<div class="t-spec">'+tag+'</div><div class="t-evt">Cliquer pour ouvrir le dossier</div>';
-  tip.style.display='block';
-  cmTipPos(evt);
-}
-function cmTipHide(){ document.getElementById('cm-tip').style.display='none'; }
 </script>
 <script id="cm-moons">/* Lunes nommées — clé : "sol:Nom" pour le Système Solaire, "maj:monde" pour un monde majeur, "min:CODE" pour un monde mineur.
    Champs : n (nom), t (type), d (description), e (événement), a (accès), p (population), c (couleur), r (rayon relatif 0.03–0.12). */
@@ -2340,7 +2258,7 @@ window.NOVA_SURFACE=(function(){
   return {build:build, bind:bind, TOWER:TOWER};
 })();
 
-</script><script id="cm-config">window.WB_DATA_URL="../data/universe.json"+(function(){ var m=location.search.match(/[?&]v=([^&]+)/); return m?"?v="+m[1]:""; })();window.WB_MODULE_BASE="../";</script><script src="../scripts/horizon.js?v=2.6.0"></script><script id="cm-engine">
+</script><script id="cm-config">window.WB_DATA_URL="../data/universe.json"+(function(){ var m=location.search.match(/[?&]v=([^&]+)/); return m?"?v="+m[1]:""; })();window.WB_MODULE_BASE="../";</script><script src="../scripts/horizon.js?v=2.7.0"></script><script src="../scripts/paysages.js?v=2.7.0"></script><script id="cm-engine">
 /* ══════════ CARTE STELLAIRE v11 (worldbook v14) — moteur multi-échelles ══════════
    Niveaux : RÉSEAU → GALAXIE → SYSTÈME → PLANÈTE / LUNE → SURFACE · rendu rasterisé (galaxies, planètes, fond), globe canvas, terrain par carte de hauteurs.
    Données : CM_UNIVERSE (inline ou data/universe.json). Tout est généré à l'exécution (data-rt).        */
@@ -2351,10 +2269,10 @@ window.__cmBoot=function(){
   var NS='http://www.w3.org/2000/svg';
   var FW=4000, FH=2500, RATIO=FW/FH;
   var FULL={x:0,y:0,w:FW,h:FH};
-  var horizon=window.CSM_HORIZON;
+  var horizon=window.CSM_HORIZON, panorama=window.CSM_PAYSAGES;
   var NETFULL={x:-1400,y:-875,w:6800,h:4250};
   var NETEXT={x:-2200,y:-1375,w:8400,h:5250};
-  function extent(){return LVL&&LVL.k==='network'?NETEXT:EXT;}
+  function extent(){return LVL&&LVL.k==='network'?NETEXT:LVL&&LVL.k==='surface'?FULL:EXT;}
   function rempartStop(){
     navHide(0);toast('Rempart d’ambre · Aucune traversée possible');
   }
@@ -2868,6 +2786,7 @@ window.__cmBoot=function(){
     if(!GL.raf && GL_PREF && !GL_PREF_FROZEN && glLevelOk()) glLoop();
   }
   function syncMotion(){
+    panorama.motion(moving());
     if(animOn && !renderSleeping && !wrap.classList.contains('cm-anim-hold')) svg.unpauseAnimations();
     else svg.pauseAnimations();
     if(renderSleeping) return;
@@ -2903,7 +2822,8 @@ window.__cmBoot=function(){
   function clampV(){
     var bounds=extent();
     if(view.w>bounds.w){view.w=bounds.w;view.h=view.w/RATIO;}
-    if(view.w<160){view.w=160;view.h=view.w/RATIO;}
+    var minW=bounds===FULL?FW*.4:160;
+    if(view.w<minW){view.w=minW;view.h=minW/RATIO;}
     view.x=Math.min(bounds.x+bounds.w-view.w,Math.max(bounds.x,view.x));
     view.y=Math.min(bounds.y+bounds.h-view.h,Math.max(bounds.y,view.y));
     if(bounds===NETEXT){
@@ -3050,7 +2970,19 @@ window.__cmBoot=function(){
     s+='</g>';
     return {defs:d, body:s};
   }
+  function solitaryComet(d){return /boucle|remontoir/.test(d.id);}
+  function phenomenonType(ph){
+    return ph.type==='comet'&&solitaryComet(ph)?'COMÈTE':PHT[ph.type]||ph.type.toUpperCase();
+  }
   function phenomenonOverlay(ph,cx,cy,R){ var s='', c=ph.c;
+    if(ph.type==='comet'){
+      // Placer les noms des deux essaims du haut au-dessus des systèmes voisins.
+      const upper=ph.id==='la-cohorte'||ph.id==='les-alizes', y=cy+(upper?-57:82);
+      return '<g class="comet-target" style="transform-origin:'+cx+'px '+cy+'px">'+
+        '<circle cx="'+cx+'" cy="'+cy+'" r="'+Math.max(58,R*.83)+'" fill="transparent"/>'+
+        '<text class="ph-nm" x="'+cx+'" y="'+y+'">'+esc(ph.n.toUpperCase())+'</text>'+
+        '<text class="ph-tag lod2" x="'+cx+'" y="'+(y+(upper?-32:25))+'">'+esc(phenomenonType(ph))+'</text></g>';
+    }
     if(ph.comp){ var ox=cx+R*1.15, oy=cy-R*.55; var st={body:'<circle r="'+(R*.09)+'" fill="#cfd8f5" stroke="#38e0ff" stroke-width="1.5"/><rect x="'+(-R*.16)+'" y="-2" width="'+(R*.32)+'" height="4" fill="#9fb8d8"/>'}; s+='<g class="ph-comp" data-comp="1"><circle cx="'+cx+'" cy="'+cy+'" r="'+(R*1.28)+'" fill="none" stroke="#cfd8f5" stroke-width=".8" stroke-dasharray="2 10" opacity=".35"/><g class="ph-comp-o" style="transform-origin:'+cx+'px '+cy+'px"><g transform="translate('+ox+' '+oy+')">'+st.body+'<circle r="'+(R*.16)+'" fill="transparent"/></g><text class="cd" x="'+ox+'" y="'+(oy+R*.09+22)+'">'+esc(ph.comp.n.toUpperCase())+'</text></g></g>'; }
     s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+Math.max(60,R*1.1)+'" fill="transparent"/>';
     s+='<text class="ph-nm" x="'+cx+'" y="'+(cy+R*1.05+40)+'">'+esc(ph.n.toUpperCase())+'</text><text class="ph-tag lod2" x="'+cx+'" y="'+(cy+R*1.05+64)+'">'+esc(PHT[ph.type]||ph.type.toUpperCase())+'</text>';
@@ -3095,10 +3027,16 @@ window.__cmBoot=function(){
   setTimeout(function(){ setAnim(animOn); },0);
   var autoBtn=document.createElement('button'); autoBtn.className='tog'+((typeof WB_AUTOFULL==='undefined'||WB_AUTOFULL)?' on':''); autoBtn.innerHTML='<i>'+ICO.frame+'</i><span>AUTO<br>PLEIN ÉCRAN</span>'; autoBtn.title='Ouvrir la carte automatiquement en plein écran'; autoBtn.addEventListener('click',function(ev){ ev.stopPropagation(); var on=!autoBtn.classList.contains('on'); autoBtn.classList.toggle('on',on); if(typeof wbSetAutoFull==='function') wbSetAutoFull(on); });
   var tabs=document.createElement('div'); tabs.id='cm-tabs'; tabs.dataset.rt='1'; wrap.appendChild(tabs);
-  function renderTabs(){ var steps=[['network','RÉSEAU','◈'],['galaxy','GALAXIE','✦'],['system','SYSTÈME','◎'],['planet','PLANÈTE','◉']]; tabs.innerHTML=''; steps.forEach(function(s,i){ var el=document.createElement('button'); el.className='tab'+(LVL&&LVL.k===s[0]?' on':''); el.innerHTML='<i>'+s[2]+'</i>'+s[1];
+  function land(){
+    if(!LVL||LVL.k!=='planet'||flight.active||FL.mode||CSM.placing||CSM.routeMode)return;
+    goto(Object.assign(lvlPlain(LVL),{k:'surface'}),{point:[FW/2+260,FH/2]});
+  }
+  function renderTabs(){ var steps=[['network','RÉSEAU','◈'],['galaxy','GALAXIE','✦'],['system','SYSTÈME','◎'],['planet','PLANÈTE','◉']];
+    if(LVL&&LVL.pl&&(LVL.k==='planet'||LVL.k==='surface'))steps.push(['surface','SURFACE','⌓']);
+    tabs.classList.toggle('has-land',steps.length===5);tabs.innerHTML=''; steps.forEach(function(s,i){ var el=document.createElement('button'); el.className='tab'+(LVL&&LVL.k===s[0]?' on':''); el.innerHTML='<i>'+s[2]+'</i>'+s[1];
       var can=s[0]==='network'||(s[0]==='galaxy'&&LVL&&LVL.gal)||(s[0]==='system'&&LVL&&LVL.sys)||(s[0]==='planet'&&LVL&&LVL.pl&&(LVL.k==='surface'||LVL.k==='planet'))||(s[0]==='surface'&&LVL&&LVL.pl&&LVL.k!=='network'&&LVL.k!=='galaxy'&&LVL.k!=='system');
       el.disabled=!can; el.title=can?'':'Choisissez d\'abord une galaxie, un système, une planète';
-      el.onclick=function(ev){ ev.stopPropagation(); if(s[0]==='network') goto({k:'network'}); else if(s[0]==='galaxy') goto({k:'galaxy',gal:LVL.gal}); else if(s[0]==='system') goto({k:'system',gal:LVL.gal,sys:LVL.sys}); else if(s[0]==='planet') goto({k:'planet',eos:LVL.eos,gal:LVL.gal,sys:LVL.sys,pl:LVL.pl,moon:LVL.moon}); else if(s[0]==='surface') goto({k:'surface',gal:LVL.gal,sys:LVL.sys,pl:LVL.pl,moon:LVL.moon}); };
+      el.onclick=function(ev){ ev.stopPropagation(); if(s[0]==='network') goto({k:'network'}); else if(s[0]==='galaxy') goto({k:'galaxy',gal:LVL.gal}); else if(s[0]==='system') goto({k:'system',gal:LVL.gal,sys:LVL.sys}); else if(s[0]==='planet') goto({k:'planet',eos:LVL.eos,gal:LVL.gal,sys:LVL.sys,pl:LVL.pl,moon:LVL.moon}); else if(s[0]==='surface'){if(LVL.k==='surface')tween(fullOf(),420);else land();} };
       tabs.appendChild(el); if(i<steps.length-1){ var b=document.createElement('b'); b.textContent='›'; tabs.appendChild(b); } }); }
   wrap.appendChild(ctrl);
   var search=document.createElement('div'); search.id='cm-search'; search.dataset.rt='1';
@@ -3117,7 +3055,7 @@ window.__cmBoot=function(){
 
   /* ═══════════ PANNEAU (compatible éditeur) ═══════════ */
   var panel=document.createElement('div'); panel.id='cm-panel'; panel.dataset.rt='1';
-  panel.innerHTML='<button id="cm-close">✕</button><div class="pthumb"><img alt=""></div><div class="pid"></div><div class="pn"></div><div class="pt"></div><div class="ps"></div><div class="pe"></div><div class="pg"></div><div class="pp"><div class="ppl">POPULATION — FLUX VITAL</div><div class="ppn"></div><div class="pps"></div></div><div class="po"></div><div class="pbtns"><button id="cm-sys"><i>◎</i>SYSTÈME<small>étoile & orbites</small></button><button id="cm-planet"><i>◉</i>ORBITE BASSE<small>vue rapprochée</small></button><button id="cm-rapport"><i>▤</i>RAPPORT<small>dossier stellaire</small></button></div><button id="cm-enter">➤ OUVRIR LE DOSSIER</button>';
+  panel.innerHTML='<button id="cm-close">✕</button><div class="pthumb"><img alt=""></div><div class="pid"></div><div class="pn"></div><div class="pt"></div><div class="ps"></div><div class="pe"></div><div class="pg"></div><div class="pp"><div class="ppl">POPULATION — FLUX VITAL</div><div class="ppn"></div><div class="pps"></div></div><div class="po"></div><div class="pbtns"><button id="cm-sys"><i>◎</i>SYSTÈME<small>étoile & orbites</small></button><button id="cm-planet"><i>◉</i>ORBITE BASSE<small>vue rapprochée</small></button></div><button id="cm-enter">➤ OUVRIR LE DOSSIER</button>';
   wrap.appendChild(panel);
   var pinned=null, closeTimer=null, popTimer=null, popVal=0;
   function cancelClose(){ if(closeTimer){clearTimeout(closeTimer);closeTimer=null;} }
@@ -3126,7 +3064,7 @@ window.__cmBoot=function(){
   function parsePop(p){ if(typeof p==='number')return p; if(!p)return null; var s=(''+p).toLowerCase(); var m=s.replace(/[\s\u202f\u00a0]/g,'').match(/([\d.,]+)/); if(!m)return null; var v=parseFloat(m[1].replace(',','.')); if(s.indexOf('milliard')>=0||/\bmds?\b/.test(s))v*=1e9; else if(s.indexOf('million')>=0)v*=1e6; else if(v<1000)return null; return Math.round(v*(0.93+((v%7)/7)*0.14)); }
   function startPop(base,raw){ var el=panel.querySelector('.ppn'),sub=panel.querySelector('.pps'); if(popTimer){clearInterval(popTimer);popTimer=null;} if(base===null||base<=0){ el.textContent=(raw&&(''+raw).trim())?(''+raw).toUpperCase():'AUCUN SIGNAL'; el.classList.remove('up','dn'); sub.textContent='FLUX VITAL — SIGNAL PERDU'; return; } sub.textContent='NAISSANCES · DÉCÈS — ESTIMATION RÉSEAU EN TEMPS RÉEL'; popVal=base; el.textContent=fmtInt(popVal); popTimer=setInterval(function(){ if(!moving())return; var d=Math.round((Math.random()-0.482)*Math.max(6,popVal*2.6e-8))+(Math.random()<0.5?-1:1)*Math.floor(Math.random()*4); popVal=Math.max(0,popVal+d); el.textContent=fmtInt(popVal); el.classList.toggle('up',d>0); el.classList.toggle('dn',d<0); },170); }
   function placePanel(cx){ try{ var rel=(cx-view.x)/view.w; panel.classList.toggle('left',rel>.55); }catch(e){console.debug("carte-stellaire",e)} }
-  /* d : {n,t,s,e,m,a,p,o,g} ; ctx : {world, sys, planet, code, noPop} */
+  /* d : {n,t,s,e,m,a,p,o,g} ; ctx : {world, sys, planet, noPop} */
   function openData(d,ctx){
     ctx=ctx||{}; if(!d) return;
     panel.style.setProperty('--pc',d.g||'#9fd8ff');
@@ -3139,8 +3077,7 @@ window.__cmBoot=function(){
     var be=panel.querySelector('#cm-enter'); if(ctx.enter){ be.style.display='block'; be.textContent=ctx.enter.label; be.onclick=function(ev){ev.stopPropagation();ctx.enter.fn();}; } else { be.style.display='none'; be.onclick=null; }
     var bs=panel.querySelector('#cm-sys'); bs.style.display=ctx.sys?'':'none'; bs.onclick=function(ev){ev.stopPropagation();ctx.sys();};
     var bp=panel.querySelector('#cm-planet'); bp.style.display=ctx.planet?'':'none'; bp.onclick=function(ev){ev.stopPropagation();ctx.planet();};
-    var br=panel.querySelector('#cm-rapport'); br.style.display=ctx.code?'':'none'; br.onclick=function(ev){ev.stopPropagation(); if(typeof cmReport==='function') cmReport(ctx.code);};
-    panel.querySelector('.pbtns').style.display=(ctx.sys||ctx.planet||ctx.code)?'flex':'none';
+    panel.querySelector('.pbtns').style.display=(ctx.sys||ctx.planet)?'flex':'none';
     var pp=panel.querySelector('.pp'); pp.style.display=ctx.noPop?'none':'';
     if(!ctx.noPop) startPop(parsePop(d.p),d.p);
     else if(popTimer){clearInterval(popTimer);popTimer=null;}
@@ -3165,7 +3102,10 @@ window.__cmBoot=function(){
     if(LVL.gal){ parts.push({l:galName(LVL.gal).toUpperCase(),go:function(){goto({k:'galaxy',gal:LVL.gal});}}); }
     if(LVL.sys){ var s=sysOf(LVL.gal,LVL.sys); parts.push({l:(s?(/^syst/i.test(s.n)?s.n:'SYSTÈME '+s.n):'SYSTÈME').toUpperCase(),go:function(){goto({k:'system',gal:LVL.gal,sys:LVL.sys});}}); }
     if(LVL.pl&&!LVL.eos){ var p=curPlanet(LVL); parts.push({l:(p?p.n:'PLANÈTE').toUpperCase(),go:function(){goto({k:'planet',gal:LVL.gal,sys:LVL.sys,pl:LVL.pl});}}); if(LVL.moon!=null&&p&&p.moons[LVL.moon]) parts.push({l:p.moons[LVL.moon].n.toUpperCase(),go:function(){goto({k:'planet',gal:LVL.gal,sys:LVL.sys,pl:LVL.pl,moon:LVL.moon});}}); }
-    if(LVL.k==='surface') parts.push({l:'SURFACE'});
+    if(LVL.k==='surface'){
+      if(LVL.eos&&LVL.moon!=null)parts[parts.length-1].go=function(){goto({k:'planet',eos:true,pl:'eos',moon:LVL.moon});};
+      parts.push({l:panorama.label(curBody(LVL)).toUpperCase()});
+    }
     var c=document.getElementById('cm-crumb'); c.innerHTML='';
     parts.forEach(function(p,i){ var s=document.createElement('span'); s.textContent=p.l; if(p.go&&i<parts.length-1){s.className='lnk';s.onclick=p.go;} else s.className='cur'; c.appendChild(s); if(i<parts.length-1){var sep=document.createElement('i');sep.setAttribute('aria-hidden','true');c.appendChild(sep);} });
   }
@@ -3198,6 +3138,16 @@ window.__cmBoot=function(){
     x.globalAlpha=a;
     x.fillStyle=f.sky;x.fillRect(-dx,-dy,w,h);
     x.globalCompositeOperation='lighter';
+    if(f.limb){
+      // La courbure éclairée de l'horizon descend dans le champ, puis passe sous la caméra.
+      const y=h*(.84-out*.83);
+      x.translate(0,y);
+      x.scale(1,.21);
+      x.globalAlpha=light*.84;
+      x.fillStyle=f.limb;x.fillRect(-w,-r,w*2,r*2);
+      x.restore();
+      return;
+    }
     var distance=(out-Math.sin(out*6.283185)/6.283185)*f.speed;
     x.rotate((out-.5)*f.roll);
     for(var k=0;k<4;k++){
@@ -3246,7 +3196,7 @@ window.__cmBoot=function(){
     var w=wrap.clientWidth||1,h=wrap.clientHeight||1,d=Math.min(1,1360/w,830/h);
     c.width=Math.round(w*d);c.height=Math.round(h*d);
     var r=Math.hypot(c.width,c.height)*.54;
-    var col=/^#[0-9a-f]{6}$/i.test(opts.color)?opts.color:'#a7cfff', deep=opts.kind==='galaxy',local=opts.kind==='planet'||opts.kind==='astre';
+    var col=/^#[0-9a-f]{6}$/i.test(opts.color)?opts.color:'#a7cfff', deep=opts.kind==='galaxy',local=opts.kind==='planet'||opts.kind==='surface'||opts.kind==='astre';
     var f=flight.active={swap:swap,changed:false,back:opts.back,
       x:0,y:0,dur:opts.duration||(opts.back?560:deep?(opts.far?1370:1150):local?780:910),
       speed:opts.back?.34:deep?1.15:local?.47:.79,roll:deep?.22:.05,
@@ -3259,6 +3209,10 @@ window.__cmBoot=function(){
     f.sky=glow(1,[[0,'#1b2f52'],[.32,'#09162d'],[1,'#030816']]);
     f.halo=glow(.55,[[0,'#fffcfdee'],[.035,'#c7e4ff99'],[.15,col+'44'],[.44,'#4e8efe2a'],[1,'#25376400']]);
     f.flare=glow(.68,[[0,'#ffffff'],[.05,'#c8dfffaa'],[.19,col+'66'],[1,'#447dea00']]);
+    if(opts.kind==='surface'||LVL.k==='surface'&&opts.kind==='planet'){
+      f.sky=glow(1,[[0,col],[.44,'#283650'],[1,'#060b1e']]);
+      f.limb=glow(1,[[0,'#fff6dd'],[.11,col+'dd'],[.45,col+'52'],[1,col+'00']]);
+    }
     if(f.title){
       flight.label.firstChild.textContent=f.title;
       flight.label.lastChild.textContent=opts.sub||'';
@@ -3289,21 +3243,24 @@ window.__cmBoot=function(){
     }
     f.raf=requestAnimationFrame(frame);
   }
-  reduced.addEventListener('change',function(){if(reduced.matches)flightFinish();});
+  reduced.addEventListener('change',function(){if(reduced.matches)flightFinish();syncMotion();});
   function dive(cx,cy,next,color){goto(next,{point:[cx,cy],color:color});}
   var gotoSeq=0;
   function goto(next,options){
     options=options||{};
-    if(next.k==='surface'){next=Object.assign({},next,{k:'planet'});delete next.focus;delete next.descent;}
+    if(next.k==='surface'){
+      var targetBody=curBody(next);if(!targetBody)return;
+      panorama.prepare(targetBody);
+    }
     var origin=Object.assign({},view);
     var same=lvlKey(next)===lvlKey(LVL);
     if(same&&!ASTRE.on&&!options.phen){
       flightClear();navHide(0);closePanel();tween(next.view||fullOf(),420);return;
     }
-    var order={network:0,galaxy:1,system:2,planet:3};
+    var order={network:0,galaxy:1,system:2,planet:3,surface:4};
     var up=options.back||LVL&&order[next.k]<order[LVL.k]&&(!next.gal||LVL.gal===next.gal)&&(!next.sys||LVL.sys===next.sys);
     var g=GX_BY[next.gal],sys=next.sys&&sysOf(next.gal,next.sys);
-    var body=next.k==='planet'&&curBody(next),star=sys&&sys.star;
+    var body=targetBody||(next.k==='planet'&&curBody(next)),star=sys&&sys.star;
     var long=!up&&next.k==='galaxy', caption=long?travelText(LVL,next):'';
     var showName=!up&&!options.phen&&!wrap.classList.contains('atlas-cinema')&&!next.view&&(long||next.k==='system');
     flightStart({kind:next.k,back:up,point:options.point,color:options.color||(body&&body.c)||(star&&star.c)||(g&&g.c),
@@ -3320,7 +3277,7 @@ window.__cmBoot=function(){
         }
       }
       if(eosTimer){clearInterval(eosTimer);eosTimer=null;}
-      stopGlobe();stopLens();stopSurf();closeTransit();cityClose(true);orbeFermer();
+      stopGlobe();stopLens();stopSurf();panorama.close();closeTransit();cityClose(true);orbeFermer();
       if(anim){cancelAnimationFrame(anim);anim=null;}
       LVL=next;var seq=++gotoSeq;
       layer.innerHTML='';setDefs('');RPENDING=[];
@@ -3328,7 +3285,7 @@ window.__cmBoot=function(){
       view=f?boxAt(target.x+target.w*.5,target.y+target.h*.5,target.w*(up?.77:1.12)):Object.assign({},target);
       if(f)f.target=target;
       hudTint();wrap.dataset.echelle=LVL.k;
-      ({network:buildNetwork,galaxy:buildGalaxy,system:buildSystem,planet:buildPlanet})[next.k](next);
+      ({network:buildNetwork,galaxy:buildGalaxy,system:buildSystem,planet:buildPlanet,surface:buildSurface})[next.k](next);
       crumb();renderTabs();atlasTitre();ambPlay(ambFor(next.k));
       GL.svgSeq=seq;csmAfterBuild();apply();
       if(f)tween(target,f.dur*.49);
@@ -3472,7 +3429,7 @@ window.__cmBoot=function(){
       el.addEventListener('click',function(ev){ ev.stopPropagation(); svg.querySelectorAll('.focus').forEach(function(x){x.classList.remove('focus');}); pinned='sys:'+s.id; el.classList.add('focus'); placePanel(s._x); openData(sysSummary(s),ctx()); });
       el.addEventListener('dblclick',function(ev){ ev.stopPropagation(); dive(s._x,s._y,{k:'system',gal:g.id,sys:s.id}); }); });
     layer.querySelectorAll('.cm-ph').forEach(function(el){ var ph=G.phen.filter(function(x){return x.id===el.dataset.ph;})[0]; if(!ph) return;
-      function data(){ return {n:ph.n,t:(PHT[ph.type]||ph.type.toUpperCase())+' · '+g.n.toUpperCase(),s:ph.d,e:ph.comp?'À proximité : '+ph.comp.n+' ('+ph.comp.t.toLowerCase()+') — '+ph.comp.d:'',m:ph.m,a:ph.a,g:ph.c,_src:ph}; }
+      function data(){ return {n:ph.n,t:phenomenonType(ph)+' · '+g.n.toUpperCase(),s:ph.d,e:ph.comp?'À proximité : '+ph.comp.n+' ('+ph.comp.t.toLowerCase()+') — '+ph.comp.d:'',m:ph.m,a:ph.a,g:ph.c,_src:ph}; }
       el.addEventListener('pointerenter',function(){ cancelClose(); if(!pinned){ placePanel(ph._x); openData(data(),{noPop:true,pid:'PHÉNOMÈNE'}); el.classList.add('focus'); } });
       el.addEventListener('pointerleave',function(){ if(!pinned) scheduleClose(); });
       el.addEventListener('click',function(ev){ ev.stopPropagation(); svg.querySelectorAll('.focus').forEach(function(x){x.classList.remove('focus');}); pinned='ph:'+ph.id; el.classList.add('focus'); placePanel(ph._x); openData(data(),{noPop:true,pid:'PHÉNOMÈNE'}); });
@@ -3533,7 +3490,7 @@ window.__cmBoot=function(){
         el.addEventListener('pointerleave',function(){track.classList.remove('current');});
       }
       function data(){ return plFiche(p,l.gal,s); }
-      function ctx(){ return {pid:'PLANÈTE',world:p.ref&&p.ref.maj||null,code:p.ref&&p.ref.min||null,thumb:thumbPlanet(p,s),planet:go}; }
+      function ctx(){ return {pid:'PLANÈTE',world:p.ref&&p.ref.maj||null,thumb:thumbPlanet(p,s),planet:go}; }
       function live(){ try{ var m=el.getCTM(), r0=layer.getCTM().inverse(); var pt=svg.createSVGPoint(); pt.x=p._x; pt.y=p._y; pt=pt.matrixTransform(m).matrixTransform(r0); return [pt.x,pt.y]; }catch(e){ return [p._x,p._y]; } }
       function go(){ var lp=live(); dive(lp[0],lp[1],{k:'planet',gal:l.gal,sys:s.id,pl:pid}); }
       el.addEventListener('pointerenter',function(){ cancelClose(); if(!pinned){ placePanel(p._x); openData(data(),ctx()); el.classList.add('focus'); } });
@@ -3566,6 +3523,7 @@ window.__cmBoot=function(){
      navigation restent dans le repère du monde, avec les mêmes zones de clic. */
   var plaque=null;
   function orbeFermer(){
+    landingTap=null;if(spinDrag)spinDrag.drag=null;
     if(plaque){plaque.remove(); NAV.lastEl=null; NAV.last=null;}
     plaque=null;
   }
@@ -3594,8 +3552,15 @@ window.__cmBoot=function(){
       '<div class="orb-filet"></div>'+
       '<div class="orb-stats">'+(sat?'':'<span>'+lune+moons.length+' satellite'+(moons.length>1?'s':'')+'</span>')+
       '<span>'+lieu+nb+' lieu'+(nb>1?'x':'')+'</span>'+(body.ring?'<span>'+anneau+'Anneaux</span>':'')+'</div>'+
-      '<button class="orb-dossier" type="button" aria-label="Consulter la fiche de '+esc(body.n)+'">'+dossier+'Consulter la fiche'+ico('<path d="M3 12h17m-6-6 6 6-6 6"/>')+'</button>';
-    var btn=n.querySelector('button');
+      '<div class="orb-actions"><button class="orb-land" type="button">'+
+      ico('<path d="M2 17c5-6 15-6 20 0M5 20h14M12 2v8m-4-4 4 4 4-4"/>')+panorama.label(body)+'</button>'+
+      '<button class="orb-dossier" type="button" title="Consulter la fiche" aria-label="Consulter la fiche de '+esc(body.n)+'">'+dossier+'</button></div>';
+    var descend=n.querySelector('.orb-land');
+    descend.addEventListener('click',function(e){e.stopPropagation();if(l===LVL)land();});
+    function warm(){panorama.prepare(body);}
+    descend.addEventListener('pointerenter',warm);
+    descend.addEventListener('focus',warm);
+    var btn=n.querySelector('.orb-dossier');
     btn.addEventListener('click',function(e){
       e.stopPropagation(); if(l!==LVL)return;
       cancelClose(); NAV.last={d:fiche,ctx:ctx};NAV.lastEl=null;navFiche();
@@ -3656,7 +3621,7 @@ window.__cmBoot=function(){
     var hudLines=[['CLASSE',isZone?'ZONE FRACTURÉE':(U.kindT[kind] || ({station:'STATION',ship:'VAISSEAU'})[kind] || kind.toUpperCase())],['ANNEAUX',body.ring?'OUI':'NON'],['SATELLITES',moons.length?moons.map(function(m){return m.n;}).join(' · '):(isMoon?'— (satellite)':'AUCUN')],['SYSTÈME',(s?s.n:(l.eos?'AUCUN · ERRANTE':'—')).toUpperCase()],['GALAXIE',(g?g.n:'AUCUNE').toUpperCase()],['LIEUX',(body.places||[]).length+' RECENSÉS']];
     setDefs(d); layer.innerHTML=b;
     var fiche=isMoon?moonFiche(body,P,l.gal):plFiche(body,l.gal,s,l.eos?'HORS DE TOUTE GALAXIE':null);
-    var ctx={pid:'ORBITE BASSE',world:body.ref&&body.ref.maj||null,code:body.ref&&body.ref.min||null,thumb:null};
+    var ctx={pid:'ORBITE BASSE',world:body.ref&&body.ref.maj||null,thumb:null};
     orbeCartouche(l,body,P,fiche,ctx,hudLines,ttype,moons);
     layer.querySelectorAll('.moon-o.named').forEach(function(el){ var m=moons[+el.dataset.moon]; el.style.cursor='pointer';
       el.addEventListener('pointerenter',function(){ cancelClose(); openData(moonFiche(m,body,l.gal),{noPop:true,pid:'SATELLITE',enter:{label:'➤ VISITER '+m.n.toUpperCase(),fn:function(){ goto({k:'planet',gal:l.gal,sys:l.sys,pl:l.pl,eos:l.eos||undefined,moon:+el.dataset.moon},{point:navPoint(el)}); }}}); el.classList.add('focus'); });
@@ -3676,21 +3641,7 @@ window.__cmBoot=function(){
 
   /* ── NIVEAU : SURFACE ── */
   function buildSurface(l){
-    var P=curPlanet(l), body=curBody(l); var isNova=!!(P&&P.ref&&P.ref.maj==='nova'&&l.moon==null);
-    LVL.nova=isNova;
-    if(isNova&&window.NOVA_SURFACE){ var r=NOVA_SURFACE.build(FW,FH); setDefs(r.defs); layer.innerHTML=r.body;
-      NOVA_SURFACE.bind(layer,{hover:function(d,ctx){ cancelClose(); if(pinned) return; panel.classList.add('left'); openData(d,ctx); },leave:function(){ if(!pinned) scheduleClose(); },pin:function(key,d,ctx){ cancelClose(); pinned=key; panel.classList.add('left'); openData(d,ctx); }});
-      panel.classList.toggle('left',true); return; }
-    if(!body) return;
-    var s=l.eos?null:sysOf(l.gal,l.sys); var g=l.gal?GX_BY[l.gal]:null;
-    var T=terrain(body,body.ref&&body.ref.maj?MAJ[body.ref.maj].c:null);
-    var r2=surfaceMap(body,T,P&&l.moon!=null?P:null); setDefs(r2.defs); layer.innerHTML=r2.body;
-    layer.querySelectorAll('.sf-place').forEach(function(el){ var pl=body.places[+el.dataset.i]; if(!pl) return;
-      function data(){ return {n:pl.n,t:(pl.t||'LIEU').toUpperCase()+' · '+body.n.toUpperCase(),s:placeDesc(pl),e:'Coordonnées : '+(pl._u!=null?Math.round(pl._u*360-180):0)+'° · '+(pl._v!=null?Math.round(90-pl._v*180):0)+'°',g:body.c,_src:pl}; }
-      function pctx(){ return {noPop:true,pid:'LIEU',thumb:thumbOf(T,pl._u,pl._v),enter:cityEnterFor(l,body,pl)}; }
-      el.addEventListener('pointerenter',function(){ cancelClose(); if(!pinned){ placePanel(+el.dataset.x); openData(data(),pctx()); el.classList.add('focus'); } });
-      el.addEventListener('pointerleave',function(){ if(!pinned) scheduleClose(); });
-      el.addEventListener('click',function(ev){ ev.stopPropagation(); svg.querySelectorAll('.focus').forEach(function(x){x.classList.remove('focus');}); pinned='place:'+el.dataset.i; el.classList.add('focus'); placePanel(+el.dataset.x); openData(data(),pctx()); }); });
+    panorama.open(wrap,svg,curBody(l),l,moving());
   }
   /* marqueurs de lieux */
   var MARK={Cité:'city',Forum:'city',Castrum:'fort',Forteresse:'fort',Bastion:'fort',Bastille:'fort',Manoir:'city',Cour:'city',Port:'port','Port flottant':'port',Chantier:'port',Marina:'port',Quai:'port',Jetée:'port',Digue:'port',Phare:'port',Comptoir:'market',Marché:'market',Bazar:'market',Caravansérail:'market',Mine:'mine',Puits:'mine',Carrière:'mine',Ruine:'ruin','Cité vide':'ruin','Cité éteinte':'ruin',Nécropole:'ruin',Ossuaire:'ruin',Tombeau:'ruin',Crypte:'ruin',Sanctuaire:'shrine',Temple:'shrine',Chapelle:'shrine',Basilique:'shrine',Mémorial:'shrine',Jardin:'shrine',Balise:'beacon',Observatoire:'beacon',Antenne:'beacon','Tour de Veille':'beacon','Tour de lumière':'beacon',Tour:'beacon',Station:'station',Laboratoire:'station',Relais:'station',Hub:'station',Archive:'station',Bibliothèque:'station',Académie:'station',Dôme:'station',Anomalie:'ruin','Sous-cité':'mine',Route:'beacon',Frontière:'fort',Village:'city',Verger:'shrine',Dépôt:'indus',Site:'poi'};
@@ -3774,7 +3725,7 @@ window.__cmBoot=function(){
   /* ═══════════ recherche (tout est nommé) ═══════════ */
   var INDEX=[];
   GX.forEach(function(g){ INDEX.push({n:g.n,t:'galaxie',thumb:function(){ return thumbGalaxy(g); },go:function(){ goto({k:'galaxy',gal:g.id}); }}); var G=gdata(g.id); if(!G) return;
-    G.phen.forEach(function(ph){ INDEX.push({n:ph.n,t:(PHT[ph.type]||ph.type)+' · '+g.n,go:function(){ goto({k:'galaxy',gal:g.id},{phen:ph.id}); }}); if(ph.comp) INDEX.push({n:ph.comp.n,t:ph.comp.t+' · '+ph.n,go:function(){ goto({k:'galaxy',gal:g.id}); }}); });
+    G.phen.forEach(function(ph){ INDEX.push({n:ph.n,t:phenomenonType(ph)+' · '+g.n,go:function(){ goto({k:'galaxy',gal:g.id},{phen:ph.id}); }}); if(ph.comp) INDEX.push({n:ph.comp.n,t:ph.comp.t+' · '+ph.n,go:function(){ goto({k:'galaxy',gal:g.id}); }}); });
     G.systems.forEach(function(s){ INDEX.push({n:s.n,t:'système · '+g.n,go:function(){ goto({k:'system',gal:g.id,sys:s.id}); }});
       sysPlanets(s).forEach(function(p){ INDEX.push({n:p.n,t:(p.t||kindT(p.k)).toLowerCase()+' · '+s.n+' · '+g.n,thumb:function(){ return thumbPlanet(p,s); },go:function(){ goto({k:'planet',gal:g.id,sys:s.id,pl:p.id}); }});
         (p.moons||[]).forEach(function(m,mi){ INDEX.push({n:m.n,t:'satellite de '+p.n+' · '+g.n,go:function(){ goto({k:'planet',gal:g.id,sys:s.id,pl:p.id,moon:mi}); }}); (m.places||[]).forEach(function(x){ INDEX.push({n:x.n,t:'lieu · '+m.n+' (lune de '+p.n+')',go:function(){ goto({k:'surface',gal:g.id,sys:s.id,pl:p.id,moon:mi}); }}); }); });
@@ -4055,26 +4006,33 @@ window.__cmBoot=function(){
   // Sans WebGL, un nombre limité de rubans SVG est animé par l'horloge de
   // la carte. La pause générale et la suspension de l'onglet restent communes.
   function cometFallback(d,x,y,R){
-    const rand=rng(hseed(d.id)), id=nid('tail'), solo=/boucle|remontoir/.test(d.id);
-    let s='<g class="ph-live" pointer-events="none" transform="translate('+x+' '+y+') rotate(18) scale('+R/100+')">';
-    s+='<defs><linearGradient id="'+id+'"><stop stop-color="#4f98ff" stop-opacity="0"/><stop offset=".71" stop-color="#54b2ff" stop-opacity=".55"/><stop offset="1" stop-color="#f8ffff"/></linearGradient><radialGradient id="'+id+'g"><stop stop-color="#fff"/><stop offset=".3" stop-color="#99e5ff" stop-opacity=".76"/><stop offset="1" stop-color="#3998ff" stop-opacity="0"/></radialGradient></defs>';
-    for(let i=solo?0:38;i>=0;i--){
-      const size=i?.07+.29*rand()**3:1, k=1+rand()*1.5;
-      const duration=5+rand()*8, offset=duration*rand(), Y=(rand()-.5)*140;
-      const path=i?'M-178 '+(Y-38)+' Q20 '+(Y+30)+' 165 '+(Y-26):'M6 -3 Q50 8 22 5 T6 -3';
-      s+='<g><animateMotion path="'+path+'" begin="-'+offset+'s" dur="'+duration+'s" repeatCount="indefinite"/>';
-      if(i)s+='<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.19;.76;1" begin="-'+offset+'s" dur="'+duration+'s" repeatCount="indefinite"/>';
-      s+='<g transform="scale('+size+')"><path d="M0 0 Q-88 -10 -212 -64 Q-110 -19 0 -4" fill="url(#'+id+')" opacity=".6"/><path d="M0 0 Q-90 -3 -242 -29 Q-92 18 0 3" fill="url(#'+id+')"/><path d="M0 0 Q-113 4 -207 -22" stroke="url(#'+id+')" stroke-width="2" fill="none"/><circle r="'+(k*12)+'" fill="url(#'+id+'g)"/><circle r="5" fill="#ffffff"/></g></g>';
+    const rand=rng(hseed(d.id)), id=nid('tail'), solo=solitaryComet(d);
+    const angle=d.id==='le-feu-d-artifice'?30:18;
+    const frame='translate('+x+' '+y+') rotate('+angle+') scale('+R/100+')';
+    let s='<g class="comet-sky" pointer-events="none" transform="'+frame+'">';
+    s+='<defs><linearGradient id="'+id+'"><stop stop-color="#4f98ff" stop-opacity="0"/><stop offset=".71" stop-color="#54b2ff" stop-opacity=".55"/><stop offset="1" stop-color="'+d.c+'"/></linearGradient><radialGradient id="'+id+'g"><stop stop-color="#fff"/><stop offset=".3" stop-color="'+d.c+'" stop-opacity=".76"/><stop offset="1" stop-color="#3998ff" stop-opacity="0"/></radialGradient></defs>';
+    function trail(scale,halo){
+      return '<g transform="scale('+scale+')"><path d="M0 0 Q-88 -10 -212 -64 Q-110 -19 0 -4" fill="url(#'+id+')" opacity=".6"/><path d="M0 0 Q-90 -3 -242 -29 Q-92 18 0 3" fill="url(#'+id+')"/><path d="M0 0 Q-113 4 -207 -22" stroke="url(#'+id+')" stroke-width="2" fill="none"/><circle r="'+halo+'" fill="url(#'+id+'g)"/><circle r="5" fill="#ffffff"/></g>';
     }
-    return s+'</g>';
+    for(let i=solo?0:38;i>0;i--){
+      const size=.07+.29*rand()**3, halo=12+18*rand();
+      const duration=5+rand()*8, offset=duration*rand(), Y=(rand()-.5)*140;
+      const path='M-178 '+(Y-38)+' Q20 '+(Y+30)+' 165 '+(Y-26);
+      s+='<g><animateMotion path="'+path+'" begin="-'+offset+'s" dur="'+duration+'s" repeatCount="indefinite"/>';
+      s+='<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.19;.76;1" begin="-'+offset+'s" dur="'+duration+'s" repeatCount="indefinite"/>'+trail(size,halo)+'</g>';
+    }
+    // Une seule animation pour la tête, le nom et la cible en mode SVG. Ils
+    // restent visibles à la pause même si les autres effets légers s'effacent.
+    const dx=R*(solo?.20:.26), a=dx-R*.08, b=dx+R*.08;
+    return s+'</g><g class="comet-track"><animateMotion path="M'+a+' 2 C'+dx+' -2 '+b+' 2 '+b+' 5 S'+a+' 7 '+a+' 2" dur="8.73s" repeatCount="indefinite"/>'+
+      '<g class="comet-sky" pointer-events="none" transform="'+frame+'">'+trail(1,22)+'</g>'+
+      phenomenonOverlay(d,x,y,R)+'</g>';
   }
 
   phenomenonR=function(ph,cx,cy,S){
     if(GL.ready&&GL_PREF)return phenomenon(ph,cx,cy,S,{overlayOnly:true});
     if(ph.type==='comet'){
-      const element=phenomenon(ph,cx,cy,S,{overlayOnly:true});
-      element.body=element.body.replace(/^<g[^>]*>/,tag=>tag+cometFallback(ph,cx,cy,S*ph.s));
-      return element;
+      return {defs:'',body:'<g class="cm-ph ph-comet" data-ph="'+esc(ph.id)+'" style="--pc:'+ph.c+'">'+cometFallback(ph,cx,cy,S*ph.s)+'</g>'};
     }
     var R=S*ph.s, art=phArt(ph); var s='<g class="cm-ph ph-'+ph.type+'" data-ph="'+esc(ph.id)+'" style="--pc:'+ph.c+'">';
     var box=R/0.17*.5; /* R = C*.17 → le canvas couvre 2*box */
@@ -4346,7 +4304,9 @@ window.__cmBoot=function(){
       layer.appendChild(grpEl); }
     scaleMarks(); renderGrpBox();
   }
-  function scaleMarks(){ var s=(view.w/FW)*2.1; if(grpEl){ var gs=grpEl.querySelector('.csm-grp-s'); if(gs) gs.setAttribute('transform','scale('+s.toFixed(4)+')'); } if(routeEl){ routeEl.style.setProperty('--rw',(view.w/FW*5).toFixed(3)); routeEl.querySelectorAll('.stop').forEach(function(n){ n.setAttribute('transform','translate('+n.dataset.x+' '+n.dataset.y+') scale('+((view.w/FW)*1.8).toFixed(4)+')'); }); } }
+  function scaleMarks(){
+    if(LVL&&LVL.k==='galaxy')layer.style.setProperty('--comet-zoom',Math.min(1,view.w/1050).toFixed(4));
+    var s=(view.w/FW)*2.1; if(grpEl){ var gs=grpEl.querySelector('.csm-grp-s'); if(gs) gs.setAttribute('transform','scale('+s.toFixed(4)+')'); } if(routeEl){ routeEl.style.setProperty('--rw',(view.w/FW*5).toFixed(3)); routeEl.querySelectorAll('.stop').forEach(function(n){ n.setAttribute('transform','translate('+n.dataset.x+' '+n.dataset.y+') scale('+((view.w/FW)*1.8).toFixed(4)+')'); }); } }
   function locLabel(loc){ if(!loc) return ''; var p=[]; if(loc.eos) p.push('EOS'); if(loc.gal) p.push(galName(loc.gal)); if(loc.sys){ var s=sysOf(loc.gal,loc.sys); if(s) p.push(s.n); } if(loc.pl&&!loc.eos){ var pl=curPlanet(loc); if(pl) p.push(pl.n); } if(loc.k==='surface') p.push(loc.nova?'Novastella':'Surface'); if(loc.k==='network'&&!p.length) p.push('Réseau intergalactique'); return p.join(' › '); }
   var grpBox=document.createElement('div'); grpBox.id='csm-grpbox'; grpBox.dataset.rt='1'; wrap.appendChild(grpBox);
   function renderGrpBox(){ var g=CSM.group; var show=g&&g.loc&&(CSM.gm||(!g.hidden&&!g.boxOff)); grpBox.style.display=show?'':'none'; if(!show) return; var here=lvlKey(g.loc)===lvlKey(LVL);
@@ -4452,8 +4412,8 @@ window.__cmBoot=function(){
     else if(CSM.routeMode) setRouteMode(false);
     else if(pop.classList.contains('on')) pop.classList.remove('on');
     else if(typeof CITY!=='undefined'&&CITY.on&&!panel.classList.contains('on')) cityQuit();
-    else if(!isMapFull()&&!panel.classList.contains('on')&&!document.getElementById('cm-rep-ov').classList.contains('open')) csmHost({type:'close'}); },true);
-  function csmOnView(){ orbeCadre(); scaleMarks(); try{ fleetOnView(); }catch(e){console.debug("carte-stellaire",e)} try{ glView(); }catch(e){console.debug("carte-stellaire",e)} }
+    else if(!isMapFull()&&!panel.classList.contains('on')) csmHost({type:'close'}); },true);
+  function csmOnView(){ if(LVL&&LVL.k==='surface')panorama.frame(view); orbeCadre(); scaleMarks(); try{ fleetOnView(); }catch(e){console.debug("carte-stellaire",e)} try{ glView(); }catch(e){console.debug("carte-stellaire",e)} }
   window.CSM_API={
     init:function(d){ CSM.gm=!!d.isGM; CSM.wb=!!d.wb; window.CSM_WB=CSM.wb; CSM.group=null; syncGmUi(); drawGroup(); try{ fleetData(d); }catch(e){ console.warn('flotte',e); } },
     group:function(g){ },
@@ -4467,7 +4427,7 @@ window.__cmBoot=function(){
      et les galaxies peintes. Plan z=0 du monde 3D = repère du SVG (x → x, y → −y). */
   var GL={on:false, ready:false, T:null, r:null, scene:null, cam:null, canvas:null, lvlKey:'', root:null, mats:[], t0:performance.now(), raf:0, fade:0, want:false, failed:false};
   var GL_PREF=true;
-  function glLevelOk(){ return !!(!CITY.on&&!(typeof ASTRE!=='undefined'&&ASTRE.on)&&LVL&&(LVL.k==='network'||LVL.k==='galaxy'||(LVL.k==='system'&&!!LVL.sys)||(LVL.k==='planet'&&plBodyOk())||(LVL.k==='surface'&&sfBodyOk()))); }
+  function glLevelOk(){ return !!(!CITY.on&&!(typeof ASTRE!=='undefined'&&ASTRE.on)&&LVL&&(LVL.k==='network'||LVL.k==='galaxy'||(LVL.k==='system'&&!!LVL.sys)||(LVL.k==='planet'&&plBodyOk()))); }
   var glCanvas=document.createElement('canvas'); glCanvas.id='csm-gl'; glCanvas.dataset.rt='1'; wrap.insertBefore(glCanvas,wrap.firstChild);
   var glBtn=null; var GL_XCLS=['csm-gl-ships','csm-gl-model','csm-gl-zone','csm-gl-nv','csm-gl-frag','csm-gl-hub'];
   function glSync(){ var act=GL.ready&&GL_PREF&&glLevelOk(); wrap.classList.toggle('csm-gl',!!act); wrap.classList.toggle('csm-gl-star',!!(act&&GL.root&&GL.root.userData.starOn)); wrap.classList.toggle('csm-gl-pl',!!(act&&GL.root&&GL.root.userData.globe)); wrap.classList.toggle('csm-gl-sf',!!(act&&GL.root&&GL.root.userData.surf)); var xc=(act&&GL.root&&GL.root.userData.cls)||[]; GL_XCLS.forEach(function(c){ wrap.classList.toggle(c,xc.indexOf(c)>=0); }); glCanvas.style.display=(act||CITY.on||(typeof ASTRE!=='undefined'&&ASTRE.on))?'block':'none'; if(glBtn){ glBtn.classList.toggle('on',GL_PREF&&!GL.failed); glBtn.classList.toggle('off',!GL_PREF||GL.failed); } if(act) glLoop(); }
@@ -4671,182 +4631,262 @@ window.__cmBoot=function(){
       const el=layer.querySelector('.cm-ph[data-ph="'+CSS.escape(d.id)+'"]');
       if(!el||!Number.isFinite(d._x)||!Number.isFinite(d._y))continue;
       el.classList.add('ph-space');
-      if(gid==='fragments'&&(d.id==='le-gouffre'||d.id==='le-rejet'))continue;
       const group=new T.Group();
       group.name='ph-'+d.id;
       group.position.set(d._x,-d._y,0);
       group.visible=!el.classList.contains('csm-fogx');
       root.add(group);listed.push([group,el]);
       const seed=hseed(d.n||'astre');
-      if(d.type==='comet')cometStream(group,d,seed,true);
-      else beaconCloud(group,d,seed);
+      if(d.type==='comet')cometStream(group,d,seed,true,el);
+      else galaxyObject(group,d,seed);
     }
-    fxAdd(root,dt=>{
+    fxAdd(root,(dt,time)=>{
       for(const [g,el] of listed){
         g.visible=!el.classList.contains('csm-fogx');
         const jobs=g.userData.fx;
-        if(g.visible&&jobs)for(const job of jobs)job(dt);
+        if(g.visible&&jobs)for(const job of jobs)job(dt,time);
       }
     });
   }
 
-  /* Les foyers, bras et poussières suivent chacun leur orbite. L'angle
-     d'inclinaison est propre à chaque disque, les points ont une profondeur. */
-  function beaconCloud(group,d,seed){
-    const T=GL.T, rand=rng(seed), C=c3(d.c), tau=2*Math.PI;
-    const type=d.type, id=d.id, R=d.s*150, cloud=[], motion=[];
-    const white=[1.33,1.4,1.48], blue=[.44,.78,1.17], warm=[1.14,.67,.29];
-    const jets=/quasar|pulsar|neutron|magnetar/.test(type);
-    const rim=/blackhole|void|rogue/.test(type);
-    const shock=type==='supernova', gas=/cluster|nebula|supernova/.test(type);
-    const eclipse=type==='void', cluster=type==='cluster', structure=type==='megastructure', debris=type==='asteroids';
-    if(d.x===0&&d.y===0&&!rim){
-      // La lumière diffuse du bulbe ne doit pas masquer les étoiles binaires.
-      const shade=glowPlane(R*4.6,glowTex('rgba(3,6,20,1)','rgba(6,9,24,.80)'),.91,T.NormalBlending);
-      shade.renderOrder=3;shade.position.z=-8;group.add(shade);
+  /* Même modèle, même axe et même phase sur la carte et en observation.
+     La vue de galaxie ne garde que les grandes structures et un échantillon
+     stable des particules. Le rayon apparent reste calé sur la cible SVG. */
+  function galaxyObject(group,d,seed){
+    const T=GL.T, first=GL.mats.length, R=d.s*150;
+    const {span}=phenomenonModel(group,d,seed,true);
+    const scale=R/span;
+    group.scale.setScalar(scale);
+    // uScale convertit une taille locale en pixels, en tenant compte du
+    // changement d'unité entre la galaxie et la vue d'observation.
+    const scales=[];
+    for(let i=first;i<GL.mats.length;i++){
+      const u=GL.mats[i].uniforms;
+      if(u?.uScale)scales.push(u.uScale);
     }
-    const period=id==='metronome'?.7:id==='le-tic'?1:jets?2.36:7;
-    const lines=plasmaTrails(group,period);
-    let ribbons=0;
-    function trace(steps,color,fn,offset){ribbons++;lines.trace(steps,color,t=>{
-      const a=fn(t);return [R*a[0],R*a[1],R*a[2],R*a[3],a[4]];
-    },offset);}
-    function add(x,y,z,c,size,power,speed=0,tilt=0,morph=0){
-      cloud.push(x*R,y*R,z*R,c[0]*power,c[1]*power,c[2]*power,size*R,rand());
-      motion.push(speed,tilt,morph);
+    if(scales.length)fxAdd(group,()=>{
+      const k=(GL.uScale||600)*scale;
+      for(const u of scales)u.value=k;
+    });
+    group.traverse(o=>{
+      const mat=o.material;
+      if(!mat)return;
+      o.renderOrder=2+o.renderOrder*.65;
+      // La couronne est projetée dans le plan de la caméra.
+      if(mat.vertexShader===CORONA_VS)mat.uniforms={...mat.uniforms,uR:{value:mat.uniforms.uR.value*scale}};
+    });
+    if(d.x===0&&d.y===0&&d.id!=='le-gouffre'){
+      const shade=glowPlane(span*4.9,glowTex('rgba(2,4,14,1)','rgba(6,9,24,.81)'),.97,T.NormalBlending);
+      shade.renderOrder=1; shade.position.z=-span*1.35; group.add(shade);
     }
-    function beacon(x,y,z,r,c,v=0,i=0){
-      add(x,y,z,white,r*1.12,1.38,v,i);
-      add(x,y,z,c,r*2.7,.76,v,i);
-      add(x,y,z,c,r*8,.18,v,i);
-    }
-    function arc(a0,a1,rad,tilt,z,w,c,p=1){
-      trace(33,c,t=>{const a=a0+(a1-a0)*t;return [rad*Math.cos(a),rad*Math.sin(a)*Math.cos(tilt),z+rad*Math.sin(a)*Math.sin(tilt),w,p*(.64+.35*Math.sin(t*3.14))];});
-    }
-    if(gas){
-      const n=cluster?320:720, square=id==='pixel', f=noise3(seed);
-      for(let j=0;j<n;j++){
-        const a=tau*rand(), b=rand()*2-1, s=Math.sqrt(1-b*b), r=shock?.8+.079*gauss(rand):rand()**.59;
-        let x=r*Math.cos(a)*s, y=r*Math.sin(a)*s,z=r*b;
-        const q=f(2*x,2*y,2*z);
-        if(square){x=rand()*1.5-.75;y=rand()*1.5-.75;}
-        else {x=x*1.23+.36*q;y+=.28*f(y*3,z*3,x*3);}
-        add(x,y,z,rand()<.72?C:C[0]>C[2]?warm:blue,.16+.49*rand(),(.059+.075*q)*(cluster?.42:1),.018,.06,shock?.11:.056);
-      }
-      for(let j=0;j<(cluster?260:85);j++){
-        const a=tau*rand(), r=rand()**.72;
-        add(1.13*r*Math.cos(a),r*Math.sin(a),gauss(rand)*.39,j%3?C:white,.032+rand()**2*.09,.5+.47*rand(),-.012,.1);
-      }
-      for(let j=0;j<(cluster?12:4);j++)beacon(gauss(rand)*.41,gauss(rand)*.3,.1,.11,C);
-      if(shock)beacon(0,0,0,.24,C);
-    }else if(structure||debris||type==='protostar'){
-      const disk=type==='protostar', linear=/chaine|antennes/.test(id), array=/sapientia|ruche/.test(id), dial=/cadran/.test(id), diadem=id==='la-couronne';
-      const tilt=(array?.62:linear?.32:diadem?.52:1.04);
-      group.rotation.z=linear?-.35:disk?-.22:.28;
-      if(disk||array||dial)beacon(0,0,0,.41,disk?warm:C);
-      if(structure&&!linear){
-        const layers=array?4:diadem?1:3;
-        for(let l=0;l<layers;l++){
-          const r=.93-l*.152, inc=tilt+(array?l*.44:0), parts=l?6:1;
-          for(let j=0;j<parts;j++){
-            const start=tau*j/parts, end=start+tau/parts*(l?.75:1);
-            arc(start,end,r,inc,0,l?.029:.044,l?C:white,l?.67:.86);
-          }
+  }
+
+  /* Disque de matière projeté dans le repère du trou noir. La direction de
+     visée détermine l'ouverture du disque et l'arc de lumière derrière lui.
+     Les deux images des mêmes filaments tournent donc toujours ensemble. */
+  function accretingHole(root,d,seed,mini){
+    const T=GL.T, heart=d.id==='le-c-ur-eteint', dim=d.id==='l-uvre-de-zephyro';
+    const tilt=heart?-1.31:dim?-1.12:-1.22;
+    const axis=heart?-.245:((seed%67)-31)*.018;
+    const disk=new T.Group();
+    disk.rotation.set(tilt,0,axis,'ZXY'); root.add(disk);
+    const radius=79, color=c3(d.c);
+    const mat=addMat(new T.ShaderMaterial({
+      uniforms:{uTime:{value:0},uColor:{value:color},uSeed:{value:(seed%891)*.031},uPower:{value:dim?.37:1}},
+      transparent:true,depthWrite:false,
+      vertexShader:`
+        varying vec3 vEye,vRay;
+        varying vec2 vPlane;
+        void main(){
+          mat3 basis=mat3(modelViewMatrix);
+          float k=length(basis[0]);
+          vec3 center=modelViewMatrix[3].xyz;
+          vec3 p=center+vec3(position.xy,0.)*k;
+          vPlane=position.xy;
+          vEye=-center*basis/(k*k);
+          vRay=p*basis/(k*k);
+          gl_Position=projectionMatrix*vec4(p,1.);
+        }`,
+      fragmentShader:NOISE3+`
+        uniform float uTime,uPower,uSeed;
+        uniform vec3 uColor;
+        varying vec3 vEye,vRay;
+        varying vec2 vPlane;
+        float whorl(float r,float angle,float fade){
+          float a=angle+uTime*1.76/pow(r+.15,1.48)+uSeed;
+          float drift=.81+.22*sin(4.*r+3.*a)+.15*sin(11.*a+r*9.);
+          if(fade>=.99)return .66;
+          vec2 pos=vec2(cos(a),sin(a));
+          float fil=snoise(vec3(pos*3.8,19.*r));
+          float knot=snoise(vec3(pos*9.,63.*r+fil));
+          float ripple=sin(5.*a+7.*r)+.7*sin(8.*a-13.*r)+.84*fil;
+          float lane=sin(39.*r+ripple*1.3+2.*a);
+          float flow=(.82+.14*lane+.38*fil+.17*knot+.09*sin(101.*r+5.*a+ripple*3.))*drift;
+          return mix(max(.075,flow),.66,fade);
         }
+        void main(){
+          vec3 ray=normalize(vRay),view=normalize(vEye);
+          vec3 p=vEye-dot(ray,vEye)*ray;
+          vec3 x=normalize(vec3(-view.y,view.x,0.));
+          vec2 uv=vec2(dot(p,x),dot(p,cross(view,x)));
+          float r=length(uv),aa=clamp(fwidth(r),.001,.13);
+          if(r>5.85)discard;
+          vec3 hot=mix(uColor,vec3(1.,.92,.78),.90);
+          vec3 ember=uColor*uColor;
+          float visible=smoothstep(.97-aa,1.+aa,r);
+          float edge=abs(r-1.026);
+          float ring=exp(-edge/(.014+aa*.65));
+          float fac=clamp(.94-.45*uv.x/max(.1,r),.36,1.45);
+          vec3 c=ring*(hot*2.7+uColor*.58)+uColor*exp(-edge*6.)*.48;
+          // Intersection avec le plan du disque et extinction au bord.
+          float t=-vEye.z/(sign(ray.z)*max(abs(ray.z),.00001)+.000001);
+          vec2 q=(vEye+ray*t).xy;
+          float h=length(q);
+          float softness=min(.28,fwidth(h)*.72);
+          float deproject=smoothstep(1.05-softness,1.33+softness,h)*(1.-smoothstep(2.4,5.6,h))*step(0.,t);
+          float twist=whorl(clamp(h,1.,6.),atan(q.y,q.x),smoothstep(.032,.16,softness));
+          float gas=deproject*twist*fac;
+          float heat=exp(-abs(h-1.45)*2.1);
+          c+=gas*(ember*.52+uColor*.17+hot*2.24*heat);
+          // Image secondaire près de la sphère des photons.
+          float arc=uv.y/max(.1,r);
+          float ridge=1.08+abs(arc)*(arc>0.?.42:.18);
+          float lane=(r-ridge)/(.068+aa+abs(arc)*.103);
+          float thread=abs(lane)<2.8?whorl(max(1.,r+lane*.32),atan(uv.y,uv.x),smoothstep(.008,.06,aa)):0.;
+          float bend=exp(-lane*lane)*thread;
+          c+=mix(ember,hot,.41)*bend*fac*(arc>0.?1.56:.78);
+          float halo=.25*exp(-abs(uv.y)*2.7)*exp(-r*.34)+.14*exp(-r*.47);
+          c+=uColor*halo;
+          float field=1.-smoothstep(4.7,5.98,max(abs(vPlane.x),abs(vPlane.y)));
+          c=1.-exp(-c*uPower*1.52*field*(1.-smoothstep(4.6,5.85,r)));
+          float coverage=max(1.-smoothstep(1.02,1.93,r),max(c.r,max(c.g,c.b)));
+          gl_FragColor=vec4(c*visible/max(.001,coverage),min(1.,coverage));
+        }`
+    }));
+    const disc=new T.Mesh(new T.PlaneGeometry(12,12),mat);
+    disc.scale.setScalar(radius);disc.renderOrder=6;disc.frustumCulled=false;disk.add(disc);
+    const dust=[],rand=rng(seed);
+    for(let j=0;j<(mini?420:4800);j++){
+      const r=1.3+rand()**1.5*3.45,a=rand()*6.2832;
+      const k=(.22+rand()*.78)*(1.-r*.16)*(dim?.34:1);
+      dust.push(Math.cos(a)*radius*r,Math.sin(a)*radius*r,gauss(rand)*radius*.05,
+        color[0]*k,color[1]*k,color[2]*k,(.9+rand()*2.9)*(mini?2:1),rand());
+    }
+    const motes=ptCloud(dust,ptMat(.91,.17));
+    motes.material.vertexShader=motes.material.vertexShader.replace('vec4 mv=modelViewMatrix*vec4(position,1.0);',`
+      float spin=-uTime*1.76/pow(length(position.xy)/79.+.15,1.48);
+      vec2 q=mat2(cos(spin),sin(spin),-sin(spin),cos(spin))*position.xy;
+      vec4 mv=modelViewMatrix*vec4(q,position.z,1.);`);
+    motes.renderOrder=5;disk.add(motes);
+  }
+
+  // La silhouette d'une planète errante ne nécessite ni carte de terrain
+  // générée au clic, ni lumière ajoutée à toutes les autres planètes.
+  function rogueBody(root,d,mini){
+    const T=GL.T;
+    const mat=addMat(new T.ShaderMaterial({
+      uniforms:{uTime:{value:0},uC:{value:c3(d.c)}},
+      vertexShader:STAR_VS,
+      fragmentShader:NOISE3+`
+        varying vec3 vN,vP;uniform vec3 uC;uniform float uTime;
+        void main(){
+          vec3 n=normalize(vN),p=normalize(vP);
+          float t=uTime*.061;
+          p.xz=mat2(cos(t),sin(t),-sin(t),cos(t))*p.xz;
+          float cloud=.61+.21*snoise(p*6.)+.18*snoise(p*13.);
+          float rim=1.-clamp(n.z,0.,1.);
+          float k=max(0.,dot(n,normalize(vec3(.94,.49,-.71))));
+          vec3 c=vec3(.008,.009,.034)+cloud*vec3(.03,.017,.05);
+          c+=uC*(cloud*k*.34+(.56+.77*k)*pow(rim,5.));
+          gl_FragColor=vec4(c,1.);
+        }`
+    }));
+    const globe=new T.Mesh(new T.SphereGeometry(120,mini?32:96,mini?20:64),mat);
+    globe.renderOrder=5;root.add(globe);
+    const haze=glowPlane(590,glowTex(hexA(d.c,.75),hexA(d.c,.26)),.86);
+    haze.position.z=-126;root.add(haze);
+  }
+
+  function binaryPair(root,d,seed,mini){
+    const T=GL.T, rand=rng(seed), orbit=new T.Group(), pair=new T.Group();
+    const mirror=/jumelles|claires/.test(d.id), neon=d.id==='les-deux-neons', bridge=d.id==='les-amants';
+    const left=neon?'#5eaaff':d.c,right=mirror?'#fbfeff':neon?'#72faff':bridge?'#ff8fd4':'#90ccff';
+    const w=mirror?89:78;
+    root.add(orbit);orbit.add(pair);orbit.rotation.set(.60,.05,.22);
+    for(const s of [-1,1]){
+      const star=new T.Group();pair.add(star);
+      star.position.x=s*(s<0?w:178-w);
+      addSun(star,{r:mirror?49:s<0?53:39,id:d.id+s,t:'naine',c:s<0?left:right},!mini);
+    }
+    if(bridge){
+      const flow=plasmaTrails(pair,2.4);
+      for(let j=0;j<(mini?12:52);j++){
+        const ph=rand()*6.28,spread=rand()*18;
+        flow.trace(mini?14:36,c3(j%2?left:right),v=>{
+          const k=Math.sin(Math.PI*v),ang=ph+v*9.;
+          return [-50+132*v,(19*Math.sin(v*6.)+Math.cos(ang)*spread)*k,Math.sin(ang)*spread*k,mini?4:1.9,.17*k];
+        },ph);
       }
-      const n=structure?145:435;
-      for(let j=0;j<n;j++){
-        const a=rand()*tau, r=debris?.89+gauss(rand)*.15:disk?.22+rand()*.82:.67+rand()*.29;
-        const w=.026+.12*rand()**3;
-        if(linear){
-          add((rand()-.5)*2.3,.07*gauss(rand),gauss(rand)*.14,j%6?C:white,w,.94,0,0,.14);
-          if(j<5)beacon(.52*(j-2),0,0,.18,C);
-        }else add(Math.cos(a)*r,Math.sin(a)*r,.062*gauss(rand),j%6?C:white,disk?w*2:w,disk?.39:.82,.31/(.4+r),tilt);
-      }
-      if(diadem)for(let j=0;j<5;j++)beacon(.94*Math.cos(j*tau/5),.94*Math.sin(j*tau/5),0,.22,warm,.16,tilt);
-    }else if(type==='binary'){
-      group.rotation.z=.38;
-      for(const s of [-1,1]){
-        beacon(.53*s,0,0,s>0?.48:.35,s>0?C:blue,.56,.63);
-        for(let j=0;j<95;j++){
-          const a=rand()*tau, r=.12+rand()*.46;
-          add(.53*s+r*Math.sin(a),r*Math.cos(a)*.58,.075*gauss(rand),s>0?C:blue,.086,.25,.56,.63);
+      flow.finish();
+    }
+    fxAdd(root,(_,t)=>{pair.rotation.z=.35+t*(d.id==='le-balancier'?.28:.17);});
+  }
+
+  function phenomenonModel(root,d,seed,mini){
+    const T=GL.T, ty=d.type, c=d.c, sun=new T.Vector3();
+    const optics=(span,dist,dmin=150,dmax=6000,lens=null)=>({span,dist,dmin,dmax,lens});
+    const star=(r,color,t)=>addSun(root,{r,t,c:color,id:d.id},!mini);
+    switch(ty){
+      case 'neutron': case 'pulsar': case 'magnetar':
+        magneticStar(root,d,seed,mini);return optics(d.id==='la-grille'?340:243,d.id==='la-grille'?1120:825,190);
+      case 'blackhole':
+        if(d.id==='le-gouffre'){
+          violetHole(root,60,true,DISKV_FS,'170,90,255',root);
+          return optics(126,900,300,6000,{rE:138});
         }
-      }
-    }else if(rim){
-      const rogue=type==='rogue', r=eclipse?.82:rogue?.53:.43;
-      const core=new T.Mesh(new T.SphereGeometry(r*R,32,24),new T.MeshBasicMaterial({color:0x010111,transparent:true}));
-      core.renderOrder=5;group.add(core);
-      arc(0,tau,r*1.05,0,0,.023,C,1.27);
-      for(let j=0;j<435;j++){
-        const a=tau*rand(), h=r+.55*rand()**2;
-        const rad=rogue||eclipse?h:h*1.44;
-        add(rad*Math.cos(a),rad*Math.sin(a),.04*gauss(rand),j%4?C:white,.04+.15*rand(),rogue?.16:eclipse?.21:.73,rogue?.23:.41/(h*h),rogue||eclipse?.13:1.24);
-      }
-      if(!eclipse&&!rogue)arc(0,tau,.62,.48,-.17,.094,white,1.04);
-      group.rotation.z=-.23;
-    }else if(jets){
-      const lighthouse=type==='quasar', multi=id==='la-grille', negative=id==='etoile-negative';
-      group.rotation.z=lighthouse?-.11:multi?-.16:.43;
-      const n=multi?7:1;
-      for(let i=0;i<n;i++){
-        const x=(i-(n-1)*.5)*.298, k=multi?.28:1, L=lighthouse?2.34:1.58;
-        beacon(x,0,0,k*(lighthouse?.49:.38),C);
-        for(const s of [1,-1]){
-          for(let j=0;j<6;j++){
-            const ph=rand()*tau;
-            trace(19,j===0?white:j%2?C:blue,t=>{
-              const a=ph+4*t, r=j<2?0:(.02+t*.132)*k;
-              return [x+r*Math.cos(a),s*t*L*k,r*Math.sin(a),k*(j===1?.147:.042)*(1+.7*t),(negative?.13:j===0?1.55:.56)*(1-t)**1.37];
-            },i/n);
-          }
-        }
-      }
-      if(!multi){
-        for(let j=0;j<16;j++){
-          const a=tau*rand(), r=.24+.57*rand();
-          trace(16,j%3?C:blue,t=>{
-            const b=t*Math.PI,s=Math.sin(b),w=r*s*s;
-            return [w*s*Math.cos(a),w*Math.cos(b)*1.69,w*s*Math.sin(a),.023,.46*s];
+        accretingHole(root,d,seed,mini);return optics(233,1040,315);
+      case 'void': silentRift(root,d,seed,mini);return optics(198,1040,260);
+      case 'whitehole': astreWhite(root,200,mini);return optics(119,900);
+      case 'binary': binaryPair(root,d,seed,mini);return optics(146,760,270);
+      case 'rogue': rogueBody(root,d,mini);return optics(174,520,200);
+      case 'nebula': case 'cluster': case 'supernova':
+        stellarNursery(root,d,seed,mini);
+        if(ty==='supernova')star(16,c,'naine');
+        return optics(ty==='cluster'?355:440,ty==='supernova'?1540:1410);
+      case 'asteroids': debrisBelt(root,d,seed,mini);return optics(399,1150);
+      case 'megastructure':
+        alienStructures(root,d,seed,mini);
+        return optics(d.id==='la-grande-chaine'?1180:d.id==='les-antennes-muettes'?560:346,1210,265);
+      case 'protostar':
+        star(40,'#ffb070','naine orange');
+        root.add(astreCloud(420,mini?670:11000,seed,c,.18,false));
+        accretionStream(root,d,seed,mini);return optics(370,1200);
+      case 'quasar': {
+        const axis=new T.Group();axis.rotation.z=-.12;root.add(axis);
+        star(57,'#ffde8a','naine');
+        const jets=plasmaTrails(axis,2.4), rand=rng(seed);
+        for(const s of [-1,1])for(let i=0;i<(mini?10:48);i++){
+          const a=rand()*6.28,w=rand()*53,L=610+rand()*540;
+          jets.trace(mini?16:36,i===0?[1,.95,.8]:c3(c),v=>{
+            const r=i===0?0:(6+w*v);
+            return [r*Math.cos(a+v*4),s*L*v,r*Math.sin(a+v*4),i===0?5:3.5+v*6,(1-v)**2.1*(i===0?1.3:mini?.37:.11)];
           });
         }
-        for(let j=0;j<250;j++){
-          const a=tau*rand(),r=.16+rand()*.78;
-          add(r*Math.cos(a),r*Math.sin(a),gauss(rand)*.05,j%4?C:white,.07,.63,.66/(r+.16),1.18);
-        }
+        jets.finish();
+        const signal=glowPlane(1800,glowTex(hexA('#fff1aa',.83),hexA(c,.09)),.8);
+        signal.position.z=-90;axis.add(signal);
+        const sweep=new T.Mesh(new T.PlaneGeometry(1940,12),basicAdd('#ffd48c',.36,streakTex()));
+        axis.add(sweep);
+        fxAdd(root,(_,t)=>{sweep.rotation.z=t*.32;signal.scale.setScalar(1+.22*Math.exp(-t%2.4*3.75));});
+        accretionStream(root,d,seed,mini);return optics(356,1350,350,9000);
       }
-    }else{
-      const giant=type==='hypergiant', size=giant?.97:.5;
-      for(let i=0;i<320;i++){
-        const r=.67*size*rand(),a=tau*rand();
-        add(r*Math.cos(a),r*Math.sin(a),gauss(rand)*.13,C,.15,.25,.35,.15,.087);
+      case 'hypergiant': case 'whitedwarf': {
+        const giant=ty==='hypergiant';
+        star(giant?142:35,c,giant?'hypergéante':'naine blanche');
+        accretionStream(root,d,seed,mini);return giant?optics(248,830,280):optics(115,615,145);
       }
-      beacon(0,0,0,size,C);
+      default:star(60,c,'naine');return optics(120,700);
     }
-    const mat=ptMat(1,.18), points=ptCloud(cloud,mat);
-    points.geometry.setAttribute('aOrbit',new T.Float32BufferAttribute(motion,3));
-    mat.vertexShader=`
-      attribute vec3 color,aOrbit;
-      attribute float size,seed;
-      uniform float uTime,uScale,uTw;
-      varying vec3 vC;
-      varying float vA;
-      void main(){
-        float phase=aOrbit.x*uTime,c=cos(phase),s=sin(phase);
-        vec3 p=position;
-        p.xy=mat2(c,s,-s,c)*p.xy;
-        p*=1.+aOrbit.z*sin(seed*16.+uTime*.63);
-        c=cos(aOrbit.y);s=sin(aOrbit.y);
-        p.yz=mat2(c,s,-s,c)*p.yz;
-        vec4 mv=modelViewMatrix*vec4(p,1.);
-        float px=size*uScale/max(1.,-mv.z);
-        vA=min(1.,px/1.53)*(.91+.09*sin(uTime*(.75+seed*3.)+seed*168.));
-        vC=color;
-        gl_PointSize=clamp(px,1.53,220.);
-        gl_Position=projectionMatrix*mv;
-      }`;
-    points.renderOrder=7;group.add(points);
-    if(ribbons){lines.finish();group.children[group.children.length-1].renderOrder=8;}
   }
 
   /* Au loin, les systèmes partagent un seul maillage. Les centres suivent
@@ -4858,7 +4898,7 @@ window.__cmBoot=function(){
     for(const s of systems){
       const st=s.star||{},t=st.t||'';
       const k=/binaire/.test(t)?1:/noir/.test(t)?2:/mort|éteint/.test(t)?3:/impossible/.test(t)?4:/neutron/.test(t)?5:/géante/.test(t)?6:0;
-      const col=c3(k===2?'#e4a6ff':k===3?'#fb784e':k===4?'#ec8dff':st.c||'#ffda89');
+      const col=c3(k===2?'#ffb580':k===3?'#fb784e':k===4?'#ec8dff':st.c||'#ffda89');
       const r=s.host&&MAJ[s.host]?26:s.sol?24:k===6?21:k===1||k===2?18:15;
       const x=cx+s.x*R,y=-cy-s.y*R*sq,seed=(hseed(s.id)%617)*.01,start=pts.length/3;
       for(const [a,b] of [[-1,-1],[1,-1],[1,1],[-1,1]]){
@@ -4899,14 +4939,15 @@ window.__cmBoot=function(){
           float a=atan(p.y,p.x);
           vec4 col=shine(p,vC,t);
           if(k==1.){
-            vec2 e=vec2(cos(.29*t),sin(.29*t)*.68);
+            float phase=.51+uTime*.17;
+            vec2 e=vec2(cos(phase),sin(phase)*.738);
             vec4 l=shine((p+e*.93)/.8,vec3(1.,.65,.25),t);
             vec4 r=shine((p-e*1.15)/.64,vec3(.39,.8,1.),t);
             col=vec4((l.rgb*l.a+r.rgb*r.a)/max(.001,max(l.a,r.a)),max(l.a,r.a));
           }else if(k==2.){
-            float disc=length(vec2(p.x,p.y*3.1-p.x*.53));
+            float disc=length(vec2(p.x,p.y*3.1-p.x*.41));
             float glow=exp(-abs(d-1.08)*5.)+.96*exp(-abs(disc-1.63)*1.3);
-            col=vec4(mix(vC,vec3(1.,.9,.8),.55)*glow,smoothstep(.06,.68,glow)+step(d,1.1));
+            col=vec4(mix(vC,vec3(1.,.9,.8),.55)*glow*smoothstep(.87,1.02,d),max(smoothstep(.06,.68,glow),step(d,1.1)));
           }else if(k==3.){
             float ember=exp(-abs(d-.93)*6.)*(.75+.23*sin(a*7.+t));
             col=vec4(vC*(.1+ember),1.-smoothstep(.9,1.8,d));
@@ -4938,7 +4979,7 @@ window.__cmBoot=function(){
       mesh.setDrawRange(0,n);
     }
     maskStars();fxAdd(root,maskStars);
-    const stars=new T.Mesh(mesh,m);stars.renderOrder=10;root.add(stars);root.userData.starOn=true;
+    const stars=new T.Mesh(mesh,m);stars.name='system-stars';stars.renderOrder=10;root.add(stars);root.userData.starOn=true;
   }
   function sceneGalaxy(gid){ var T=GL.T, root=new T.Group(); var g=GX_BY[gid]; if(!g) return root; var cx=FW/2, cy=FH/2, R=1050, sq=Math.max(.42,g.squash);
     root.add(starfield(g.seed*7+3,cx,cy,g.c));
@@ -4946,6 +4987,13 @@ window.__cmBoot=function(){
     galaxyStars(root,gid,cx,cy,R,sq);
     var spinners=[]; if(g.style!=='shards'){ var G3=galaxy3D(Object.assign({},g,{squash:sq}),R,g.hub?78000:60000,true); G3.position.set(cx,-cy,0); root.add(G3); spinners.push(G3.userData.disc); } else { try{ fragGalaxy(root,cx,cy,R); }catch(e){ console.warn('carte 3D : Triangulum',e); } }
     galaxyPhenomena(root,gid);
+    // Dans Triangulum, déformer le fond et le pont uniquement. Les autres
+    // astres restent exactement sur leurs cibles, même près du Gouffre.
+    // La couche 0 conserve la scène complète en mode sans post-traitement.
+    if(root.userData.lens)for(const obj of root.children){
+      const front=obj.name==='system-stars'||(obj.name.startsWith('ph-')&&obj.name!=='ph-le-gouffre'&&obj.name!=='ph-le-rejet');
+      obj.traverse(o=>o.layers.enable(front?1:2));
+    }
     root.userData.spinners=spinners; return root; }
   function disposeTree(o){
     var released=new Set(), shared=new Set(Object.values(TEXC));
@@ -5001,7 +5049,7 @@ window.__cmBoot=function(){
       var fading=GL.fade<1;
       GL.fade=Math.min(1,GL.fade+dt*1.6);
       var f=GL.fade;
-      GL.mats.forEach(function(m){ var U=m.uniforms; if(U){ if(U.uTime) U.uTime.value=animOn?time:(U.uTime.value||0); if(U.uScale) U.uScale.value=GL.uScale||600; if(U.uOp) U.uOp.value=m._base*f; } else m.opacity=m._base*f; });
+      GL.mats.forEach(function(m){ var U=m.uniforms; if(U){ if(U.uTime) U.uTime.value=time; if(U.uScale) U.uScale.value=GL.uScale||600; if(U.uOp) U.uOp.value=m._base*f; } else m.opacity=m._base*f; });
       if(animOn&&GL.root&&GL.root.userData.spinners) GL.root.userData.spinners.forEach(function(d){ d.rotation.z+=d.userData.spin*dt; });
       try{ sysFrame(dt); planetFrame(dt); moonsFrame(dt); surfaceFrame(dt,time); }catch(e){console.debug("carte-stellaire",e)}
       glFx(animOn?dt:0,time);
@@ -5047,9 +5095,9 @@ window.__cmBoot=function(){
   function sceneSystem(gid,sid){ var T=GL.T, root=new T.Group(); var s=sysOf(gid,sid); var g=GX_BY[gid]; if(!s||!g) return root; var cx=FW/2, cy=FH/2;
     root.add(starfield(hseed(s.id)+11,cx,cy,g.c));
     root.add(nebulaSprites([{x:cx-900,y:cy+400,rx:1500,ry:620,c:g.c,rot:-12,o:.12,tex:GAL_NEB[gid]||'neb_violette'}],-420));
-    var st=Object.assign({id:s.id},s.star), dark=/noir|mort|éteint|impossible|binaire/.test(st.t||''), sc=st.c||'#ffe08a', sr=st.r||90; var sun=new T.Vector3(cx,-cy,0); var sunK=/noir|mort|éteint/.test(st.t||'')?.45:1;
-    root.userData.starOn=true; if(dark){ try{ specialStar(root,st,cx,cy,sun); }catch(e){ console.warn('carte 3D : étoile',e); } }
-    if(!dark){ try{ starFX(root,st,cx,cy,sun); }catch(e){ console.warn('carte 3D : étoile',e); } }
+    var st=Object.assign({id:s.id},s.star), sc=st.c||'#ffe08a', sr=st.r||90; var sun=new T.Vector3(cx,-cy,0); var sunK=/noir|mort|éteint/.test(st.t||'')?.45:1;
+    root.userData.starOn=true;
+    stellarBody(root,st,sun,false);
     /* planètes : une sphère par planète dessinée dans le SVG */
     var PL=sysPlanets(s), items=[]; var layerInv=null;
     layer.querySelectorAll('.sy-pl').forEach(function(el){ var p=PL[+el.dataset.i]; if(!p) return; var img=el.querySelector(':scope > image.pl-img'); if(!img||p.zone||NO_SPHERE.test(p.k||'')) return;
@@ -5592,7 +5640,27 @@ window.__cmBoot=function(){
   }
   var _sq=null,_sa=null,_sv=null; function spinSun(G,da){ var T=GL.T; if(!_sq){ _sq=new T.Quaternion(); _sa=new T.Vector3(); _sv=new T.Vector3(); } var su=G.u.uSun.value; G.sph.getWorldPosition(_sv); var c=_sv.clone(); _sa.set(0,1,0).applyQuaternion(G.tilt.quaternion).normalize(); _sq.setFromAxisAngle(_sa,da); _sv.copy(su).sub(c).applyQuaternion(_sq).add(c); su.copy(_sv); if(G.atmo&&G.atmo.userData&&G.atmo.userData.u&&G.atmo.userData.u.uSun&&G.atmo.userData.u.uSun.value!==su) G.atmo.userData.u.uSun.value.copy(su); }
   function globeHit(ev){ if(!(GL.ready&&GL.root&&GL.root.userData.globe)) return null; var T=GL.T; if(!spinDrag.ray){ spinDrag.ray=new T.Raycaster(); spinDrag.ndc=new T.Vector2(); } var r=glCanvas.getBoundingClientRect(); spinDrag.ndc.set((ev.clientX-r.left)/r.width*2-1,-((ev.clientY-r.top)/r.height*2-1)); spinDrag.ray.setFromCamera(spinDrag.ndc,GL.cam); return spinDrag.ray.intersectObject(GL.root.userData.globe.sph,false)[0]||null; }
-  svg.addEventListener('pointerdown',function(ev){ if(ev.button!==0||!LVL||LVL.k!=='planet') return; if(ev.target.closest&&ev.target.closest('.moon-o,[data-moon],.pl-twin,a,button,text,.orb,.cm-ship')) return; if(!globeHit(ev)) return; var G=GL.root.userData.globe; ev.stopImmediatePropagation(); spinDrag.drag={x:ev.clientX,y:ev.clientY,yaw:G.yaw,pitch:G.pitch,moved:false}; try{ svg.setPointerCapture(ev.pointerId); }catch(e){console.debug("carte-stellaire",e)} },true);
+  // Le clic se décide au relâchement. Le glisser reste réservé au globe ou au cadrage.
+  var landingTap=null;
+  svg.addEventListener('pointerdown',function(ev){
+    landingTap=null;
+    if(ev.button!==0||!LVL||LVL.k!=='planet'||FL.mode||CSM.placing||CSM.routeMode||flight.active||
+       ev.target.closest('.moon-o,.pl-twin,.csm-u,.mj-mark,button,a,text'))return;
+    var q=toSvg(ev), R=orbeRayon(LVL,curBody(LVL));
+    if(Math.hypot(q.x-(FW/2+260),q.y-FH/2)<=R)
+      landingTap={x:ev.clientX,y:ev.clientY};
+  },true);
+  svg.addEventListener('pointermove',function(ev){
+    if(landingTap&&Math.abs(ev.clientX-landingTap.x)+Math.abs(ev.clientY-landingTap.y)>4)landingTap=null;
+  },true);
+  svg.addEventListener('pointercancel',function(){landingTap=null;},true);
+  svg.addEventListener('click',function(ev){
+    var tap=landingTap;landingTap=null;
+    if(!tap||ev.button!==0||FL.mode||CSM.placing||CSM.routeMode||suppressed()||ev.detail>1||
+       Math.abs(ev.clientX-tap.x)+Math.abs(ev.clientY-tap.y)>4)return;
+    ev.stopImmediatePropagation();land();
+  },true);
+  svg.addEventListener('pointerdown',function(ev){ if(ev.button!==0||!LVL||LVL.k!=='planet'||FL.mode||CSM.placing||CSM.routeMode) return; if(ev.target.closest&&ev.target.closest('.moon-o,[data-moon],.pl-twin,a,button,text,.orb,.cm-ship')) return; if(!globeHit(ev)) return; var G=GL.root.userData.globe; ev.stopImmediatePropagation(); spinDrag.drag={x:ev.clientX,y:ev.clientY,yaw:G.yaw,pitch:G.pitch,moved:false}; try{ svg.setPointerCapture(ev.pointerId); }catch(e){console.debug("carte-stellaire",e)} },true);
   svg.addEventListener('pointermove',function(ev){ var d=spinDrag.drag; if(!d) return; var G=GL.root&&GL.root.userData.globe; if(!G){ spinDrag.drag=null; return; } ev.stopImmediatePropagation(); var r=svg.getBoundingClientRect(); var Rpx=G.R/view.w*r.width; var dx=ev.clientX-d.x, dy=ev.clientY-d.y; if(Math.abs(dx)+Math.abs(dy)>4) d.moved=true; if(!d.moved) return; G.yaw=d.yaw+dx/Rpx; G.pitch=Math.max(-1.1,Math.min(1.1,d.pitch+dy/Rpx)); invalidateScene(); },true);
   svg.addEventListener('pointerup',function(ev){ var d=spinDrag.drag; if(!d) return; spinDrag.drag=null; if(d.moved){ ev.stopImmediatePropagation(); } },true);
   svg.addEventListener('pointercancel',function(){spinDrag.drag=null;},true);
@@ -5799,7 +5867,7 @@ window.__cmBoot=function(){
         },ph);
       }
       flow.finish();pair.children[pair.children.length-1].renderOrder=7;pair.rotation.z=.51;
-      fxAdd(root,dt=>{pair.rotation.z+=dt*.17;left.rotation.y+=dt*.04;right.rotation.y-=dt*.06;});
+      fxAdd(root,(_,t)=>{pair.rotation.z=.51+t*.17;left.rotation.y=t*.04;right.rotation.y=-t*.06;});
     }else if(/noir/.test(t)){
       const core=new T.Mesh(new T.SphereGeometry(r,64,32),new T.MeshBasicMaterial({color:0x01010b}));
       frame.add(core);
@@ -5826,8 +5894,8 @@ window.__cmBoot=function(){
         },phi);
       }
       lines.finish();
-      fxAdd(root,dt=>{
-        torus.rotation.z-=dt*.16;
+      fxAdd(root,(_,t)=>{
+        torus.rotation.z=.14-t*.16;
         const cam=detail?ASTRE.cam:GL.cam;
         if(cam){photon.quaternion.copy(cam.quaternion);bend.quaternion.copy(cam.quaternion);halo.quaternion.copy(cam.quaternion);}
       });
@@ -5845,7 +5913,7 @@ window.__cmBoot=function(){
         debris.push(d*w*Math.cos(a),d*w*Math.sin(a),d*v,b,b*.41,.12*b,r*(.003+.023*rand()**2),rand());
       }
       const ash=ptCloud(debris,ptMat(.72,.48));ash.renderOrder=6;frame.add(ash);
-      fxAdd(root,dt=>{crust.rotation.y+=dt*.085;ash.rotation.y+=dt*.13;ash.rotation.z-=dt*.025;});
+      fxAdd(root,(_,t)=>{crust.rotation.y=t*.085;ash.rotation.y=t*.13;ash.rotation.z=-t*.025;});
     }else if(/impossible/.test(t)){
       const shape=new T.Group();shape.rotation.set(.44,-.16,-.28);frame.add(shape);
       const lines=plasmaTrails(shape,3.25);
@@ -5871,8 +5939,8 @@ window.__cmBoot=function(){
       const outer=glow(6.7,'#ae51f8',.59);
       const center=new T.Mesh(new T.OctahedronGeometry(.27*r),new T.MeshNormalMaterial({flatShading:true}));
       shape.add(center);
-      fxAdd(root,dt=>{
-        shape.rotation.y+=dt*.33;shape.rotation.z+=dt*.15;
+      fxAdd(root,(_,t)=>{
+        shape.rotation.y=-.16+t*.33;shape.rotation.z=-.28+t*.15;
         const cam=detail?ASTRE.cam:GL.cam;
         if(cam){seedLight.quaternion.copy(cam.quaternion);outer.quaternion.copy(cam.quaternion);}
       });
@@ -6290,7 +6358,7 @@ window.__cmBoot=function(){
     return {grp:grp,frags:frags}; }
   function fragsAnim(frags){ return function(dt,time){ frags.forEach(function(F){ var e=.5+.5*Math.sin(time*F.f+F.p); var o=F.a*(.35+e); F.g.position.set(F.dx*o,F.dy*o,F.z*e); F.g.rotation.z=F.rz*Math.sin(time*F.f*.7+F.p); }); }; }
   /* trou noir violet géant */
-  function violetHole(parent,rb,full,dfs,hcol){ dfs=dfs||DISKV_FS; hcol=hcol||'170,90,255'; var T=GL.T, g=new T.Group(); parent.add(g);
+  function violetHole(parent,rb,full,dfs,hcol,owner){ dfs=dfs||DISKV_FS; hcol=hcol||'170,90,255'; var T=GL.T, g=new T.Group(); parent.add(g);
     var core=new T.Mesh(new T.SphereGeometry(rb,64,48),new T.MeshBasicMaterial({color:0x000000})); core.renderOrder=5; g.add(core);
     function dm(inn,out,arc){ return addMat(new T.ShaderMaterial({uniforms:{uIn:{value:inn},uOut:{value:out},uTime:{value:0},uOp:{value:1},uArc:{value:arc}},vertexShader:DISK_VS,fragmentShader:dfs,transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending})); }
     var dg=new T.Group(); dg.rotation.x=-1.3; dg.rotation.y=.2; g.add(dg); var disk=new T.Mesh(new T.RingGeometry(rb*1.3,rb*(full?5.2:4),180,4),dm(rb*1.3,rb*(full?5.2:4),0)); disk.renderOrder=6; dg.add(disk);
@@ -6300,7 +6368,7 @@ window.__cmBoot=function(){
     var halo2=glowPlane(rb*34,glowTex('rgba(150,70,255,.16)','rgba(90,30,180,.05)'),.8); halo2.position.z=-rb*3; g.add(halo2);
     var sh=[]; if(full){ for(var i=0;i<3;i++){ var m=new T.Mesh(new T.PlaneGeometry(rb*30,rb*30),uvMat(SHOCK_FS,{uPh:{value:i/3},uC:{value:new T.Color('#b26cff')}})); m.position.z=-rb*.5; m.renderOrder=2; g.add(m); sh.push(m); }
       var jc=new T.Color('#c890ff'); [1,-1].forEach(function(sg){ var j=new T.Mesh(new T.PlaneGeometry(rb*2.4,rb*16),uvMat(JET_FS,{uC:{value:jc}})); j.geometry.translate(0,rb*8,0); var jg=new T.Group(); jg.rotation.z=sg>0?-.2:Math.PI-.2; jg.rotation.x=sg>0?.3:-.3; jg.add(j); j.renderOrder=8; g.add(jg); }); }
-    fxAdd(GL._fxRoot,function(dt){ disk.rotation.z+=dt*.06; ph.scale.setScalar(1+Math.sin(performance.now()/700)*.02); });
+    fxAdd(owner||GL._fxRoot,function(dt,time){ disk.rotation.z=time*.06; ph.scale.setScalar(1+Math.sin(time/.7)*.02); });
     return g; }
   /* réseau : la miniature (éclats, petit trou noir violet, point blanc au bord) */
   function fragNet(root,g){ var T=GL.T, R=g.r, grp=new T.Group(); grp.position.set(g.x,-g.y,0); root.add(grp); GL._fxRoot=root;
@@ -6314,15 +6382,9 @@ window.__cmBoot=function(){
     var neb=nebulaSprites([{x:cx,y:cy,rx:R*1.9,ry:R*1.35,c:'#9a50ff',rot:0,o:.32,tex:'neb_violette',dz:-260},{x:cx,y:cy,rx:R*2.6,ry:R*1.7,c:'#ee60ff',rot:18,o:.12,tex:'neb_violette',dz:-420}],0); root.add(neb); var spin=neb.children;
     var C=new T.Group(); C.position.set(cx,-cy,0); root.add(C);
     var FS=fracturedSpiral(R,70000,163,false); C.add(FS.grp); fxAdd(root,fragsAnim(FS.frags));
-    var rb=R*.075; var bh=violetHole(C,rb,true);
-    /* trou blanc au bord */
-    var wx=R*.92, wy=R*.42; try{ var rj=((U.gal.fragments||{}).phen||[]).filter(function(x){ return x.id==='le-rejet'; })[0]; if(rj&&rj._x!=null){ wx=rj._x-cx; wy=cy-rj._y; } }catch(e){console.debug("carte-stellaire",e)} var W=new T.Group(); W.position.set(wx,wy,20); C.add(W);
-    var wc=new T.Mesh(new T.SphereGeometry(R*.022,32,24),new T.MeshBasicMaterial({color:0xffffff})); W.add(wc);
-    var wg=glowPlane(R*.34,glowTex('rgba(255,255,255,1)','rgba(170,235,255,.45)'),1); W.add(wg); var wg2=glowPlane(R*.9,glowTex('rgba(200,240,255,.35)','rgba(120,200,255,.08)'),.8); wg2.position.z=-10; W.add(wg2);
-    var wr=new T.Mesh(new T.PlaneGeometry(R*.8,R*.8),uvMat(SHOCK_FS,{uPh:{value:.5},uC:{value:new T.Color('#9fe8ff')}})); W.add(wr);
-    var NE=Math.round(2600*(GL.q||1)), dir=new Float32Array(NE*3), ph=new Float32Array(NE), sp=new Float32Array(NE), rr=rng(311); for(var i=0;i<NE;i++){ var u=rr()*2-1, a=rr()*6.2832, s=Math.sqrt(1-u*u); dir[i*3]=s*Math.cos(a); dir[i*3+1]=s*Math.sin(a); dir[i*3+2]=u; ph[i]=rr(); sp[i]=.5+rr()*1.2; }
-    var eg=new T.BufferGeometry(); eg.setAttribute('position',new T.BufferAttribute(new Float32Array(NE*3),3)); eg.setAttribute('aDir',new T.BufferAttribute(dir,3)); eg.setAttribute('aPh',new T.BufferAttribute(ph,1)); eg.setAttribute('aSp',new T.BufferAttribute(sp,1));
-    var ej=new T.Points(eg,addMat(new T.ShaderMaterial({uniforms:{uR:{value:R*.42},uTime:{value:0},uScale:{value:600},uOp:{value:1}},vertexShader:EJ_VS,fragmentShader:EJ_FS,transparent:true,depthWrite:false,blending:T.AdditiveBlending}))); ej.frustumCulled=false; W.add(ej);
+    // Les deux extrémités sont instanciées dans galaxyPhenomena, comme les autres astres.
+    var rb=R*.075, rj=gdata('fragments').phen.find(d=>d.id==='le-rejet');
+    var wx=rj&&rj._x!=null?rj._x-cx:R*.92, wy=rj&&rj._y!=null?cy-rj._y:R*.42;
     /* pont d'Einstein-Rosen : il plonge sous le plan (la gorge) et ressort au trou blanc */
     var p0=new T.Vector3(0,0,0), p3=new T.Vector3(wx,wy,20); var cv=new T.CubicBezierCurve3(p0,new T.Vector3(wx*.18,wy*.9+R*.12,-R*.42),new T.Vector3(wx*.7,wy*1.25+R*.1,-R*.38),p3);
     var tube=new T.Mesh(new T.TubeGeometry(cv,160,R*.018,10,false),uvMat(BRIDGE_FS)); tube.renderOrder=1; C.add(tube);
@@ -6335,7 +6397,7 @@ window.__cmBoot=function(){
       bpos.needsUpdate=true; col.needsUpdate=true; } bridgeUpd(0);
     root.add(new T.AmbientLight(0xb8a0d8,.5));
     root.userData.lens={pos:new T.Vector3(cx,-cy,0),rE:rb*2.3,wpos:new T.Vector3(cx+wx,-cy+wy,20),wr:R*.16};
-    fxAdd(root,function(dt){ if(spin[0]) spin[0].rotation.z+=dt*.004; if(spin[1]) spin[1].rotation.z-=dt*.002; bridgeUpd(dt); wg.scale.setScalar(1+Math.sin(performance.now()/420)*.06); if(typeof LENS!=='undefined'&&LENS) stopLens(); });
+    fxAdd(root,function(dt){ if(spin[0]) spin[0].rotation.z+=dt*.004; if(spin[1]) spin[1].rotation.z-=dt*.002; bridgeUpd(dt); if(typeof LENS!=='undefined'&&LENS) stopLens(); });
     clsAdd(root,'csm-gl-frag'); }
 
   /* ── Node Prime : six plateaux fracturés flottants ── */
@@ -6826,11 +6888,12 @@ window.__cmBoot=function(){
   /* Les protubérances forment des faisceaux de boucles 3D ancrées dans
      deux régions de la photosphère. Un seul envoi pour les filaments. */
   function solarLoops(group,u,detail){
-    const T=GL.T,C=u.uC.value,r=u.uR.value,rand=rng(Math.abs(Math.floor(u.uSeed.value*1e5))+97);
+    const T=GL.T,C=u.uC.value,r=u.uR.value,seed=Math.abs(Math.floor(u.uSeed.value*1e5))+97;
     const lines=plasmaTrails(group,u.uGiant.value?6.6:4.7);
     const count=detail?11:7,light=[1.05,.94,.79];
     for(let i=0;i<count;i++){
-      const angle=Math.PI*2*(i+rand()*.78)/count;
+      const rand=rng(seed+i*293);
+      const angle=Math.PI*2*((i<7?i:i-6.5)+rand()*.78)/7;
       const lat=(rand()-.5)*(i<5?.31:2.6);
       const axis=new T.Vector3(Math.cos(angle)*Math.cos(lat),Math.sin(angle)*Math.cos(lat),Math.sin(lat));
       const tangent=new T.Vector3(-Math.sin(angle),Math.cos(angle),0);
@@ -6863,6 +6926,13 @@ window.__cmBoot=function(){
     const loops=new T.Group();parent.add(loops);solarLoops(loops,u,detail);
     return loops;
   }
+  // La vue système et l’observation partagent l’étoile, son rayon et sa phase.
+  // Le clic rapproche la caméra et enrichit le détail des filaments.
+  function stellarBody(root,st,sun,close){
+    const type=st.t||'';
+    const build=/noir|mort|éteint|binaire|impossible/.test(type)?specialStar:starFX;
+    build(root,st,close?0:FW/2,close?0:FH/2,sun);
+  }
   function starFX(root,st,cx,cy,sun){
     const T=GL.T,group=new T.Group();group.position.copy(sun);root.add(group);
     if(/neutron/.test(st.t)){
@@ -6872,7 +6942,7 @@ window.__cmBoot=function(){
       return;
     }
     const loops=addSun(group,st,!cx&&!cy);
-    fxAdd(root,dt=>{loops.rotation.y+=dt*(/géante/.test(st.t)?.02:.047);});
+    fxAdd(root,(_,t)=>{loops.rotation.y=t*(/géante/.test(st.t)?.02:.047);});
   }
   function streakTex(){ if(TEXC.streak) return TEXC.streak; var c=document.createElement('canvas'); c.width=512; c.height=32; var x=c.getContext('2d'); var g=x.createLinearGradient(0,0,512,0); g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(.5,'rgba(255,255,255,1)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=g; x.fillRect(0,0,512,32);
     var v=x.createLinearGradient(0,0,0,32); v.addColorStop(0,'rgba(0,0,0,1)'); v.addColorStop(.5,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,1)'); x.globalCompositeOperation='destination-out'; x.fillStyle=v; x.fillRect(0,0,512,32); var t=new GL.T.CanvasTexture(c); t.colorSpace=GL.T.SRGBColorSpace; TEXC.streak=t; return t; }
@@ -6899,7 +6969,7 @@ window.__cmBoot=function(){
     'vec2 mir(vec2 t){ t=abs(t); t=1.0-abs(1.0-mod(t,2.0)); return clamp(t,0.001,0.999); }'+
     'vec2 bend(vec2 px,float k){ vec2 d=px-uC; float r=max(length(d),0.5); vec2 u=d/r; float rE=uRE*k; float far=1.0-smoothstep(uRE*7.0,uRE*16.0,r); float b=r-rE*rE/r; if(b<0.0) b*=0.55; float sw=1.9*uRE*uRE/(r*r+uRE*uRE*0.35)*far;'+
     ' float cs=cos(sw), sn=sin(sw); u=vec2(u.x*cs-u.y*sn,u.x*sn+u.y*cs); float rip=0.0; for(int i=0;i<3;i++){ float p=fract(uTime*0.09+float(i)/3.0); float R=uRE*(0.6+p*13.0); rip+=exp(-pow((r-R)/(uRE*(0.25+p*0.6)),2.0))*(1.0-p)*uRE*0.38; }'+
-    ' float rr=mix(r,b,far)+rip; vec2 q=uC+u*rr; vec2 d2=q-uC2; float r2=length(d2); q=uC2+d2*(1.0-0.42*exp(-r2*r2/(uR2*uR2))); return q; }'+
+    ' float rr=mix(r,b,far)+rip; vec2 q=uC+u*rr; vec2 d2=q-uC2; float r2=length(d2); q-=d2*(0.42*exp(-r2*r2/(uR2*uR2))); return q; }'+
     'void main(){ vec2 px=vUv*uRes; float r=length(px-uC); vec3 col; col.r=texture2D(uTex,mir(bend(px,1.022)/uRes)).r; col.g=texture2D(uTex,mir(bend(px,1.0)/uRes)).g; col.b=texture2D(uTex,mir(bend(px,0.978)/uRes)).b;'+
     ' float rs=uRE*0.44; col*=smoothstep(rs*0.92,rs*1.12,r); col+=vec3(0.78,0.5,1.0)*exp(-pow((r-uRE)/(uRE*0.035),2.0))*0.55; col+=vec3(1.0,0.92,1.0)*exp(-pow((r-rs*1.12)/(uRE*0.02),2.0))*0.9; col+=vec3(0.55,0.25,0.95)*exp(-(r-rs)/(uRE*0.9))*0.18*step(rs,r);'+
     ' gl_FragColor=vec4(col,1.0); }';
@@ -6912,9 +6982,24 @@ window.__cmBoot=function(){
     var w=sc(L.wpos), we=sc(LENS_V[1].copy(L.wpos).add(new T.Vector3(L.wr,0,0))); var U=POST.mLe.uniforms;
     r.copyFramebufferToTexture(POST.v0,POST.ft); U.uTex.value=POST.ft; U.uRes.value.set(W,H); U.uC.value.set(c[0],c[1]); U.uRE.value=rE; U.uC2.value.set(w[0],w[1]); U.uR2.value=Math.max(1,Math.hypot(we[0]-w[0],we[1]-w[1])); U.uTime.value=(ASTRE.on?ASTRE.elapsed:GL.elapsed)||0;
     r.setRenderTarget(null); POST.q.material=POST.mLe; r.render(POST.sc,POST.cam); }
+  function drawWithLens(scene,cam){
+    const r=GL.r;
+    if(scene!==GL.scene||!GL.root?.userData.lens){
+      r.render(scene,cam);
+      if(scene.userData.lens)postLens(scene,cam);
+      return;
+    }
+    // Un seul dessin par objet. Le champ d'étoiles et les repères 3D
+    // partagent le même tampon de couleur sans nouvelle copie de texture.
+    const clear=r.autoClear,mask=cam.layers.mask;
+    try{
+      cam.layers.set(2);r.render(scene,cam);postLens(scene,cam);
+      cam.layers.set(1);r.autoClear=false;r.clearDepth();r.render(scene,cam);
+    } finally {cam.layers.mask=mask;r.autoClear=clear;}
+  }
   function glRender(scene,cam,k){ var r=GL.r; var bloom=!(scene===GL.scene&&GL.root&&GL.root.userData.globe)&&POST.on&&!((GL.q||1)<.6||(GL.dprCap||1.5)<.8);
-    if(!bloom){ r.render(scene,cam); if(POST.on&&((scene.userData&&scene.userData.lens)||(scene===GL.scene&&GL.root&&GL.root.userData.lens))){ try{ postInit(); postSize(); postLens(scene,cam); }catch(e){ console.warn(e); } } return; }
-    try{ postInit(); postSize(); r.setRenderTarget(null); r.render(scene,cam); postLens(scene,cam); r.copyFramebufferToTexture(POST.v0,POST.ft);
+    if(!bloom&&!((scene.userData.lens||scene===GL.scene&&GL.root?.userData.lens)&&POST.on)){r.render(scene,cam);return;}
+    try{ postInit(); postSize(); r.setRenderTarget(null); drawWithLens(scene,cam); if(!bloom)return; r.copyFramebufferToTexture(POST.v0,POST.ft);
       var R=POST.rt; POST.mBr.uniforms.uTex.value=POST.ft; POST.mBr.uniforms.uPx.value.set(1/POST.w,1/POST.h); postPass(POST.mBr,R[0]);
       POST.mBl.uniforms.uTex.value=R[0].texture; POST.mBl.uniforms.uDir.value.set(1.6/R[0].width,0); postPass(POST.mBl,R[1]); POST.mBl.uniforms.uTex.value=R[1].texture; POST.mBl.uniforms.uDir.value.set(0,1.6/R[0].height); postPass(POST.mBl,R[0]);
       POST.mBl.uniforms.uTex.value=R[0].texture; POST.mBl.uniforms.uDir.value.set(2.2/R[2].width,0); postPass(POST.mBl,R[3]); POST.mBl.uniforms.uTex.value=R[3].texture; POST.mBl.uniforms.uDir.value.set(0,2.2/R[2].height); postPass(POST.mBl,R[2]);
@@ -7109,9 +7194,8 @@ window.__cmBoot=function(){
      zoom (molette), étiquette avec nom / type / description, Retour ou Échap pour revenir à la carte. */
   var ASTRE={on:false,scene:null,cam:null,root:null,raf:0,ui:null,yaw:0,pitch:0,dist:600,dmin:200,dmax:4000,mats:[],drag:null,last:0,d:null,t0:0};
   function astreRGB(c){ var r=hex2rgb(c||'#ffffff'); return r; }
-  function astreViolet(c){ var r=astreRGB(c); return r[2]>r[1]*1.15&&r[0]>r[1]*.9; }
   function astreFromPh(gid,phid){ var G=(U.gal||{})[gid]; if(!G) return null; var ph=(G.phen||[]).filter(function(x){ return x.id===phid; })[0]; if(!ph) return null;
-    return {kind:'ph',type:ph.type,n:ph.n,c:ph.c||'#ffffff',s:ph.s||1,d:ph.d||'',tag:((typeof PHT!=='undefined'&&PHT[ph.type])||ph.type||'PHÉNOMÈNE').toUpperCase()+' · '+(G.n||'').toUpperCase(),id:ph.id,m:ph.m,a:ph.a,comp:ph.comp||null}; }
+    return {kind:'ph',type:ph.type,n:ph.n,c:ph.c||'#ffffff',s:ph.s||1,d:ph.d||'',tag:phenomenonType(ph)+' · '+(G.n||'').toUpperCase(),id:ph.id,m:ph.m,a:ph.a,comp:ph.comp||null}; }
   function astreFromStar(s){ var st=s.star||{}; var t=st.t||''; var key=/neutron/.test(t)?'neutron':/binaire/.test(t)?'binaire':/noir/.test(t)?'noir':/mort|éteint/.test(t)?'morte':/impossible/.test(t)?'impossible':/géante/.test(t)?'géante':'naine';
     return {kind:'star',type:t,n:(st.n||s.n).split(' · ')[0],c:/mort|éteint/.test(t)?'#ff9869':/noir/.test(t)?'#dbbaff':st.c||'#ffe08a',r:st.r||90,d:typeof STAR_TXT!=='undefined'?STAR_TXT[key]:'',tag:t.toUpperCase()+(t.toLowerCase()===(s.n||'').toLowerCase()?'':' · '+(s.n||'').toUpperCase()),st:Object.assign({id:s.id},st)}; }
   function astreOpen(d){
@@ -7133,14 +7217,13 @@ window.__cmBoot=function(){
       var c=pal[rand()<.04?3:Math.floor(rand()*3)], br=(.3+rand()*.6)/255; a.push(x,y,z,c[0]*br,c[1]*br,c[2]*br,R*(.008+rand()*.02),rand()); }
     return ptCloud(a,ptMat(.75,.3)); }
   function astreLights(root,k){ var T=GL.T; root.add(new T.AmbientLight(0x8890b0,k==null?.45:k)); var dl=new T.DirectionalLight(0xffffff,1.6); dl.position.set(1,.6,.8); root.add(dl); }
-  function astreWhite(root,R){ var T=GL.T; var core=new T.Mesh(new T.SphereGeometry(R*.08,32,24),new T.MeshBasicMaterial({color:0xffffff})); root.add(core);
+  function astreWhite(root,R,mini){ var T=GL.T; var core=new T.Mesh(new T.SphereGeometry(R*.08,32,24),new T.MeshBasicMaterial({color:0xffffff})); root.add(core);
     var g1=glowPlane(R*1.1,glowTex('rgba(255,255,255,1)','rgba(170,235,255,.45)'),1); root.add(g1); var g2=glowPlane(R*3,glowTex('rgba(200,240,255,.35)','rgba(120,200,255,.08)'),.8); g2.position.z=-R*.2; root.add(g2);
     for(var i=0;i<2;i++){ var m=new T.Mesh(new T.PlaneGeometry(R*3,R*3),uvMat(SHOCK_FS,{uPh:{value:i*.5},uC:{value:new T.Color('#9fe8ff')}})); root.add(m); }
-    var NE=Math.round(3200*(GL.q||1)), dir=new Float32Array(NE*3), ph=new Float32Array(NE), sp=new Float32Array(NE), rr=rng(311); for(var j=0;j<NE;j++){ var u=rr()*2-1, a=rr()*6.2832, s=Math.sqrt(1-u*u); dir[j*3]=s*Math.cos(a); dir[j*3+1]=s*Math.sin(a); dir[j*3+2]=u; ph[j]=rr(); sp[j]=.5+rr()*1.2; }
+    var NE=Math.round((mini?350:3200)*(GL.q||1)), dir=new Float32Array(NE*3), ph=new Float32Array(NE), sp=new Float32Array(NE), rr=rng(311); for(var j=0;j<NE;j++){ var u=rr()*2-1, a=rr()*6.2832, s=Math.sqrt(1-u*u); dir[j*3]=s*Math.cos(a); dir[j*3+1]=s*Math.sin(a); dir[j*3+2]=u; ph[j]=rr(); sp[j]=.5+rr()*1.2; }
     var eg=new T.BufferGeometry(); eg.setAttribute('position',new T.BufferAttribute(new Float32Array(NE*3),3)); eg.setAttribute('aDir',new T.BufferAttribute(dir,3)); eg.setAttribute('aPh',new T.BufferAttribute(ph,1)); eg.setAttribute('aSp',new T.BufferAttribute(sp,1));
     var ej=new T.Points(eg,addMat(new T.ShaderMaterial({uniforms:{uR:{value:R*1.4},uTime:{value:0},uScale:{value:600},uOp:{value:1}},vertexShader:EJ_VS,fragmentShader:EJ_FS,transparent:true,depthWrite:false,blending:T.AdditiveBlending}))); ej.frustumCulled=false; root.add(ej);
     fxAdd(root,function(dt,t){ g1.scale.setScalar(1+Math.sin(t/.42)*.06); }); }
-  function astreJets(root,rb,col,len){ var T=GL.T, jc=new T.Color(col); [1,-1].forEach(function(sg){ var j=new T.Mesh(new T.PlaneGeometry(rb*3,rb*len),uvMat(JET_FS,{uC:{value:jc}})); j.geometry.translate(0,rb*len/2,0); var jg=new T.Group(); jg.rotation.z=sg>0?-.2:Math.PI-.2; jg.add(j); j.renderOrder=8; root.add(jg); }); }
   /* Filaments des champs magnétiques et queues de comètes. Un ruban orienté
      vers la caméra par courbe, un seul maillage par essaim. Les positions et
      tangentes restent sur le GPU pendant la rotation de la vue. */
@@ -7195,12 +7278,13 @@ window.__cmBoot=function(){
             vec2 d=dir.xy-dir.z*p.xy/min(-.1,p.z);
             float minWidth=max(.001,-p.z/uScale);
             vSide=aParams.x;
-            float w=max(minWidth,aParams.y);
+            float strand=aParams.y*length(modelViewMatrix[0].xyz);
+            float w=max(minWidth,strand);
             p.xy+=vec2(-d.y,d.x)*(vSide*w/max(.0001,length(d)));
             float phase=uTime/max(uPeriod,.1)-aParams.w;
             float beat=pow(.5+.5*cos(6.283185*(phase-aParams.z*.85)),7.);
             float pulse=uPeriod>0.?(.86+.53*beat):(.94+.06*sin(phase*.15-aParams.z*9.));
-            vCol=aCol*(aParams.y/w)*pulse;
+            vCol=aCol*(strand/w)*pulse;
             gl_Position=projectionMatrix*p;
           }`,
         fragmentShader:`
@@ -7244,25 +7328,25 @@ window.__cmBoot=function(){
   }
   /* Poussière entraînée par les disques et les vents des noyaux actifs.
      Deux appels de dessin indépendants de la quantité de corps projetés. */
-  function accretionStream(root,d,seed){
+  function accretionStream(root,d,seed,mini){
     const T=GL.T, rand=rng(seed), C=c3(d.c), tau=2*Math.PI;
-    const quasar=d.type==='quasar', proto=d.type==='protostar', white=d.type==='whitehole';
+    const quasar=d.type==='quasar', proto=d.type==='protostar';
     const giant=d.type==='hypergiant', dwarf=d.type==='whitedwarf';
     const disk=new T.Group(), dust=[], winds=[];
     disk.rotation.set(giant?.47:.28,.14,quasar?-.12:.08);
     root.add(disk);
-    const inner=giant?151:dwarf?41:proto?68:white?23:81;
+    const inner=giant?151:dwarf?41:proto?68:81;
     const outer=giant?372:dwarf?177:proto?350:400;
-    const n=Math.floor((giant||dwarf?1380:3600)*Math.max(.56,GL.q||1));
+    const n=Math.floor((mini?405:giant||dwarf?1380:3600)*Math.max(.56,GL.q||1));
     for(let i=0;i<n;i++){
       const s=rand()**1.74, r=inner+s*(outer-inner);
       const a=i%4*tau*.25+4.57*s+gauss(rand)*(.23+.32*s);
       const k=(.22+rand()*.65)*(1-s*.65);
-      const w=(.79+rand()**3*5)*(giant||dwarf?.78:1);
-      const y=gauss(rand)*r*(giant||dwarf?.47:white?.23:.045)+Math.sin(a*2.)*s*r*.067;
+      const w=(.79+rand()**3*5)*(giant||dwarf?.78:1)*(mini?2.45:1);
+      const y=gauss(rand)*r*(giant||dwarf?.47:.045)+Math.sin(a*2.)*s*r*.067;
       dust.push(r*Math.cos(a),y,r*Math.sin(a),C[0]*k,C[1]*k,C[2]*k,w,rand());
-      if(quasar||white||proto||!giant&&!dwarf&&i%3===0){
-        const scale=quasar?1.6:white?1:.86;
+      if(quasar||proto){
+        const scale=quasar?1.6:.86;
         const rad=gauss(rand)*32*scale;
         winds.push(rad*Math.cos(a),(i%2?1:-1)*485*scale,rad*Math.sin(a),k*C[0],k*C[1],k*C[2],.56+rand()*3.78,rand());
       }
@@ -7275,31 +7359,31 @@ window.__cmBoot=function(){
     }
   }
 
-  function silentRift(root,d,seed){
+  function silentRift(root,d,seed,mini){
     const T=GL.T, rand=rng(seed), C=c3(d.c), tau=2*Math.PI, glitch=d.id==='zone-0';
-    const core=new T.Mesh(new T.SphereGeometry(137,60,44),new T.MeshBasicMaterial({color:0x010108}));
+    const core=new T.Mesh(new T.SphereGeometry(137,mini?30:60,mini?22:44),new T.MeshBasicMaterial({color:0x010108}));
     const disk=new T.Group(), lines=plasmaTrails(disk,6.65), dust=[];
     root.add(core,disk);
-    for(let i=0;i<137;i++){
+    for(let i=0;i<(mini?49:137);i++){
       const angle=rand()*tau, length=rand()**2*2.9+.35;
       const r=138+rand()**2*78,w=.55+rand()**4*5.2,phi=rand()*tau;
       const z=gauss(rand)*38;
       const amplitude=glitch?Math.floor(rand()*7)*1.8:1+rand()*5;
-      lines.trace(34,i%5?C:[.31,.53,1.24],t=>{
+      lines.trace(mini?14:34,i%5?C:[.31,.53,1.24],t=>{
         const a=angle+t*length;
         const h=glitch?Math.floor(t*4)*amplitude*.34:amplitude*Math.sin(t*9+phi);
         const R=r+h;
-        return [Math.cos(a)*R,Math.sin(a)*R,z+15*Math.cos(a*4),w,(1-t)*(.53-.32*(r-138)/78)];
+        return [Math.cos(a)*R,Math.sin(a)*R,z+15*Math.cos(a*4),mini?w*2:w,(1-t)*(.53-.32*(r-138)/78)];
       },angle/tau);
     }
     lines.finish();
-    for(let j=0;j<3900;j++){
+    for(let j=0;j<(mini?405:3900);j++){
       const a=rand()*tau, radius=144+rand()**2*420, z=gauss(rand)*65;
       const k=(.27+rand()*.72)*(1-radius/630);
       dust.push(Math.cos(a)*radius,Math.sin(a)*radius,z,k*C[0],k*C[1],k*C[2],1.2+rand()*3.9,rand());
     }
     disk.add(ptCloud(dust,driftField(ptMat(.95,.29),'mist')));
-    fxAdd(root,dt=>{disk.rotation.z-=dt*.074;});
+    fxAdd(root,(_,time)=>{disk.rotation.z=-time*.074;});
   }
   function transitLights(hub,d,seed){
     const T=GL.T, id=d.id, rand=rng(seed+9), C=c3(d.c);
@@ -7322,7 +7406,7 @@ window.__cmBoot=function(){
     const lights=ptCloud(points,mat);lights.frustumCulled=false;hub.add(lights);
   }
 
-  function magneticStar(root,d,seed){
+  function magneticStar(root,d,seed,mini){
     const T=GL.T, rand=rng(seed), C=c3(d.c), tau=2*Math.PI;
     const multi=d.id==='la-grille', negative=d.id==='etoile-negative', magnet=d.type==='magnetar';
     const period=d.id==='metronome'?.7:d.id==='le-tic'?1:multi?2.8:2.1;
@@ -7333,26 +7417,30 @@ window.__cmBoot=function(){
     const count=multi?7:1, size=multi?.205:1;
     for(let i=0;i<count;i++){
       const origin=(i-(count-1)*.5)*103, phase=i/count;
-      const core=new T.Mesh(new T.SphereGeometry(25*size,multi?14:32,multi?10:20),new T.MeshBasicMaterial({color:negative?0x00010a:0xf9fcff}));
-      core.position.x=origin; axis.add(core);
-      const halo=glowPlane(210*size,glowTex(hexA('#ffffff',1),hexA(d.c,.58)),1);
-      halo.position.set(origin,0,-8*size); axis.add(halo);
-      const outer=glowPlane(700*size,glowTex(hexA(d.c,.37),hexA('#4035e8',.22)),.85);
-      outer.position.set(origin,0,-15);axis.add(outer);
-      fxAdd(root,()=>{
-        const t=clock.uniforms.uTime.value;
-        const pulse=Math.pow(.5+.5*Math.cos(tau*(t/period-phase)),8);
-        halo.scale.setScalar(.91+.17*pulse);outer.scale.setScalar(1+.12*pulse);
-      });
-      const trace=(n,col,fn)=>lines.trace(n,col,t=>{
+      if(mini&&multi){
+        motes.push(origin,0,0,1.35,1.54,1.81,30,phase,origin,0,0,.24,.64,.94,90,phase);
+      }else{
+        const core=new T.Mesh(new T.SphereGeometry(25*size,multi||mini?14:32,multi||mini?10:20),new T.MeshBasicMaterial({color:negative?0x00010a:0xf9fcff}));
+        core.position.x=origin; axis.add(core);
+        const halo=glowPlane(210*size,glowTex(hexA('#ffffff',1),hexA(d.c,.58)),1);
+        halo.position.set(origin,0,-8*size); axis.add(halo);
+        const outer=glowPlane(700*size,glowTex(hexA(d.c,.37),hexA('#4035e8',.22)),.85);
+        outer.position.set(origin,0,-15);axis.add(outer);
+        fxAdd(root,()=>{
+          const t=clock.uniforms.uTime.value;
+          const pulse=Math.pow(.5+.5*Math.cos(tau*(t/period-phase)),8);
+          halo.scale.setScalar(.91+.17*pulse);outer.scale.setScalar(1+.12*pulse);
+        });
+      }
+      const trace=(n,col,fn)=>lines.trace(mini?(multi?12:18):n,col,t=>{
         const [x,y,z,w,v]=fn(t);
-        return [origin+size*x,size*y,size*z,size*w,v];
+        return [origin+size*x,size*y,size*z,size*w*(mini?1.6:1),v];
       },phase);
       for(const sign of [-1,1]){
         const power=negative?.08:.86;
         trace(28,blue,t=>[0,sign*t*475,0,30+60*t, power*.41*(1-t)**2]);
         trace(28,hot,t=>[0,sign*t*465,0,3.8+9*t,power*1.1*(1-t)**2]);
-        for(let j=0;j<(multi?6:27);j++){
+        for(let j=0;j<(mini?multi?2:6:multi?6:27);j++){
           const a=tau*rand(), spread=5+rand()*55, len=160+rand()*310, w=1.1+rand()*2.9;
           trace(30,j%3?blue:C,t=>{
             const b=a+3*t, r=(4+spread*t)*(.76+.24*Math.cos(23*t+a));
@@ -7360,7 +7448,7 @@ window.__cmBoot=function(){
           });
         }
       }
-      const loops=multi?27:magnet?148:88;
+      const loops=mini?(multi?5:magnet?40:25):multi?27:magnet?148:88;
       for(let j=0;j<loops;j++){
         const a=tau*rand(), R=48+rand()**1.25*(magnet?240:170);
         const width=.8+rand()**3*5, k=(.22+rand()*.78)*(1-R/370);
@@ -7369,7 +7457,7 @@ window.__cmBoot=function(){
           return [Math.cos(phi)*r*sn,Math.cos(lat)*r*1.68,Math.sin(phi)*r*sn,width,k*sn*(negative?.12:.38)];
         });
       }
-      for(let j=0;j<(multi?18:48);j++){
+      for(let j=0;j<(mini?multi?3:12:multi?18:48);j++){
         const a=tau*rand(), arc=.85+rand()*3.6, R=64+rand()**1.4*170;
         const y=gauss(rand)*9, w=.65+rand()*3.3;
         trace(multi?16:32,j%3?C:blue,t=>{
@@ -7377,7 +7465,7 @@ window.__cmBoot=function(){
           return [r*Math.cos(b),y+.08*r*Math.sin(b),r*Math.sin(b),w,.23*Math.sin(t*Math.PI)];
         });
       }
-      for(let j=0;j<(multi?470:3900);j++){
+      for(let j=0;j<(mini?multi?45:430:multi?470:3900);j++){
         const a=tau*rand(), r=23+rand()**2*297, jet=j%3===0;
         const rad=jet?(7+r*.17)*rand():r, y=jet?(rand()>.5?1:-1)*r*1.35:gauss(rand)*(8+r*.064);
         const k=(.2+.65*rand())*(1-r/370);
@@ -7385,13 +7473,13 @@ window.__cmBoot=function(){
       }
     }
     const clock=lines.finish();
-    axis.add(ptCloud(motes,driftField(ptMat(.74,.27),'magnetic')));
+    axis.add(ptCloud(motes,mini&&multi?ptMat(1,.08):driftField(ptMat(.74,.27),'magnetic')));
     fxAdd(root,()=>{ if(!multi){const t=clock.uniforms.uTime.value;axis.rotation.y=.31*Math.sin(t*(magnet?.65:.44));axis.rotation.x=.27+.16*Math.cos(t*.68);axis.rotation.z=.46+.053*Math.sin(t*.51);} });
   }
   /* Deux appels de dessin par essaim. Les rubans et la poussière partagent le
      même mouvement orbital, calculé sur le GPU sans réécriture des tampons. */
-  function cometStream(root,d,seed,mini){
-    const T=GL.T, cohort=d.id==='la-cohorte', solo=/boucle|remontoir/.test(d.id), burst=d.id==='le-feu-d-artifice';
+  function cometStream(root,d,seed,mini,el){
+    const T=GL.T, cohort=d.id==='la-cohorte', solo=solitaryComet(d), burst=d.id==='le-feu-d-artifice';
     const count=cohort?900:solo?1:burst?260:360, group=new T.Group();
     group.rotation.z=burst?-.52:-.31;
     if(mini)group.scale.setScalar(150*d.s/335);
@@ -7399,7 +7487,10 @@ window.__cmBoot=function(){
     root.add(group);
     const ribbons=[], indices=[], particles=[], stride=16, base=c3(d.c);
     const ice=[.20*base[0],.66*base[1],1.22], amber=[base[0],.83*base[1],.62*base[2]], star=[1.16,1.31,1.65];
-    const main=solo?69:91;
+    const main=solo?69:91, core=new T.Vector3(), projected=el?new T.Vector3():null;
+    let corePhase;
+    // Si WebGL arrive après le premier dessin, retirer la trajectoire SVG de secours.
+    if(el)el.querySelector('.comet-track > animateMotion')?.remove();
     for(let i=0;i<count;i++){
       const rand=rng(seed^Math.imul(i+1,174371));
       const lead=!i, near=i<21, size=lead?1:near?.14+.26*rand():.018+.083*rand()**3;
@@ -7410,6 +7501,7 @@ window.__cmBoot=function(){
       const speed=lead?0:near?60+rand()*125:40+rand()*130;
       const arc=lead?.042:.13*gauss(rand), drift=lead?-.19:gauss(rand)*.21;
       const phase=rand()*6.2832, tilt=burst&&!lead?rand()*6.2832:0;
+      if(lead)corePhase=phase;
       const head=[x,y,z,speed,arc,drift,phase,tilt];
       function point(t,angle,w,flux,color,s){
         particles.push(...head,t,angle,w,flux,...color,s);
@@ -7444,7 +7536,22 @@ window.__cmBoot=function(){
         point(rand(),j%3?.051:.24,(.64+rand()*2.2)*(lead?1:.7),.2+.63*rand(),j%3?ice:amber,s+len*10);
       }
     }
+    // La tête qui commande les deux lots GPU commande aussi l'étiquette.
+    // Les autres noyaux et les poussières restent calculés sur la carte graphique.
+    function moveCore(dt,time){
+      const x=main+27*Math.sin(time*.72);
+      core.set(x,4+x*.042+9*Math.sin(time*.52+corePhase),-x*.19+23*Math.cos(time*.39+corePhase));
+      if(!el)return;
+      // Projection sur le plan z=0 de la carte. La caméra de galaxie regarde
+      // toujours à la verticale, y compris pendant le zoom ou le recadrage.
+      const p=group.localToWorld(projected.copy(core)), c=GL.cam.position;
+      const k=c.z/(c.z-p.z);
+      const dx=c.x+(p.x-c.x)*k-d._x, dy=-c.y-(p.y-c.y)*k-d._y;
+      el.setAttribute('transform','translate('+dx.toFixed(3)+' '+dy.toFixed(3)+')');
+    }
+    fxAdd(root,moveCore);
     const model=`
+      uniform vec3 uCore;
       attribute vec3 aDrift;
       attribute vec2 aPhase;
       attribute vec4 aTail,aTint;
@@ -7456,10 +7563,10 @@ window.__cmBoot=function(){
       void main(){
         float phase=aPhase.x, speed=aDrift.x, t=uTime;
         bool lead=speed==0.;
-        float x=lead?position.x+sin(t*.72)*27.:mod(position.x+880.+t*speed,1760.)-880.;
+        float x=lead?uCore.x:mod(position.x+880.+t*speed,1760.)-880.;
         float slope=lead?.0:x*.00058;
-        float y=position.y+x*slope*.5+x*aDrift.y+sin(t*(lead?.52:.32)+phase)*(lead?9.:22.);
-        float z=position.z+x*aDrift.z+cos(t*.39+phase)*(lead?23.:62.);
+        float y=lead?uCore.y:position.y+x*slope*.5+x*aDrift.y+sin(t*.32+phase)*22.;
+        float z=lead?uCore.z:position.z+x*aDrift.z+cos(t*.39+phase)*62.;
         float fade=1.-smoothstep(635.,870.,abs(x));
         float a=slope+aDrift.y+.042*sin(phase+t*.43);
         float offset=aTail.x, bend=aTail.y, detail=aTint.w;
@@ -7505,7 +7612,7 @@ window.__cmBoot=function(){
         geo.setAttribute(name,new T.InterleavedBufferAttribute(buf,n,k));
       if(!points)geo.setIndex(indices);
       const mat=addMat(new T.ShaderMaterial({
-        uniforms:{uTime:{value:0},uScale:{value:600}},
+        uniforms:{uCore:{value:core},uTime:{value:0},uScale:{value:600}},
         transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,
         vertexShader:(points?'#define GRAIN\n':'varying float vSide;\n')+model,
         fragmentShader:'varying vec3 vTint; varying float vOpacity; '+(points?
@@ -7521,12 +7628,12 @@ window.__cmBoot=function(){
 
   /* Brumes et amas : filaments en profondeur et pépinières d'étoiles
      indépendantes. Les couleurs et les positions sont stables à chaque visite. */
-  function stellarNursery(root,d,seed){
+  function stellarNursery(root,d,seed,mini){
     const T=GL.T, rand=rng(seed), C=c3(d.c), tau=2*Math.PI;
     const cluster=d.type==='cluster', shell=d.type==='supernova', square=d.id==='pixel';
     const ratio=Math.max(.56,Math.min(GL.q||1,1)), group=new T.Group();
     root.add(group);
-    const haze=[], stars=[], rays=[], n=cluster?2200:Math.round(6800*ratio);
+    const haze=[], stars=[], rays=[], n=mini?(cluster?220:815):cluster?2200:Math.round(6800*ratio);
     const noise=noise3(seed), blue=C[2]>C[0], alt=blue?[.29,.21,.89]:[.91,.26,.23];
     const radius=cluster?310:410;
     for(let i=0;i<n;i++){
@@ -7544,16 +7651,20 @@ window.__cmBoot=function(){
         }
       }
       const fade=cluster?.32+.45*r:(shell?.44:Math.max(.1,.77-r*.56)), k=(.036+.22*Math.max(0,.35+f))*fade;
-      const tint=Math.max(0,Math.min(1,g*1.83+.47)), size=(15+rand()**1.7*88)*(cluster?.7:1);
+      const tint=Math.max(0,Math.min(1,g*1.83+.47)), size=(15+rand()**1.7*88)*(cluster?.7:1)*(mini?2.54:1);
       const mix=j=>(C[j]*(1-tint)+alt[j]*tint)*k;
       haze.push(x*radius*(square?1:1.27),y*radius,h*radius,mix(0),mix(1),mix(2),size,rand());
     }
-    const count=cluster?Math.round(6400*ratio):1400, beacons=d.id==='les-pleiades'?7:cluster?26:11;
+    const count=mini?(cluster?620:174):cluster?Math.round(6400*ratio):1400, beacons=d.id==='les-pleiades'?7:cluster?26:11;
+    // Deux générateurs distincts empêchent le changement de densité du gaz
+    // de déplacer les étoiles les plus lumineuses.
+    const starsRand=rng(seed+53);
     for(let j=0;j<count;j++){
+      const rand=starsRand;
       const a=rand()*tau, r=rand()**(cluster?1.12:.64), s=radius*(j<beacons?.65:1.21);
       const x=Math.cos(a)*s*r*1.27, y=Math.sin(a)*s*r, z=gauss(rand)*radius*.34;
-      const k=(.34+rand()*.84)*(1-r*.63), size=1.1+rand()**4*5.2;
-      if(j<beacons) rays.push(x,y,z,C[0]*.89+.14,C[1]*.89+.14,C[2]*.89+.14,55+rand()*55,rand());
+      const k=(.34+rand()*.84)*(1-r*.63), size=(1.1+rand()**4*5.2)*(mini?3.5:1);
+      if(j<beacons) rays.push(x,y,z,C[0]*.89+.14,C[1]*.89+.14,C[2]*.89+.14,(55+rand()*55)*(mini?1.7:1),rand());
       else stars.push(x,y,z,C[0]*k,C[1]*k,C[2]*k,size,rand());
     }
     const mist=ptMat(1,.03);
@@ -7577,21 +7688,22 @@ window.__cmBoot=function(){
         gl_FragColor=vec4(vC*(beam+glow),vA*max(0.,1.-r));
       }`;
     group.add(ptCloud(haze,driftField(mist,shell?'shell':'mist')),ptCloud(stars,driftField(ptMat(.88,.29),'glow')),ptCloud(rays,driftField(flare,'glow')));
-    fxAdd(root,dt=>{ if(!square) group.rotation.y+=dt*.027; });
+    fxAdd(root,(_,time)=>{ if(!square) group.rotation.y=time*.027; });
   }
 
   /* Ceintures de débris. Trois plans orbitaux tournent chacun d'un seul bloc,
      sans réécrire les matrices de milliers d'astéroïdes à chaque image. */
-  function debrisBelt(root,d,seed){
-    const T=GL.T, rand=rng(seed), color=new T.Color(d.c);
+  function debrisBelt(root,d,seed,mini){
+    const T=GL.T, color=new T.Color(d.c);
     const matrix=new T.Matrix4(), pos=new T.Vector3(), q=new T.Quaternion(), e=new T.Euler(), scale=new T.Vector3();
     const metal=d.id==='le-champ-d-honneur', mined=/stock|carriere|epices/.test(d.id);
     const field=new T.Group();
     field.rotation.set(.37,.26,.18);root.add(field);
-    astreLights(root,.48);
-    const base=new T.MeshStandardMaterial({color:0x9a9daf,roughness:.86,metalness:metal?.67:.18,flatShading:true});
+    if(!mini)astreLights(root,.48);
+    const base=mini?new T.MeshBasicMaterial({color:0xcad3ec}):new T.MeshStandardMaterial({color:0x9a9daf,roughness:.86,metalness:metal?.67:.18,flatShading:true});
     for(let layer=0;layer<3;layer++){
-      const radius=227+layer*72, count=Math.round([105,295,785][layer]*(GL.q||1));
+      const radius=227+layer*72, count=Math.round((mini?[48,85,155]:[105,295,785])[layer]*(GL.q||1));
+      const rand=rng(seed+layer*19);
       const shape=metal?new T.BoxGeometry(1.7,.58,1.3):new T.IcosahedronGeometry(1,layer===0?1:0);
       const a=shape.attributes.position;
       if(!metal) for(let j=0;j<a.count;j++){
@@ -7602,41 +7714,44 @@ window.__cmBoot=function(){
       const rocks=new T.InstancedMesh(shape,base,count), specks=[];
       const tint=new T.Color(), steel=new T.Color(0x9295af);
       for(let j=0;j<count;j++){
-        const b=rand()*Math.PI*2, r=radius+gauss(rand)*23, w=(.95+rand()**3*16)/(layer+1);
+        const b=rand()*Math.PI*2, r=radius+gauss(rand)*23, w=(.95+rand()**3*16)/(layer+1)*(mini?1.86:1);
         pos.set(r*Math.cos(b),gauss(rand)*18+Math.sin(3*b)*14,r*Math.sin(b));
         scale.set(w*(1+rand()*.75),w*(.56+.53*rand()),w);
         q.setFromEuler(e.set(rand()*6,rand()*6,rand()*6));
         matrix.compose(pos,q,scale);rocks.setMatrixAt(j,matrix);
         tint.copy(steel).lerp(color,rand()*.78).multiplyScalar(.42+rand()*.98);
         rocks.setColorAt(j,tint);
-        if(mined||rand()<.16) specks.push(pos.x,pos.y+w,pos.z,.9,.71,.42,2.4+rand()*3,rand());
+        if(mined||rand()<.16) specks.push(pos.x,pos.y+w,pos.z,.9,.71,.42,(2.4+rand()*3)*(mini?2:1),rand());
       }
       const plane=new T.Group();plane.add(rocks,ptCloud(specks,driftField(ptMat(.76,.44),'orbit')));field.add(plane);
-      fxAdd(root,dt=>{plane.rotation.y+=dt*(.044-layer*.012);});
+      fxAdd(root,(_,time)=>{plane.rotation.y=time*(.044-layer*.012);});
     }
     const fog=glowPlane(1360,glowTex(hexA(d.c,.16),hexA(d.c,.09)),.73);
     fog.position.z=-390;root.add(fog);
   }
   /* L'anneau du dépôt, le Cadran et les infrastructures des autres galaxies.
      Les plaques de coque et les balises sont groupées par matériau. */
-  function alienStructures(root,d,seed){
+  function alienStructures(root,d,seed,mini){
     const T=GL.T, rand=rng(seed), C=c3(d.c), tau=2*Math.PI;
     const id=d.id, chain=id==='la-grande-chaine', segment=id==='segment-perdu', dial=id==='l-anneau-du-cadran';
     const swarm=/sapientia|ruche/.test(id), aerial=id==='les-antennes-muettes';
     const hub=new T.Group(), lamps=[], panels=[], rails=[];
     const steel=[0x495880,0x29304d,0x798bad,0x7487a2,0xb1bfcf,0x141b30];
-    astreLights(root,.85); root.add(hub);
+    if(!mini)astreLights(root,.85); root.add(hub);
     const glow=glowPlane(1560,glowTex(hexA(d.c,.21),hexA('#5660c0',.09)),.81);
     glow.position.z=-380; root.add(glow);
-    const point=new T.PointLight(d.c,88000,820,2);
-    point.position.set(0,40,0);root.add(point);
+    if(!mini){
+      const point=new T.PointLight(d.c,88000,820,2);
+      point.position.set(0,40,0);root.add(point);
+    }
     function lamp(x,y,z,r){
-      lamps.push(x,y,z,C[0],C[1],C[2],r,rand());
+      lamps.push(x,y,z,C[0],C[1],C[2],r*(mini?2.45:1),rand());
     }
     function box(x,y,z,w,h,b,angle,col,lit){
       (lit?rails:panels).push([x,y,z,w,h,b,angle,col]);
     }
     function ring(r,y,b,h,col,start=0,end=tau,pieces=120,gap=.024,lit=false){
+      if(mini)pieces=Math.ceil(pieces*.38);
       const step=(end-start)/pieces;
       for(let j=0;j<pieces;j++){
         const a=start+(j+.5)*step;
@@ -7656,10 +7771,12 @@ window.__cmBoot=function(){
     // Les pylônes et les quais partagent les matériaux de la grande station.
     let dock;
     function spindle(rows,n,x=0,z=0){
+      if(mini)return;
       if(!dock)dock=chantier(d.c);
       dock.lathe(rows.map(([r,y,m])=>[r/320,y/320,m]),n,x/320,z/320);
     }
     function node(x,y,z,a,s){
+      if(mini)box(x,y,z,26*s,54*s,27*s,a,steel[2]);
       const shape=[[0,-54,5],[2,-29,1],[9,-19,2],[9,-17,1],[11,-12,3],
         [11,-8,0],[16,-6,3],[16,-1,4],[16,1,1],[16,6,0],[9,9,6],[9,17,1],
         [5,23,2],[4,25,1],[.7,51,5],[0,54]];
@@ -7705,6 +7822,7 @@ window.__cmBoot=function(){
     }else if(id==='la-couronne'){
       for(let j=0;j<5;j++){
         const a=tau*j/5+.34, x=Math.cos(a)*255, y=Math.sin(a)*255;
+        if(mini){lamp(x,y,0,49);continue;}
         const star=glowPlane(285,glowTex(hexA('#ffffff',1),hexA(d.c,.27)),1);
         star.position.set(x,y,0);
         const rays=glowPlane(210,starRays(d.c),.87);rays.position.set(x,y,1);
@@ -7713,12 +7831,12 @@ window.__cmBoot=function(){
         hub.add(star,rays);
         lamp(x,y,4,43);
       }
-      for(let j=0;j<1500;j++){
+      for(let j=0;j<(mini?330:1500);j++){
         const a=tau*rand(), r=255+gauss(rand)*9;
         lamp(Math.cos(a)*r,Math.sin(a)*r,gauss(rand)*12,2+rand()*2);
       }
       hub.rotation.set(.25,.68,.24);
-      fxAdd(root,dt=>{hub.rotation.z+=dt*.04;});
+      fxAdd(root,(_,time)=>{hub.rotation.z=.24+time*.04;});
     }else if(chain){
       for(let i=-10;i<=10;i++) node(i*142,0,0,i*.16,1.1+.63*rand());
       for(const sign of [-1,1]){
@@ -7729,7 +7847,7 @@ window.__cmBoot=function(){
     }else if(aerial){
       const profile=[[0,-23],[5,-8],[11,-4],[22,9],[21,10],[10,-1],[0,-4]];
       const dish=new T.LatheGeometry(profile.map(v=>new T.Vector2(v[0],v[1])),12);
-      const dishes=new T.InstancedMesh(dish,stdMat({color:0xb8c0db,metalness:.45,roughness:.43}),128);
+      const dishes=new T.InstancedMesh(dish,mini?new T.MeshBasicMaterial({color:0xb8c0db}):stdMat({color:0xb8c0db,metalness:.45,roughness:.43}),mini?65:128);
       const transform=new T.Matrix4();
       for(let j=0;j<dishes.count;j++){
         const x=gauss(rand)*215, z=gauss(rand)*182, y=gauss(rand)*51, scale=.44+rand();
@@ -7741,17 +7859,17 @@ window.__cmBoot=function(){
       hub.add(dishes);
       hub.rotation.set(.22,.15,-.43);
     }else if(id==='le-jardin-des-souvenirs'){
-      const rock=new T.IcosahedronGeometry(1,13), vertices=rock.attributes.position;
+      const rock=new T.IcosahedronGeometry(1,mini?5:13), vertices=rock.attributes.position;
       const noise=noise3(seed), colors=[];
       for(let j=0;j<vertices.count;j++){
         const x=vertices.getX(j), y=vertices.getY(j), z=vertices.getZ(j);
         const f=fbm3(noise,x*3,y*3,z*3,4,2.1,.57);
-        const r=204*(1+f*.42), k=.16+.55*Math.abs(f);
+        const r=204*(1+f*.42), k=mini?.12+Math.abs(f)*.94:.16+.55*Math.abs(f);
         vertices.setXYZ(j,x*r,y*r,z*r);
         colors.push(k*.52,k*.62,k);
       }
       rock.setAttribute('color',new T.Float32BufferAttribute(colors,3));
-      const chunk=new T.Mesh(rock,stdMat({vertexColors:true,flatShading:true,roughness:.91}));
+      const chunk=new T.Mesh(rock,mini?new T.MeshBasicMaterial({vertexColors:true}):stdMat({vertexColors:true,flatShading:true,roughness:.91}));
       chunk.scale.set(1.34,.64,.98);chunk.rotation.z=.29;hub.add(chunk);
       for(let j=0;j<150;j++){
         const x=gauss(rand)*52,z=gauss(rand)*40,y=125+rand()**3*77;
@@ -7763,7 +7881,7 @@ window.__cmBoot=function(){
       hub.rotation.set(.17,.18,-.21);
     }else{
       const start=segment?-.4:0, end=segment?3.12:tau;
-      if(dial||swarm) starFX(root,{t:'naine',c:swarm?'#ffbf6c':'#ffdc9c',r:swarm?94:60},0,0,new T.Vector3());
+      if(dial||swarm) addSun(root,{t:'naine',id,c:swarm?'#ffbf6c':'#ffdc9c',r:swarm?94:60},!mini);
       if(swarm){
         for(let j=0;j<16;j++){
           const a=(rand()-.5)*2.65, y=Math.sin(a)*245, r=Math.cos(a)*245;
@@ -7814,44 +7932,40 @@ window.__cmBoot=function(){
     }
     transitLights(hub,d,seed);
     if(dock)dock.finish(hub).scale.setScalar(320);
-    batch(panels,stdMat({metalness:.31,roughness:.51}));
+    batch(panels,mini?new T.MeshBasicMaterial():stdMat({metalness:.31,roughness:.51}));
     batch(rails,new T.MeshBasicMaterial());
     if(lamps.length) hub.add(ptCloud(lamps,ptMat(.96,.24)));
-    if(!chain&&!aerial&&id!=='la-couronne') fxAdd(root,dt=>{hub.rotation.y+=dt*(segment?.009:.029);});
+    const startYaw=hub.rotation.y;
+    if(!chain&&!aerial&&id!=='la-couronne') fxAdd(root,(_,time)=>{hub.rotation.y=startYaw+time*(segment?.009:.029);});
   }
   function astreBuild(d){ var T=GL.T, root=new T.Group(), sun=new T.Vector3(0,0,0), lens=null, dist=600, dmin=150, dmax=6000; GL._fxRoot=root; var c=d.c||'#ffffff', ty=d.type||'', seed=hseed(d.n||'astre');
-    if(/pulsar|neutron|magnetar/.test(ty)){ magneticStar(root,d,seed); dist=825; dmin=190; }
-    else if(d.kind==='star'){ var st=Object.assign({},d.st||{},{r:90}); var dark=/noir|mort|éteint|binaire|impossible/.test(ty); if(dark) specialStar(root,st,0,0,sun); else starFX(root,st,0,0,sun); dist=/binaire|noir/.test(ty)?885:/géante/.test(ty)?515:/impossible/.test(ty)?760:595; dmin=/binaire|noir/.test(ty)?315:200; }
-    else if(ty==='blackhole'){ var rb=60, vio=astreViolet(c); violetHole(root,rb,true,vio?DISKV_FS:DISK_FS,vio?'170,90,255':'255,150,70'); lens={rE:rb*2.3}; dist=rb*15; dmin=rb*5; }
-    else if(ty==='quasar'&&/phare/i.test(d.n||'')){ /* 1.11.1 — Le Phare de Celestia : cœur aveuglant, deux grands jets dorés, un faisceau qui balaie le ciel et une pulsation régulière (l'horloge du Réseau) */
-      var rp=50; violetHole(root,rp,true,DISK_FS,'255,205,120'); astreJets(root,rp*2.4,'#ffc860',95); astreJets(root,rp*1.1,'#fff2c8',130);
-      var pc=glowPlane(rp*7,glowTex('rgba(255,255,255,1)','rgba(255,214,140,.6)'),1); pc.renderOrder=20; pc.material.depthTest=false; root.add(pc);
-      var pc2=glowPlane(rp*20,glowTex('rgba(255,236,190,.6)','rgba(255,190,90,.14)'),.95); pc2.renderOrder=19; pc2.material.depthTest=false; root.add(pc2);
-      var phz=glowPlane(rp*64,glowTex('rgba(255,200,110,.24)','rgba(255,170,60,.05)'),.9); phz.position.z=-rp*4; root.add(phz);
-      var beamG=new T.Group(); root.add(beamG); [0,Math.PI].forEach(function(a0){ var bm=new T.Mesh(new T.PlaneGeometry(1,1),basicAdd('#ffe2a0',.45,streakTex())); bm.scale.set(rp*90,rp*1.8,1); bm.position.x=rp*45; bm.renderOrder=18; var bg=new T.Group(); bg.rotation.z=a0; bg.add(bm); beamG.add(bg); });
-      fxAdd(root,function(dt,t){ beamG.rotation.z=t*.32; var k=Math.exp(-((t%2.4)/2.4)*9); pc.scale.setScalar(1+k*.4); pc2.material.opacity=.7+k*.3; });
-      dist=rp*26; dmin=rp*7; dmax=9000; }
-    else if(ty==='quasar'){ var rq=50; violetHole(root,rq,true,astreViolet(c)?DISKV_FS:DISK_FS,'200,220,255'); astreJets(root,rq,'#9fe8ff',60); var hq=glowPlane(rq*30,glowTex('rgba(200,230,255,.5)','rgba(120,160,255,.1)'),.9); hq.position.z=-rq*3; root.add(hq); lens={rE:rq*2.2}; dist=rq*22; dmin=rq*6; }
-    else if(ty==='whitehole'){ astreWhite(root,200); dist=900; }
-    else if(ty==='void'){ silentRift(root,d,seed); lens={rE:186}; dist=1190;dmin=270; }
-    else if(ty==='nebula'||ty==='cluster'){ stellarNursery(root,d,seed); dist=1410; }
-    else if(ty==='protostar'){ root.add(astreCloud(420,16000,seed,c,.18,false)); starFX(root,{t:'naine orange',c:'#ffb070',r:40},0,0,sun); var pd=new T.Mesh(new T.RingGeometry(60,260,128,2),addMat(new T.ShaderMaterial({uniforms:{uIn:{value:60},uOut:{value:260},uTime:{value:0},uOp:{value:1},uArc:{value:0}},vertexShader:DISK_VS,fragmentShader:DISK_FS,transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending}))); pd.rotation.x=-1.25; root.add(pd); fxAdd(root,function(dt){ pd.rotation.z+=dt*.05; }); dist=1200; }
-    else if(ty==='supernova'){ stellarNursery(root,d,seed); starFX(root,{t:'naine',c:c,r:16},0,0,sun); dist=1540; }
-    else if(ty==='binary'){ specialStar(root,{t:'binaire',c:c,r:80},0,0,sun); dist=1100; }
-    else if(ty==='asteroids'){ debrisBelt(root,d,seed); dist=1150; }
+    if(d.kind==='star'){
+      const st=d.st, scale=/neutron/.test(ty)?.68:(st.r||90)/90;
+      stellarBody(root,st,sun,true);
+      dist=scale*(/neutron/.test(ty)?825:/binaire|noir/.test(ty)?885:/géante/.test(ty)?515:/impossible/.test(ty)?760:595);
+      dmin=scale*(/neutron/.test(ty)?190:/binaire|noir/.test(ty)?315:200);
+    }
     else if(ty==='comet'){ cometStream(root,d,seed); dist=1020; dmin=145; }
-    else if(ty==='rogue'){ var fb={k:'dark',n:d.n,id:'rogue-'+d.id,c:c,p:0,cat:{bio:'Ténèbres',civ:'Aucune',tech:'—',vide:'Terrain nu'}}; var PM=planetMat(fb,new T.Vector3(2100,700,-1040),{atmK:1.04,det:1}); var sph=new T.Mesh(new T.SphereGeometry(120,96,64),PM.m); root.add(sph); try{ planetTex(fb,PM.u,null,true); }catch(e){console.debug("carte-stellaire",e)} fxAdd(root,function(dt){ sph.rotation.y+=dt*.068; PM.u.uCam&&PM.u.uCam.value.copy(ASTRE.cam.position); }); dist=520; dmin=200; }
-    else if(ty==='megastructure'){ alienStructures(root,d,seed); dist=1210; dmin=265; }
-    else if(ty==='hypergiant'||ty==='whitedwarf'){ var giant=ty==='hypergiant'; starFX(root,{t:giant?'hypergéante':'naine blanche',c:c,r:giant?142:35},0,0,sun); dist=giant?830:650; dmin=giant?280:145; }
-    else { starFX(root,{t:'naine',c:c,r:60},0,0,sun); dist=700; }
-    if(d.kind==='ph'&&/^(blackhole|whitehole|quasar|protostar|hypergiant|whitedwarf)$/.test(ty))accretionStream(root,d,seed);
+    else ({dist,dmin,dmax,lens}=phenomenonModel(root,d,seed,false));
     /* 1.11.1 — station en orbite (ex. Observatoire Praetoria autour du Phare) : visible et cliquable */
     var compObj=null; if(d.comp){ astreLights(root,.55); var stn=stationModel(d.c||'#ffd070'); stn.scale.setScalar(Math.max(16,dist*.02)); var orb=new T.Group(); orb.rotation.x=.32; root.add(orb); var piv=new T.Group(); orb.add(piv); stn.position.set(dist*.42,0,0); piv.add(stn); fxAdd(root,function(dt){ piv.rotation.y+=dt*.045; stn.rotation.y+=dt*.25; }); compObj=stn; }
     astreStars(root);
     return {root:root,lens:lens,dist:dist,dmin:dmin,dmax:dmax,comp:compObj}; }
   function astreShow(d){ var T=GL.T; ASTRE.d=d; var m0=GL.mats.length; var B; try{ B=astreBuild(d); }catch(e){ console.warn('astre',e); return; } ASTRE.mats=GL.mats.slice(m0); GL.mats.length=m0;
     var sc=new T.Scene(); sc.add(B.root); if(B.lens) sc.userData.lens={pos:new T.Vector3(0,0,0),rE:B.lens.rE,wpos:new T.Vector3(1e7,1e7,0),wr:1};
-    var cam=new T.PerspectiveCamera(40,(wrap.clientWidth||1)/(wrap.clientHeight||1),5,200000); ASTRE.scene=sc; ASTRE.root=B.root; ASTRE.cam=cam; ASTRE.dist=B.dist; ASTRE.dmin=B.dmin; ASTRE.dmax=B.dmax; ASTRE.yaw=.25; ASTRE.pitch=ASTRE.pitch0||.12; ASTRE.pitch0=0; ASTRE.on=true; ASTRE.t0=performance.now(); ASTRE.elapsed=0;ASTRE.last=0;
+    var cam=new T.PerspectiveCamera(40,(wrap.clientWidth||1)/(wrap.clientHeight||1),5,200000); ASTRE.scene=sc; ASTRE.root=B.root; ASTRE.cam=cam; ASTRE.dist=B.dist; ASTRE.dmin=B.dmin; ASTRE.dmax=B.dmax; ASTRE.yaw=0; ASTRE.pitch=0; ASTRE.pitch0=0; ASTRE.on=true; ASTRE.t0=performance.now(); ASTRE.elapsed=GL.elapsed||0;ASTRE.last=0;
+    if(d.kind==='star'){
+      const eye=GL.cam.position;
+      ASTRE.yaw=Math.atan2(eye.x-FW/2,eye.z);
+      ASTRE.pitch=Math.atan2(eye.y+FH/2,Math.hypot(eye.x-FW/2,eye.z));
+    }
+    // On rejoint le phénomène depuis le même angle que la caméra de la galaxie.
+    if(d.kind==='ph'){
+      const point=GL.root?.getObjectByName('ph-'+d.id)?.position;
+      const eye=GL.cam.position;
+      ASTRE.yaw=point?Math.atan2(eye.x-point.x,eye.z):0;
+      ASTRE.pitch=point?Math.atan2(eye.y-point.y,Math.hypot(eye.x-point.x,eye.z)):0;
+    }
     var ui=document.createElement('div'); ui.id='csm-astre'; ui.dataset.rt='1'; ui.tabIndex=0; ui.style.setProperty('--ac',d.c||'#9fd8ff');
     function cardMain(){ return '<em>'+esc(d.tag||'')+'</em><b>'+esc(d.n||'')+'</b>'+(d.d?'<p>'+esc(d.d)+'</p>':'')+(d.m?'<div class="as-row"><span>MENACE</span>'+esc(d.m)+'</div>':'')+(d.a?'<div class="as-row"><span>ACCÈS</span>'+esc(d.a)+'</div>':'')+(d.comp?'<a class="as-link" data-a="comp">◆ '+esc(d.comp.n)+' — voir la station</a>':''); }
     function cardComp(){ var c=d.comp; return '<em>'+esc((c.t||'STATION').toUpperCase())+' · EN ORBITE AUTOUR DE : '+esc((d.n||'').toUpperCase())+'</em><b>'+esc(c.n)+'</b>'+(c.d?'<p>'+esc(c.d)+'</p>':'')+(d.a?'<div class="as-row"><span>ACCÈS</span>'+esc(d.a)+'</div>':'')+'<a class="as-link" data-a="main">↩ '+esc(d.n||'')+'</a>'; }
@@ -7868,12 +7982,12 @@ window.__cmBoot=function(){
     var w=wrap.clientWidth||1, h=wrap.clientHeight||1; if(Math.abs(cam.aspect-w/h)>.001){ cam.aspect=w/h; cam.updateProjectionMatrix(); } var ph=GL.r.getDrawingBufferSize(ASTRE.size||(ASTRE.size=new GL.T.Vector2())).y, usc=ph/(2*Math.tan(20*Math.PI/180));
     if(!ASTRE.drag&&animOn) ASTRE.yaw+=Math.sin(time*.07)*dt*.02;
     var d=ASTRE.dist; cam.position.set(Math.sin(ASTRE.yaw)*Math.cos(ASTRE.pitch)*d,Math.sin(ASTRE.pitch)*d,Math.cos(ASTRE.yaw)*Math.cos(ASTRE.pitch)*d); cam.lookAt(0,0,0); cam.near=Math.max(2,d*.01); cam.far=d+80000; cam.updateProjectionMatrix();
-    ASTRE.mats.forEach(function(m){ var U2=m.uniforms; if(U2){ if(U2.uTime) U2.uTime.value=animOn?time:U2.uTime.value; if(U2.uScale) U2.uScale.value=usc; if(U2.uOp) U2.uOp.value=m._base==null?1:m._base; } else if(m._base!=null) m.opacity=m._base; });
+    ASTRE.mats.forEach(function(m){ var U2=m.uniforms; if(U2){ if(U2.uTime) U2.uTime.value=time; if(U2.uScale) U2.uScale.value=usc; if(U2.uOp) U2.uOp.value=m._base==null?1:m._base; } else if(m._base!=null) m.opacity=m._base; });
     var fx=ASTRE.root.userData.fx||[]; for(var i=0;i<fx.length;i++){ try{ fx[i](animOn?dt:0,time); }catch(e){console.debug("carte-stellaire",e)} }
     glRender(ASTRE.scene,cam,.6);
     if(ASTRE.comp){ var C=ASTRE.comp, v=C.point||(C.point=new GL.T.Vector3()); C.obj.getWorldPosition(v); v.project(cam); var vis=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1; C.el.style.display=vis?'':'none'; if(vis){ C.el.style.left=((v.x*.5+.5)*w).toFixed(0)+'px'; C.el.style.top=((-v.y*.5+.5)*h).toFixed(0)+'px'; } }
     if(animOn && !ASTRE.raf) ASTRE.raf=requestAnimationFrame(astreLoop); }
-  function astreClose(){ if(!ASTRE.on) return; ASTRE.on=false; ASTRE.drag=null; ASTRE.comp=null; if(ASTRE.raf) cancelAnimationFrame(ASTRE.raf); ASTRE.raf=0; if(ASTRE.ui) ASTRE.ui.remove(); ASTRE.ui=null; wrap.classList.remove('csm-astre');
+  function astreClose(){ if(!ASTRE.on) return; GL.elapsed=ASTRE.elapsed;lastT=performance.now();ASTRE.on=false; ASTRE.drag=null; ASTRE.comp=null; if(ASTRE.raf) cancelAnimationFrame(ASTRE.raf); ASTRE.raf=0; if(ASTRE.ui) ASTRE.ui.remove(); ASTRE.ui=null; wrap.classList.remove('csm-astre');
     try{ disposeTree(ASTRE.root); }catch(e){console.debug("carte-stellaire",e)} ASTRE.scene=null; ASTRE.root=null; ASTRE.mats=[]; GL.dirty=true; try{ glSync(); glResize(); }catch(e){console.debug("carte-stellaire",e)} }
 
   /* ═══════════ 1.7 : navigation rapide, menu compact, croix de sortie ═══════════
@@ -8039,7 +8153,12 @@ window.__cmBoot=function(){
   /* planisphère : plus de relief animé en canvas (la 3D le remplace) */
   startRelief=function(){};
   function navAfterBuild(){ NAV.el=NAV.last=NAV.lastEl=null;navHide(0); NAV.fiche=false; try{ navStar(); }catch(e){console.debug("carte-stellaire",e)} }
-  window.addEventListener('keydown',function(ev){ if(ev.key==='Escape'&&typeof ASTRE!=='undefined'&&ASTRE.on){ ev.stopPropagation(); ev.preventDefault(); astreReturn(); } },true);
+  window.addEventListener('keydown',function(ev){
+    if(ev.key==='Escape'&&LVL&&LVL.k==='surface'&&!FL.mode&&!FL.plan&&!CSM.placing&&!CSM.routeMode&&
+       !panel.classList.contains('on')&&!ev.target.closest?.('input,textarea,select')&&!flPanel.classList.contains('on')){
+      ev.stopPropagation();ev.preventDefault();back();return;
+    }
+    if(ev.key==='Escape'&&typeof ASTRE!=='undefined'&&ASTRE.on){ ev.stopPropagation(); ev.preventDefault(); astreReturn(); } },true);
 
   /* ═══════════ CARTE STELLAIRE MANHWA 1.11 : FLOTTE ═══════════
      Une position par Groupe MJ (vaisseau ou simple position au sol), déplacement CALCULÉ (étapes, durées, chemin entre les systèmes,
