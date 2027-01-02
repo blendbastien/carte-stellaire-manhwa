@@ -2,7 +2,7 @@
   "id": "carte-stellaire-manhwa",
   "title": "Carte Stellaire - Manhwa",
   "description": "Carte stellaire de The Last Horizon en 3D. Parcourez les 19 galaxies jusqu’au Rempart d’ambre, observez les Léviathans et suivez les comètes. Explorez les stations, les soleils bleus et les étoiles doubles en 3D. Depuis l’orbite, cliquez sur un monde pour découvrir son paysage animé. Le MJ peut choisir une illustration par planète ou lune. La touche H masque les repères sur votre écran. La carte gère la flotte des groupes MJ, les itinéraires et le brouillard d’exploration.",
-  "version": "2.8.0",
+  "version": "2.8.1",
   "authors": [
     {
       "name": "Bastien"
@@ -33,5 +33,5 @@
   "languages": [],
   "manifest": "https://github.com/blendbastien/carte-stellaire-manhwa/releases/latest/download/module.json",
   "url": "https://github.com/blendbastien/carte-stellaire-manhwa",
-  "download": "https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.8.0/carte-stellaire-manhwa.zip"
+  "download": "https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.8.1/carte-stellaire-manhwa.zip"
 }

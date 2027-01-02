@@ -26,10 +26,14 @@ function validKey(key) {
 }
 
 function fields() {
-  const content = document.createElement("section");
-  content.className = "csm-image-fields";
-  content.style.setProperty("--csm-ratio", String(window.innerWidth / window.innerHeight));
-  content.innerHTML = `
+  // Foundry 13 exige un HTMLDivElement pour le contenu DOM de DialogV2.
+  // Garder les sélecteurs sur un enfant si le dialogue en extrait le contenu.
+  const content = document.createElement("div");
+  const section = document.createElement("section");
+  content.append(section);
+  section.className = "csm-image-fields";
+  section.style.setProperty("--csm-ratio", String(window.innerWidth / window.innerHeight));
+  section.innerHTML = `
     <div class="csm-image-preview"><img alt=""><strong></strong></div>
     <div class="csm-image-source">
       <input type="text" name="path" autocomplete="off" spellcheck="false"

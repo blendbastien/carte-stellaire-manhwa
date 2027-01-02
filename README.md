@@ -1,12 +1,12 @@
 # Carte stellaire de The Last Horizon
 
-**Version 2.8.0 pour Foundry VTT 13**
+**Version 2.8.1 pour Foundry VTT 13**
 
 ## Installation et mise à jour
 
 - [Manifeste de mise à jour pour The Forge et Foundry VTT](https://github.com/blendbastien/carte-stellaire-manhwa/releases/latest/download/module.json)
-- [Manifeste de la version 2.8.0](https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.8.0/module.json)
-- [Archive de la version 2.8.0](https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.8.0/carte-stellaire-manhwa.zip)
+- [Manifeste de la version 2.8.1](https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.8.1/module.json)
+- [Archive de la version 2.8.1](https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.8.1/carte-stellaire-manhwa.zip)
 
 Dans The Forge, collez le lien du manifeste dans **Bazaar → Install from Manifest**. Relancez le monde après la mise à jour.
 

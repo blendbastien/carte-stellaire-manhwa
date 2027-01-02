@@ -1,5 +1,5 @@
 /* Carte Stellaire Manhwa (Foundry v12/v13) — carte de The Last Horizon en plein écran, par-dessus Foundry */
-import { editSurface, surfaceURLs } from "./illustrations.js";
+import { editSurface, surfaceURLs } from "./illustrations.js?v=2.8.1";
 const MOD = "carte-stellaire-manhwa";
 const SOCKET = `module.${MOD}`;
 let overlay = null, frame = null, frameReady = false, pending = [];
