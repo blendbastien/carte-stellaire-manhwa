@@ -1,12 +1,12 @@
 # Carte stellaire de The Last Horizon
 
-**Version 2.7.0 pour Foundry VTT 13**
+**Version 2.8.0 pour Foundry VTT 13**
 
 ## Installation et mise à jour
 
 - [Manifeste de mise à jour pour The Forge et Foundry VTT](https://github.com/blendbastien/carte-stellaire-manhwa/releases/latest/download/module.json)
-- [Manifeste de la version 2.7.0](https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.7.0/module.json)
-- [Archive de la version 2.7.0](https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.7.0/carte-stellaire-manhwa.zip)
+- [Manifeste de la version 2.8.0](https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.8.0/module.json)
+- [Archive de la version 2.8.0](https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.8.0/carte-stellaire-manhwa.zip)
 
 Dans The Forge, collez le lien du manifeste dans **Bazaar → Install from Manifest**. Relancez le monde après la mise à jour.
 
@@ -18,9 +18,19 @@ Cliquez sur une planète dans un système pour vous mettre en orbite. Cliquez su
 - La météo, les particules et les lumières s’arrêtent avec la pause. La touche **H** masque le titre et les repères. Le MJ peut montrer cette vue aux joueurs.
 - Le bouton au livre ouvre la fiche. Les rapports stellaires ont été supprimés. La vue terrestre est intégrée à la carte stellaire et fonctionne indépendamment du module de carte terrestre.
 
+## Choisir une illustration de surface
+
+1. En tant que MJ, ouvrez la **Vue terrestre** du monde ou du satellite concerné. Si la barre d’outils est masquée, appuyez sur **H**.
+2. Dans la barre de gauche, cliquez sur **Modifier l’illustration de surface**. Le dossier ouvre le sélecteur d’images Foundry. Vous pouvez aussi coller un chemin Foundry ou une URL accessible aux joueurs.
+3. Vérifiez l’aperçu puis cliquez sur **Enregistrer**. Pour revenir au paysage fourni avec la carte, choisissez **Image d’origine** puis **Enregistrer**.
+
+Seul le MJ a accès à l’éditeur. Les joueurs présents à cet endroit voient le nouveau paysage sans rouvrir la carte. Chaque astre garde son propre réglage, même quand plusieurs mondes utilisent la même illustration d’origine. La carte enregistre le chemin dans les paramètres du monde. Si une image ne se charge pas, le paysage d’origine prend le relais.
+
 ## Aux confins du Réseau
 
 Dézoomez dans la vue **Réseau** pour observer les deux Léviathans qui longent le **Rempart d’ambre**. Cliquez sur les fortifications pour lire leur dossier. Cette frontière inspirée de la Préservation entoure les 19 galaxies. Le MJ peut placer et déplacer les groupes jusqu’à sa face intérieure. La carte refuse toute destination au-delà, y compris par téléportation.
+
+Les noms des galaxies utilisent la police Sora, embarquée dans le module. Les couloirs dorés restent interactifs, sans vaisseaux décoratifs. La touche **H** masque ces couloirs. Le trafic orbital et les flottes placées par le MJ restent indépendants.
 
 Les anciennes balises extérieures restent enregistrées à leurs coordonnées d’origine. La carte les affiche à l’abri du rempart. Vous pouvez les déplacer comme les autres balises. Les réglages du monde et les groupes MJ du système Manhwa sont conservés.
 
@@ -36,9 +46,11 @@ Les anciennes balises extérieures restent enregistrées à leurs coordonnées d
 
 ## Rendu
 
+**Inertia** associe des arches mobiles à une cité suspendue. Le **Félicité** déploie des voiles en vitrail. Les motifs peints épousent les volumes des stations et des vaisseaux. Les couronnes de plasma changent selon la famille d’étoile. Les étoiles doubles échangent de la matière et les pulsars émettent des ondes lumineuses.
+
 Les planètes, les lunes et les stations visibles depuis un autre monde reprennent les modèles de la vue rapprochée. Les étoiles des 174 systèmes et les 68 phénomènes galactiques conservent leurs caractéristiques au changement de distance. Le **Cœur éteint**, dans la Galaxie de Sang, garde son disque rouge incliné en observation rapprochée.
 
-Les voyages utilisent un seul calque d’étoiles réutilisable. La durée varie selon la destination et le sens du trajet. La pause et le réglage de réduction des animations de votre appareil permettent de changer de vue immédiatement. Le rendu se suspend quand la carte est réduite.
+Les voyages traversent des nappes de brume et des poussières en profondeur. Le calque de transition suit la densité de pixels de l’écran jusqu’à l’équivalent de la 4K. Son tampon est libéré après quelques secondes d’inactivité. La durée varie selon la destination et le sens du trajet. La pause et le réglage de réduction des animations de votre appareil permettent de changer de vue immédiatement. Le rendu se suspend quand la carte est réduite.
 
 WebGL est nécessaire pour observer les astres en 3D. Si le navigateur ne le prend pas en charge, la carte conserve une vue de secours en 2D avec des comètes animées et la même limite de navigation.
 

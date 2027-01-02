@@ -38,3 +38,21 @@
 @keyframes csm-bar-in {from{transform:translateY(16px);opacity:0}}
 #csm-overlay.min.ms-fs-min-ext[style*="--ms-fs-x"] {left:var(--ms-fs-x);width:var(--ms-fs-w);bottom:var(--ms-fs-b);translate:none}
 @media(prefers-reduced-motion:reduce){#csm-overlay.open,#csm-overlay.min{animation:none}}
+
+/* Le sélecteur Foundry et les fenêtres qu'il ouvre restent au-dessus de la carte. */
+body.csm-editing #csm-overlay::after{content:"";position:absolute;inset:0;background:#0106168f;z-index:25}
+body.csm-editing #csm-overlay .csm-ctl{visibility:hidden}
+body.csm-editing .application.csm-image-dialog{z-index:9001!important;max-height:calc(100dvh - 16px)}
+body.csm-editing :is(.csm-image-picker,.filepicker,.application.file-picker){z-index:9002!important}
+body.csm-editing .application.dialog:not(.csm-image-dialog){z-index:9003!important}
+.csm-image-dialog .csm-image-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-bottom:8px}
+.csm-image-dialog .csm-image-preview{position:relative;overflow:hidden;aspect-ratio:var(--csm-ratio,16/9);width:100%;max-height:min(34vh,248px);background:#070d1d;border-radius:4px}
+.csm-image-dialog .csm-image-preview img{display:block;width:100%;height:100%;border:0;object-fit:cover}
+.csm-image-dialog .csm-image-preview strong{position:absolute;inset:auto 0 0;padding:24px 14px 12px;color:#fff;text-shadow:0 1px 5px #010519;letter-spacing:.04em;font:600 1.24rem Georgia,serif;background:linear-gradient(transparent,#03091ede)}
+.csm-image-dialog :is(.csm-image-source,.csm-image-foot){display:flex;align-items:center;gap:8px}
+.csm-image-dialog .csm-image-source input{flex:1;min-width:0}
+.csm-image-dialog .csm-image-fields button{width:auto;flex:none;margin:0}
+.csm-image-dialog .csm-image-source button{min-width:36px}
+.csm-image-dialog .csm-image-foot{justify-content:space-between;font-size:.86rem}
+.csm-image-dialog .csm-image-foot .error{color:var(--color-level-error,#e64a4a)}
+.csm-image-dialog .csm-image-foot button{font-size:inherit;background:transparent;border-color:transparent;padding-inline:5px}

@@ -65,15 +65,46 @@ window.CSM_PAYSAGES=(()=>{
     return b.k==='gas'?'Atmosphère':b.k==='ship'?'À bord':b.k==='station'?'Baie orbitale':
       b.k==='sim'?'Immersion':b.zone||b.k==='shatter'?'Fragments':'Vue terrestre';
   }
-  let pending=null,active=null;
-  function prepare(b){
-    const name=select(b);
-    if(pending?.name===name)return pending;
+  let pending=null,active=null,images={},warn;
+  function prepare(b,key){
+    const name=select(b),url=images[key]||'';
+    if(pending?.name===name&&pending.url===url)return pending;
     const img=new Image();
     img.decoding='async';img.draggable=false;img.alt='';
-    img.src='../assets/paysages/'+name+'.webp';
-    pending={img,name};
+    img.src=url||'../assets/paysages/'+name+'.webp';
+    pending={img,name,url};
     return pending;
+  }
+  // On ne charge que l'astre affiché. Une modification en cours de visite
+  // conserve la caméra, le canevas des effets et l'image jusqu'au chargement.
+  function setImages(urls,warning){
+    images=urls||{};
+    if(warning)warn=warning;
+    const a=active;
+    if(a&&a.url!==(images[a.key]||''))install(a,prepare(a.body,a.key));
+  }
+  function install(a,{img,url,name}){
+    pending=null;
+    if(a.loading)a.loading.onload=a.loading.onerror=null;
+    a.loading=img;a.url=url;
+    let custom=!!url;
+    function show(){
+      if(active!==a||a.loading!==img)return;
+      img.onload=img.onerror=null;a.loading=null;
+      if(a.img!==img)a.img.replaceWith(img);
+      a.img=img;a.custom=custom;
+      a.stage.classList.toggle('indisponible',img.hidden);
+      a.size();
+    }
+    img.onload=show;
+    img.onerror=()=>{
+      if(custom){
+        custom=false;
+        img.src='../assets/paysages/'+name+'.webp';
+        warn?.(a.body.n);
+      }else{img.hidden=true;show();}
+    };
+    if(img.complete){if(img.naturalWidth)show();else img.onerror();}
   }
   const tau=Math.PI*2;
   const frac=a=>a-Math.floor(a);
@@ -216,12 +247,12 @@ window.CSM_PAYSAGES=(()=>{
   function close(){
     if(!active)return;
     motion(false);active.observer.disconnect();active.stage.remove();
-    active.img.onload=active.img.onerror=null;active=null;
+    if(active.loading)active.loading.onload=active.loading.onerror=null;
+    active=null;
   }
-  function open(wrap,svg,body,loc,live){
+  function open(wrap,svg,body,loc,live,key){
     close();
-    const {name,img}=prepare(body);
-    pending=null;
+    const art=prepare(body,key),{name,img}=art;
     const [mode,light,sx,sy]=styles[name];
     const stage=document.createElement('section'),scene=document.createElement('div'),c=document.createElement('canvas');
     const card=document.createElement('div'),eyebrow=document.createElement('span'),title=document.createElement('strong');
@@ -239,21 +270,22 @@ window.CSM_PAYSAGES=(()=>{
     const rand=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
     const n=mode==='rain'||mode==='squall'?240:mode==='snow'||mode==='forge'?132:mode==='void'?48:81;
     const verts=Array.from({length:n},()=>[rand(),rand(),rand(),rand()*tau]);
-    const a=active={stage,scene,img,canvas:c,ctx:c.getContext('2d'),verts,mode,light,sx,sy,
+    const a=active={stage,scene,img,body,key,size,canvas:c,ctx:c.getContext('2d'),verts,mode,light,sx,sy,
       sprite:radial(light,true),veil:radial(light,false),time:rand()*8,last:0,raf:0,live:false};
     function size(){
       if(active!==a)return;
       a.w=wrap.clientWidth;a.h=wrap.clientHeight;
-      const ratio=img.naturalWidth/(img.naturalHeight||1)||2;
+      if(!a.w||!a.h)return;
+      // Le cadrage centré (object-fit:cover) évite un canevas géant sur les
+      // formats verticaux. Le décor local conserve ses points de lumière.
+      const ratio=a.custom?a.w/a.h:a.img.naturalWidth/(a.img.naturalHeight||1)||2;
       const w=Math.ceil(Math.max(a.w,a.h*ratio));
       scene.style.width=w+'px';scene.style.height=Math.ceil(w/ratio)+'px';
       if(a.view)frame(a.view);
     }
-    img.onload=size;
-    img.onerror=()=>{img.hidden=true;stage.classList.add('indisponible');};
-    if(img.complete&&!img.naturalWidth)img.onerror();
+    install(a,art);
     a.observer=new ResizeObserver(size);a.observer.observe(wrap);
     size();paint(a);motion(live);
   }
-  return {open,close,prepare,label,frame,motion,select};
+  return {open,close,prepare,label,frame,motion,select,setImages};
 })();

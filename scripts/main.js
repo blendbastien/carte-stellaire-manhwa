@@ -1,8 +1,10 @@
 /* Carte Stellaire Manhwa (Foundry v12/v13) — carte de The Last Horizon en plein écran, par-dessus Foundry */
+import { editSurface, surfaceURLs } from "./illustrations.js";
 const MOD = "carte-stellaire-manhwa";
 const SOCKET = `module.${MOD}`;
 let overlay = null, frame = null, frameReady = false, pending = [];
 let suspended = false, fleetDirty = false, focusTimer;
+let editingSurface = false, surfaceDirty = false;
 
 function wbApi() { const m = game.modules.get("last-horizon-worldbook"); return m?.active ? m.api : null; }
 function wbOk() { const a = wbApi(); if (!a?.open) return false; if (game.user.isGM) return true; if (a.canOpen) return !!a.canOpen(); try { return !!game.settings.get("last-horizon-worldbook", "playersCanOpen"); } catch (e) { return true; } }
@@ -26,6 +28,11 @@ function flushFleet() {
   fleetDirty = false;
   post(fleetMsg());
 }
+function refreshSurfaces() {
+  if (!frameReady) return;
+  surfaceDirty = !isShown();
+  if (!surfaceDirty) post({ type: "surface-images", surfaceImages: surfaceURLs() });
+}
 function syncVisibility() {
   if (!isShown()) {
     clearTimeout(focusTimer);
@@ -35,6 +42,7 @@ function syncVisibility() {
   }
   if (!frameReady) return;
   flushFleet();
+  if (surfaceDirty) refreshSurfaces();
   if (suspended) post({ type: "visible" });
   suspended = false;
   pending.splice(0).forEach(post);
@@ -99,6 +107,22 @@ function close() {
 }
 function isOpen() { return !!overlay?.classList.contains("open"); }
 
+async function showEditor(data) {
+  if (!game.user.isGM || !isShown() || editingSurface) return;
+  editingSurface = frame.inert = true;
+  document.body.classList.add("csm-editing");
+  clearTimeout(focusTimer);
+  try { await editSurface(data); }
+  catch (error) {
+    console.error(MOD, error);
+    ui.notifications.error("Impossible de modifier l’illustration de surface.");
+  } finally {
+    editingSurface = frame.inert = false;
+    document.body.classList.remove("csm-editing");
+    focusSoon();
+  }
+}
+
 window.addEventListener("message", (ev) => {
   const d = ev.data;
   if (!d || d.src !== "csm" || !frame || ev.source !== frame.contentWindow) return;
@@ -107,11 +131,15 @@ window.addEventListener("message", (ev) => {
       frameReady = true;
       suspended = false;
       fleetDirty = false;
-      post({ ...fleetMsg(), type: "init", wb: wbOk(), group: null });
+      surfaceDirty = false;
+      post({ ...fleetMsg(), type: "init", wb: wbOk(), group: null, surfaceImages: surfaceURLs() });
       syncVisibility();
       break;
     }
     case "close": close(); break;
+    case "edit-surface":
+      if (ev.origin === new URL(frame.src).origin) showEditor(d);
+      break;
     case "set-group": break;
     case "set-fleet":
       if (game.user.isGM && d.fleet) game.settings.set(MOD, "fleet", d.fleet);
@@ -135,6 +163,10 @@ window.addEventListener("message", (ev) => {
 });
 
 Hooks.once("init", () => {
+  game.settings.register(MOD, "surfaceImages", {
+    scope: "world", config: false, type: Object, default: {},
+    onChange: refreshSurfaces
+  });
   game.settings.register(MOD, "playersCanOpen", {
     name: "Les joueurs peuvent ouvrir la carte",
     hint: "Si désactivé, seul le MJ voit le bouton (« Montrer aux joueurs » ouvre quand même la carte chez eux).",
@@ -164,7 +196,7 @@ Hooks.once("ready", () => {
   if (game.user.isGM) { try { const f = game.settings.get(MOD, "fleet") || {}; const g = game.settings.get(MOD, "group") || {};
     if (!Object.keys(f.units || {}).length && g.loc) { const gid = gmGroupsInfo().groups[0]?.id || "_main"; const pos = { ...g.loc, x: +g.x, y: +g.y }; const seen = { g: {}, s: {}, p: {} }; if (pos.eos) seen.g.eos = 1; if (pos.gal) seen.g[pos.gal] = 1; if (pos.sys) seen.s[`${pos.gal}|${pos.sys}`] = 1;
       game.settings.set(MOD, "fleet", { fog: true, units: { [gid]: { kind: g.icon === "ship" || !g.icon ? "ship" : "pos", model: "navette", icon: g.icon === "ship" ? "compass" : g.icon, name: g.label && g.label !== "GROUPE" ? g.label : "", color: g.color && g.color !== "#ffd070" ? g.color : "", pub: true, hidden: !!g.hidden, boxOff: !!g.boxOff, spd: 1, pos, seen } } }); } } catch (e) { console.warn("Carte stellaire : migration du groupe", e); } }
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen() && !overlay.classList.contains("min") && document.activeElement !== frame) { e.stopPropagation(); e.preventDefault(); close(); } }, true);
+  document.addEventListener("keydown", (e) => { if (!editingSurface && e.key === "Escape" && isOpen() && !overlay.classList.contains("min") && document.activeElement !== frame) { e.stopPropagation(); e.preventDefault(); close(); } }, true);
 });
 
 /* Bouton dans les contrôles de scène (v13 : notes ; v12 : tableau) */

@@ -1,4 +1,6 @@
 /* Carte stellaire · tracés et instruments. Polices embarquées pour Forge. */
+@font-face{font-family:Sora;src:url(../fonts/sora-latin-ext-wght-normal.woff2) format('woff2');font-weight:100 800;font-display:swap;unicode-range:U+0100-024F,U+0300-036F,U+1E00-1EFF}
+@font-face{font-family:Sora;src:url(../fonts/sora-latin-wght-normal.woff2) format('woff2');font-weight:100 800;font-display:swap}
 @font-face{font-family:Orbitron;src:url(../fonts/orbitron-latin-700-normal.woff2);font-weight:400 700;font-display:swap}
 @font-face{font-family:Orbitron;src:url(../fonts/orbitron-latin-900-normal.woff2);font-weight:800 900;font-display:swap}
 @font-face{font-family:'Share Tech Mono';src:url(../fonts/share-tech-mono-latin-400-normal.woff2);font-display:swap}
@@ -36,20 +38,20 @@
 #cov-map.csm-flpick #cm-svg .amber-hit{cursor:not-allowed}
 #cov-map[data-echelle=network] #cm-svg .cm-grid{display:none}
 #cov-map .amber-wall text{pointer-events:none}
-#cm-svg .cm-gold .cor path:not(.flow,.hit,.dead,.glitch){stroke:#ffdd93;stroke-width:3;opacity:.65}
-#cm-svg .cm-gold .cor path.far:not(.flow,.dead,.glitch){opacity:.34;stroke-width:2.5}
+#cm-svg .cm-gold .cor path:not(.hit,.dead,.glitch){stroke:#ffdd93;stroke-width:3;opacity:.65}
+#cm-svg .cm-gold .cor path.far:not(.dead,.glitch){opacity:.34;stroke-width:2.5}
 #cm-svg .cm-gold .cor:hover path:not(.hit){stroke:#fff3c1;opacity:1;stroke-width:4}
-#cm-svg .cm-gold .cor path.flow{stroke-width:4.2}
 .atlas-compass{stroke:#ffe2ae;fill:none;stroke-width:2;opacity:.62;pointer-events:none}
 .atlas-compass .atlas-north{fill:#fff0bd}
-#cm-svg .cm-gx .gx-world{font:600 62px Rajdhani,sans-serif;letter-spacing:.135em;transform:translateY(17px)}
-#cm-svg .cm-gx.home .gx-nm{font:500 40px 'Josefin Sans',sans-serif;letter-spacing:.095em;transform:translateY(20px)}
-#cm-svg .cm-gx .gx-nm.small{font:600 45px Rajdhani,sans-serif;letter-spacing:.1em;fill:#d7e5ff;transform:translateY(8px)}
-#cm-svg .cm-gx.hub .hub-nm{font:600 68px Cinzel,serif;letter-spacing:.105em;transform:translateY(39px);fill:#fff2db}
+#cm-svg .cm-gx .gx-world{font:570 62px Sora,sans-serif;letter-spacing:.095em;transform:translateY(17px)}
+#cm-svg .cm-gx.home .gx-nm{font:400 40px Sora,sans-serif;letter-spacing:.075em;transform:translateY(34px)}
+#cm-svg .cm-gx .gx-nm.small{font:480 45px Sora,sans-serif;letter-spacing:.085em;fill:#e2edff;transform:translateY(8px)}
+#cm-svg .cm-gx.hub .hub-nm{font:530 68px Sora,sans-serif;letter-spacing:.105em;transform:translateY(48px);fill:#fff2db}
 #cm-svg .cm-gx.hub .gx-world{transform:translateY(11px);font-size:55px}
 #cm-svg .cm-gx text{stroke:#050916;stroke-width:10px;stroke-linejoin:round;text-shadow:none;paint-order:stroke}
-#cm-svg .cm-gx .gx-tag,#cm-svg .hub-sub{transform:translateY(34px);font-size:21px;letter-spacing:.085em;fill:#baccf2}
-#cm-svg .hub-sub{transform:translateY(46px)}
+#cm-svg .cm-gx .gx-tag,#cm-svg .hub-sub{transform:translateY(46px);font:440 21px Sora,sans-serif;letter-spacing:.085em;fill:#baccf2}
+#cm-svg .hub-sub{transform:translateY(62px)}
+#cm-svg .cm-eos text.nm{font-family:Sora,sans-serif;font-weight:580}
 #cm-svg:not(.z2) :is(.cm-gx .gx-tag,.hub-sub,.cm-eos .sub,.mj-sub,.ph-tag){display:none}
 #cm-svg.z2 .cm-gx .gx-world{font-size:46px}
 #cm-svg.z2 .cm-gx .gx-nm.small{font-size:32px}
@@ -83,8 +85,7 @@
  #cov-map #cm-tabs .tab{font-size:10px;padding:0 6px;letter-spacing:.06em}
  #cov-map #cm-tabs .tab i{display:none}
 }
-#cm-svg .cm-gx[data-gx="aurora"] :is(.gx-world,.gx-nm){transform:translateY(31px)}
-#cm-svg .cm-gx[data-gx="aurora"] .gx-tag{transform:translateY(51px)}
+#cm-svg .cm-gx[data-gx="aurora"] .gx-tag{transform:translateY(57px)}
 #cm-svg .cm-gx[data-gx="sang"] .gx-world,#cm-svg .cm-gx[data-gx="fragments"] .gx-world{fill:#ff8093!important}
 #cm-svg .cm-gx[data-gx="fragments"] .gx-world{fill:#f5adff!important}
 #cm-svg .cm-gx[data-gx="fragments"] .gx-nm{fill:#fff}
@@ -93,7 +94,6 @@
 @media(max-height:710px) {
   #cov-map #cm-tabs{bottom:8px}
   #cov-map #cm-tabs{height:32px}
-  #cm-svg .cm-gx[data-gx="aurora"] :is(.gx-world,.gx-nm){transform:translateY(17px)}
 }
 @media(max-width:970px) {
   #cm-svg .gx-title,#cm-svg .gx-tag.big{visibility:hidden}
@@ -101,14 +101,14 @@
 #cov-map.atlas-cinema #cm-svg .cm-corx,#cov-map.atlas-cinema #csm-tip{visibility:hidden!important;pointer-events:none}
 #cov-map.atlas-cinema #cm-ctrl.csm-mini:not(:hover):not(:has(:focus-visible)) button:not(#atlas-clear){visibility:hidden}
 #cov-map:not(.csm-astre):not(.csm-city) #cm-hud::before{content:"";position:absolute;inset:-1.6rem -3rem -1.6rem -1.6rem;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 34% 45%,#020613a6,transparent 71%)}
-#cm-svg .cm-gx[data-gx="aurora"] :is(.gx-world,.gx-nm){transform:translateY(40px)}
+#cm-svg .cm-gx[data-gx="aurora"] .gx-world{transform:translateY(28px)}
+#cm-svg .cm-gx[data-gx="aurora"] .gx-nm{transform:translateY(45px)}
 #cm-svg .pl-hl .k{letter-spacing:.025em}
 #cm-svg .moon-o .mt{font-size:20px;letter-spacing:.09em;fill:#c4d2ec}
 #cm-svg .moon-o .mn{font:600 36px Rajdhani,sans-serif;letter-spacing:.09em}
 #cm-svg .moon-o :is(.mn,.mt){paint-order:stroke;stroke:#04091c;stroke-width:6px;stroke-linejoin:round}
 @media(max-height:700px) {
   #cm-svg .cm-gx[data-gx="aurora"] .gx-nm{display:none}
-  #cm-svg .cm-gx[data-gx="aurora"] .gx-world{transform:translateY(28px)}
 }
 #cov-map.atlas-cinema #cm-svg .cm-corx,#cov-map.atlas-cinema #cm-svg .cm-gold{pointer-events:none}
 #cov-map.atlas-cinema #cm-ctrl.csm-mini:not(:hover):not(:has(:focus-visible)){background:transparent!important;opacity:.5}
@@ -159,26 +159,15 @@
 #cov-map #orbite .orb-stats{display:flex;flex-flow:row wrap;gap:7px 1.35em;font:600 clamp(14px,1.12vw,19px)/1.2 Rajdhani,sans-serif;letter-spacing:.045em}
 #cov-map #orbite .orb-stats span{display:inline-flex;gap:7px;align-items:center}
 #cov-map #orbite .orb-stats svg{color:#b4d9ff}
-#cov-map #orbite .orb-dossier{
-  display:inline-flex;align-items:center;justify-content:center;gap:.88em;pointer-events:auto;
-  border:1px solid #c9ab73a3;border-radius:2px;background:linear-gradient(120deg,#302b26ab,#0b1425d9);
-  font:600 clamp(12px,.96vw,16px)/1.3 Rajdhani,sans-serif;letter-spacing:.135em;text-transform:uppercase;
-  color:#ffe2ae;padding:.88em 1.2em;margin-top:clamp(15px,3.8vh,38px);cursor:pointer;height:auto;width:auto;
-  box-shadow:inset 0 0 12px #f4c88808;transition:background .22s
-}
-#cov-map #orbite .orb-dossier svg:last-child{margin-left:1.1em}
-#cov-map #orbite .orb-dossier:is(:focus-visible,:hover){background:#ffe5b6;color:#111830;outline:1px solid #fff5dc;outline-offset:3px}
 #cov-map #orbite.en-retrait,#cov-map:is(.csm-city,.atlas-cinema,.csm-astre,.csm-flpick) #orbite,#cov-map:has(#cm-panel.on.left) #orbite{opacity:0;visibility:hidden;transform:translateY(-42%)}
 #cov-map:has(#cm-panel.on.left) #cm-panel.left{overflow-y:auto;scrollbar-width:thin;max-width:calc(100% - 85px)}
 @media(max-width:980px){
   #cov-map #orbite{width:28vw}
   #cov-map #orbite .orb-sous{font-size:11px;letter-spacing:.09em}
-  #cov-map #orbite .orb-dossier{font-size:11px;letter-spacing:.09em;padding:.7em .8em}
   #cov-map #orbite .orb-stats{font-size:12px}
   #cov-map #orbite .orb-sur{font-size:11px}
 }
 @media(max-height:500px){
-  #cov-map #orbite .orb-dossier{margin-top:11px}
   #cov-map #orbite .orb-filet{margin:10px 0}
 }
 @media(max-aspect-ratio:1/1){
@@ -186,12 +175,10 @@
   #cov-map #orbite h2{font-size:clamp(19px,calc(var(--taille)*1.9),36px)}
   #cov-map #orbite .orb-filet,#cov-map #orbite .orb-stats,#cov-map #orbite .orb-sur::after{display:none}
   #cov-map #orbite .orb-sur{justify-content:center}
-  #cov-map #orbite .orb-dossier{position:absolute;top:calc(100% + 45vw);left:50%;transform:translateX(-50%);white-space:nowrap;margin:0}
 }
 @media(max-width:720px) and (min-aspect-ratio:1/1){
   #cov-map #orbite{left:52px;width:29vw}
-  #cov-map #orbite .orb-dossier{font-size:10px;letter-spacing:0;gap:6px;padding:.55em .65em}
-  #cov-map #orbite .orb-dossier svg:last-child,#cov-map #orbite .orb-stats,#cov-map #orbite .orb-filet{display:none}
+  #cov-map #orbite .orb-stats,#cov-map #orbite .orb-filet{display:none}
   #cov-map #orbite h2{font-size:clamp(14px,var(--taille),27px)}
 }
 @media(prefers-reduced-motion:reduce){#cov-map #orbite{transition:none}}
@@ -355,12 +342,14 @@
 #cov-map[data-echelle=system] #cm-svg .cm-grid{display:none}
 
 /* Le Réseau est cadré jusqu'au rempart. Dégager l'arc sous Triangulum. */
-#cm-svg .cm-gx[data-gx="fragments"] :is(.gx-world,.gx-nm,.gx-tag){transform:translateY(-476px)}
-#cm-svg:not(.z2) .cm-gx .gx-nm.small{font-size:57px;letter-spacing:.07em}
-#cm-svg:not(.z2) .cm-gx.home .gx-nm{font-size:45px}
-#cm-svg:not(.z2) .cm-gx .gx-world{font-size:67px;letter-spacing:.10em}
-#cm-svg:not(.z2) .cm-gx.hub .hub-nm{font-size:76px}
-#cm-svg:not(.z2) .cm-gx.hub .gx-world{font-size:58px}
+#cm-svg .cm-gx[data-gx="fragments"] .gx-world{transform:translateY(-493px)}
+#cm-svg .cm-gx[data-gx="fragments"] .gx-nm{transform:translateY(-476px)}
+#cm-svg .cm-gx[data-gx="fragments"] .gx-tag{transform:translateY(-464px)}
+#cm-svg:not(.z2) .cm-gx .gx-nm.small{font-size:54px;letter-spacing:.085em}
+#cm-svg:not(.z2) .cm-gx.home .gx-nm{font-size:42px}
+#cm-svg:not(.z2) .cm-gx .gx-world{font-size:64px;letter-spacing:.095em}
+#cm-svg:not(.z2) .cm-gx.hub .hub-nm{font-size:72px}
+#cm-svg:not(.z2) .cm-gx.hub .gx-world{font-size:56px}
 #cm-svg.z3 .cm-ph :is(.ph-tag,.ph-nm){opacity:.6;stroke-width:2.6px}
 #cm-svg.z3 .cm-ph:not(:hover) .ph-tag{display:none}
 #cm-svg.z3 .cm-ph .ph-nm{font:600 17px Rajdhani,sans-serif;letter-spacing:.08em}
@@ -383,7 +372,7 @@
   font:inherit;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap;
   padding:0 1.05em;transition:background .18s,color .18s
 }
-#cov-map #orbite .orb-actions .orb-dossier{color:#d8e9ff;border-color:#bddcfe52;padding:0;width:3.1em;background:#0a132785}
+#cov-map #orbite .orb-actions .orb-dossier{color:#d8e9ff;border-color:#bddcfe52;box-sizing:border-box;letter-spacing:0;gap:0;padding:0;flex:0 0 3.1em;width:3.1em;background:#0a132785}
 #cov-map #orbite .orb-actions svg{display:block;width:1.55em;height:1.55em;margin:0}
 #cov-map #orbite .orb-actions button:is(:hover,:focus-visible){background:#ffe5b6;color:#111830;outline:1px solid #fff5dc;outline-offset:3px}
 #cov-map[data-echelle=surface] #cm-svg{position:relative;z-index:1;background:transparent!important}
@@ -407,7 +396,7 @@
 #cov-map[data-echelle=surface] #cm-ctrl{background:#040b1ac4}
 @media (max-width:895px),(max-height:520px){
   #cov-map #orbite .orb-actions{margin-top:11px;font-size:11px}
-  #cov-map #orbite .orb-actions button{letter-spacing:.065em;gap:.5em;padding:0 .72em}
+  #cov-map #orbite .orb-actions button:not(.orb-dossier){letter-spacing:.065em;gap:.5em;padding:0 .72em}
 }
 @media (max-aspect-ratio:1/1){
   #cov-map #orbite .orb-actions{position:absolute;top:calc(100% + 45vw);left:50%;transform:translateX(-50%);margin:0}
