@@ -1,0 +1,64 @@
+name: Publication Carte stellaire 2.8.0
+on:
+  push:
+    branches: ['codex/publication-v2.8.0']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'blendbastien/carte-stellaire-manhwa' && github.event.created
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 'f0dd5de7a9204c9b58792c8da4ccb775594df299'
+          persist-credentials: false
+      - name: Vérifier les 83 fichiers et préparer le module Foundry
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "f0dd5de7a9204c9b58792c8da4ccb775594df299"
+          test "$(git rev-parse HEAD^{tree})" = "0d9aad4703a95fc64b7eab365daa7457c7af6b7e"
+          test "$(jq -r .version module.json)" = "2.8.0"
+          test "$(jq -r .id module.json)" = "carte-stellaire-manhwa"
+          test "$(jq -r .download module.json)" = "https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.8.0/carte-stellaire-manhwa.zip"
+          echo 'f6521570848e028d0920c88c82a207e3d5e68d50621b0f86a059cc0bbe03661c  module.json' | sha256sum --check
+          git archive --format=zip --prefix=carte-stellaire-manhwa/ -o carte-stellaire-manhwa.zip HEAD
+          unzip -tq carte-stellaire-manhwa.zip
+          unzip -q carte-stellaire-manhwa.zip -d "$RUNNER_TEMP/paquet"
+          mod="$RUNNER_TEMP/paquet/carte-stellaire-manhwa"
+          test "$(find "$mod" -type f | wc -l)" -eq 83
+          cmp module.json "$mod/module.json"
+          digest="$(cd "$mod" && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d' ' -f1)"
+          test "$digest" = "43cb8dd46a85b42eb7415b588c045d02776929dcb05023dd0f3e0d163e21fc0d"
+          sha256sum module.json carte-stellaire-manhwa.zip
+      - name: Publier la carte pour Foundry VTT 13 et The Forge
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/blendbastien/carte-stellaire-manhwa/git/ref/heads/main --jq .object.sha)" = "f0dd5de7a9204c9b58792c8da4ccb775594df299"
+          test "$(gh api repos/blendbastien/carte-stellaire-manhwa/releases/latest --jq .tag_name)" = "v2.7.0"
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          ## Stations et soleils
+
+          - Les arches mobiles d’**Inertia**, les voiles en vitrail du **Félicité**, les relais et les mégastructures combinent volumes 3D et motifs 2D.
+          - Les soleils et les étoiles bleues ont de nouvelles couronnes et des éruptions animées. Un pont de plasma relie les étoiles doubles. Les pulsars et les magnétars émettent des ondes synchronisées.
+          - Les passages entre les vues traversent des nappes de brume et de poussière. La résolution suit la densité de l’écran jusqu’à l’équivalent de la 4K.
+          - Le livre qui ouvre la fiche est recentré. Les noms des galaxies utilisent Sora. Le trafic décoratif a disparu des couloirs dorés dans les deux modes. Les flottes du MJ restent disponibles.
+
+          ## Illustrations de surface
+
+          Dans la **Vue terrestre**, le MJ peut choisir **Modifier l’illustration de surface** à gauche. Sélectionnez une image Foundry ou Forge, vérifiez l’aperçu puis enregistrez. Le changement est visible pour les joueurs et ne concerne que l’astre choisi. **Image d’origine** permet de restaurer le paysage du module.
+
+          **Foundry VTT 13** · [Manifeste pour The Forge](https://github.com/blendbastien/carte-stellaire-manhwa/releases/download/v2.8.0/module.json)
+
+          Tests locaux sous Chromium avec Foundry simulé, avec et sans WebGL. La session de jeu sur The Forge n’a pas été utilisée.
+          NOTES
+          gh release create v2.8.0 module.json carte-stellaire-manhwa.zip --target f0dd5de7a9204c9b58792c8da4ccb775594df299 --title "Carte stellaire 2.8.0 · Stations, étoiles et panoramas personnalisables" --notes-file "$RUNNER_TEMP/notes.md" --latest
+          gh release view v2.8.0 --json tagName,isDraft,assets,url
+          gh release download v2.8.0 --dir "$RUNNER_TEMP/controle"
+          cmp module.json "$RUNNER_TEMP/controle/module.json"
+          cmp carte-stellaire-manhwa.zip "$RUNNER_TEMP/controle/carte-stellaire-manhwa.zip"
